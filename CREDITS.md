@@ -9,6 +9,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Pongpat 4.C.4 primitive materials (Character, Movable Cube, Boundary) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Pongpat 4.E.2 primitive materials (Arena, Walls, Amber, Frost, Monsters, Seeds) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| L2 Windy Desert materials and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
 | invalid1.wav | mmaal | https://freesound.org/s/663859/ | CC0 |
 | Prince hamster (hero) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
@@ -18,6 +19,9 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Farm Game UI - Starter 2D | maanetorn | https://assetstore.unity.com/packages/slug/318607 | Unity Asset Store EULA (not redistributed) |
 | Platformer Kit | Kenney | https://kenney.nl/assets/platformer-kit | CC0 |
 | Mini Forest | Kenney | https://kenney.nl/assets/mini-forest | CC0 |
+| Mini Arena | Kenney | https://kenney.nl/assets/mini-arena | CC0 |
+| Pirate Kit | Kenney | https://kenney.nl/assets/pirate-kit | CC0 |
+| Graveyard Kit | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 |
 | Skyboxes | Kenney | https://kenney.nl/assets/skyboxes | CC0 |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Carefree | Kevin MacLeod | https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/ | CC BY 3.0 |
