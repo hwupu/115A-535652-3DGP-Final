@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Project3DGP.MiniEx.Bahadir.EnvEffects
+namespace Project3DGP.Core.Environment
 {
     /// <summary>
     /// Wind: a constant velocity bias on the player (it drifts with the wind unless it walks against it)
@@ -13,7 +13,7 @@ namespace Project3DGP.MiniEx.Bahadir.EnvEffects
         [Tooltip("Acceleration given to loose rigidbodies, e.g. the bush (m/s^2).")]
         [SerializeField] float bodyAcceleration = 3f;
 
-        protected override void ApplyEffect(MomentumController player) => player.ApplyWindVelocity(windVelocity);
+        protected override void ApplyEffect(IEnvironmentTarget player) => player.ApplyWindVelocity(windVelocity);
 
         protected override void ApplyEffectToBody(Rigidbody body) =>
             body.AddForce(windVelocity.normalized * bodyAcceleration, ForceMode.Acceleration);

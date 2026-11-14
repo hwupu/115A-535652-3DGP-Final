@@ -1,3 +1,4 @@
+using Project3DGP.Core.Environment;
 using UnityEngine;
 
 namespace Project3DGP.Core.Movement
@@ -11,9 +12,14 @@ namespace Project3DGP.Core.Movement
     /// Disabling this component also disables the CharacterController, so the character has no collider while
     /// someone else places it (e.g. the shooting stance next to the ball).
     /// IsWalking and Speed are there for the walk / idle animation later.
+    ///
+    /// Momentum and environment effects: the walking velocity is not set directly, it is accelerated TOWARDS
+    /// "input * speed" (Vector3.MoveTowards). With a big acceleration the control feels instant (as before).
+    /// Environment zones (Core/Environment) act through IEnvironmentTarget: they change the speed, the grip
+    /// (acceleration), add a wind velocity, launch the character or shove it. Turn EffectsEnabled off to ignore them.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
-    public class CharacterWalker : MonoBehaviour
+    public class CharacterWalker : MonoBehaviour, IEnvironmentTarget
     {
         [Tooltip("Walking speed (m/s).")]
         [SerializeField] float walkSpeed = 3f;
@@ -28,13 +34,30 @@ namespace Project3DGP.Core.Movement
         [Tooltip("Below this speed (m/s) the character counts as standing (for animations).")]
         [SerializeField] float walkingThreshold = 0.1f;
 
+        [Header("Momentum (m/s^2): how fast the walking velocity follows the keys")]
+        [Tooltip("On the ground. Big = tight control. Zones multiply it (ice = small = sliding).")]
+        [SerializeField] float groundAcceleration = 60f;
+        [Tooltip("In the air.")]
+        [SerializeField] float airAcceleration = 40f;
+
         CharacterController _controller;
         float _verticalSpeed;   // falling speed (m/s); the CharacterController has no physics of its own
+        Vector3 _horizontalVelocity;   // our own momentum on the ground plane (m/s)
+
+        // Zone effects. The zones fill the "pending" values in the physics callbacks (OnTriggerStay).
+        // FixedUpdate makes them "active" for all Update frames until the next physics step, so an effect
+        // stays steady even when Update runs more often than the physics step, and it ends one step after leaving.
+        float _pendingSpeedFactor = 1f, _pendingGripFactor = 1f;
+        Vector3 _pendingWind;
+        float _speedFactor = 1f, _gripFactor = 1f;
+        Vector3 _wind;
 
         public Vector2 MoveInput { get; set; }
         public float ReferenceYaw { get; set; }
         /// <summary>On = move at sprintSpeed instead of walkSpeed.</summary>
         public bool Sprint { get; set; }
+        /// <summary>Off = ignore all environment zones (e.g. in free fly view).</summary>
+        public bool EffectsEnabled { get; set; } = true;
         /// <summary>True while standing on something (false in the air, e.g. during a jump).</summary>
         public bool IsGrounded => _controller != null && _controller.enabled && _controller.isGrounded;
         public bool IsSprinting => Sprint && IsWalking;
@@ -50,6 +73,7 @@ namespace Project3DGP.Core.Movement
             // Turning the controller on makes it start from wherever the transform is now.
             _controller.enabled = true;
             _verticalSpeed = 0f;
+            ClearMotionAndEffects();
         }
 
         void OnDisable()
@@ -59,6 +83,34 @@ namespace Project3DGP.Core.Movement
             MoveInput = Vector2.zero;
             Sprint = false;
             Speed = 0f;
+            ClearMotionAndEffects();
+        }
+
+        void ClearMotionAndEffects()
+        {
+            _horizontalVelocity = Vector3.zero;
+            _pendingSpeedFactor = _speedFactor = 1f;
+            _pendingGripFactor = _gripFactor = 1f;
+            _pendingWind = _wind = Vector3.zero;
+        }
+
+        // ---- IEnvironmentTarget: called by the zones ----
+        public void ApplySpeedFactor(float factor) { if (EffectsEnabled) _pendingSpeedFactor *= factor; }
+        public void ApplyGripFactor(float factor) { if (EffectsEnabled) _pendingGripFactor *= factor; }
+        public void ApplyWindVelocity(Vector3 velocity) { if (EffectsEnabled) _pendingWind += velocity; }
+
+        public void Launch(float upSpeed)
+        {
+            if (EffectsEnabled && enabled)
+                _verticalSpeed = upSpeed;
+        }
+
+        public void AddVelocityChange(Vector3 change)
+        {
+            if (!EffectsEnabled || !enabled)
+                return;
+            _horizontalVelocity += new Vector3(change.x, 0f, change.z);
+            _verticalSpeed += change.y;
         }
 
         /// <summary>
@@ -73,32 +125,55 @@ namespace Project3DGP.Core.Movement
             return true;
         }
 
+        // Runs just before each physics step, i.e. before the zones' OnTriggerStay of that step.
+        void FixedUpdate()
+        {
+            _speedFactor = _pendingSpeedFactor;
+            _gripFactor = _pendingGripFactor;
+            _wind = _pendingWind;
+            _pendingSpeedFactor = 1f;
+            _pendingGripFactor = 1f;
+            _pendingWind = Vector3.zero;
+        }
+
         void Update()
         {
-            // 1. Input -> horizontal velocity. ClampMagnitude: diagonal (W + D) is not faster than straight.
+            var speedFactor = EffectsEnabled ? _speedFactor : 1f;
+            var gripFactor = EffectsEnabled ? _gripFactor : 1f;
+            var wind = EffectsEnabled ? _wind : Vector3.zero;
+
+            // 1. Input -> wanted velocity. ClampMagnitude: diagonal (W + D) is not faster than straight.
             //    Quaternion.Euler(0, yaw, 0) turns the input so that "forward" points along ReferenceYaw.
+            //    Wind is added on top: without keys the character drifts with the wind.
             var input = Vector2.ClampMagnitude(MoveInput, 1f);
             var direction = Quaternion.Euler(0f, ReferenceYaw, 0f) * new Vector3(input.x, 0f, input.y);
-            var horizontal = direction * (Sprint ? sprintSpeed : walkSpeed);
+            var wanted = direction * ((Sprint ? sprintSpeed : walkSpeed) * speedFactor) + wind;
 
-            // 2. Face the walking direction, turning at most turnSpeed degrees per second (smooth, no snapping).
-            if (horizontal.sqrMagnitude > 0.0001f)
+            // 2. Momentum: the velocity moves towards the wanted velocity by at most acceleration * dt.
+            //    A small acceleration (ice) gives a slow start and a long slide.
+            var acceleration = (IsGrounded ? groundAcceleration : airAcceleration) * gripFactor;
+            _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, wanted, acceleration * Time.deltaTime);
+
+            // 3. Face the walking direction, turning at most turnSpeed degrees per second (smooth, no snapping).
+            if (direction.sqrMagnitude > 0.0001f)
             {
                 var facing = Quaternion.LookRotation(direction);
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, turnSpeed * Time.deltaTime);
             }
 
-            // 3. Gravity: on the ground keep a small downward push (stays glued to slopes), else fall faster.
+            // 4. Gravity: on the ground keep a small downward push (stays glued to slopes), else fall faster.
             if (_controller.isGrounded && _verticalSpeed < 0f)
                 _verticalSpeed = -2f;
             else
                 _verticalSpeed += gravity * Time.deltaTime;
 
-            // 4. Move. The controller stops at walls and slides along them.
-            _controller.Move((horizontal + Vector3.up * _verticalSpeed) * Time.deltaTime);
+            // 5. Move. The controller stops at walls and slides along them.
+            _controller.Move((_horizontalVelocity + Vector3.up * _verticalSpeed) * Time.deltaTime);
 
+            // 6. Keep only the motion that really happened: hitting a wall takes the momentum away.
             var velocity = _controller.velocity;
-            Speed = new Vector2(velocity.x, velocity.z).magnitude;
+            _horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+            Speed = _horizontalVelocity.magnitude;
         }
     }
 }

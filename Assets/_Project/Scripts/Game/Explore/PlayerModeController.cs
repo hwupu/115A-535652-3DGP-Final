@@ -108,6 +108,7 @@ namespace Project3DGP.Game.Explore
             var canWalk = view == CameraView.ThirdPerson || view == CameraView.FirstPerson;
             walker.MoveInput = canWalk ? input.Move : Vector2.zero;
             walker.Sprint = canWalk && input.IsSprinting;
+            walker.EffectsEnabled = canWalk;   // wind, ice and launch pads act only while the player really walks
             walker.ReferenceYaw = cameraRig.AimYaw;   // W walks away from the camera
 
             var distance = DistanceToBall();

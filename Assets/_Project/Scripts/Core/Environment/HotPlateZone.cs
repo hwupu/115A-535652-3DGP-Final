@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Project3DGP.MiniEx.Bahadir.EnvEffects
+namespace Project3DGP.Core.Environment
 {
     /// <summary>
     /// Hot plate: whenever the player stands on the ground inside the zone, it is launched upwards.
@@ -12,7 +12,7 @@ namespace Project3DGP.MiniEx.Bahadir.EnvEffects
         [Tooltip("Upward speed given on every launch (m/s).")]
         [SerializeField] float launchSpeed = 7.5f;
 
-        protected override void ApplyEffect(MomentumController player)
+        protected override void ApplyEffect(IEnvironmentTarget player)
         {
             if (player.IsGrounded)
                 player.Launch(launchSpeed);

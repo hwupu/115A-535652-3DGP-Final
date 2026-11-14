@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Project3DGP.MiniEx.Bahadir.EnvEffects
+namespace Project3DGP.Core.Environment
 {
     /// <summary>
     /// Ice: the player gets faster but has very little grip, so velocity changes slowly
@@ -13,7 +13,7 @@ namespace Project3DGP.MiniEx.Bahadir.EnvEffects
         [Tooltip("Multiplies the walking/sprint speed on ice.")]
         [SerializeField] float speedFactor = 1.5f;
 
-        protected override void ApplyEffect(MomentumController player)
+        protected override void ApplyEffect(IEnvironmentTarget player)
         {
             player.ApplyGripFactor(gripFactor);
             player.ApplySpeedFactor(speedFactor);
