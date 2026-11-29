@@ -6536,6 +6536,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 174004230}
+  - component: {fileID: 174004231}
   m_Layer: 0
   m_Name: Goal
   m_TagString: Untagged
@@ -6559,6 +6560,18 @@ Transform:
   - {fileID: 1414456637}
   m_Father: {fileID: 385269130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &174004231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174004229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a12e7f3a0144c0ab04227e78f341a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Scoring.LevelGoals
 --- !u!1001 &175192535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32914,6 +32927,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 871537471}
+  - component: {fileID: 871537472}
   m_Layer: 0
   m_Name: ScoreKeeper
   m_TagString: Untagged
@@ -32936,6 +32950,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 780809552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &871537472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871537470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd997b1d8f9447cb75880a42936b40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Scoring.ScoreKeeper
 --- !u!1 &871624050
 GameObject:
   m_ObjectHideFlags: 0
