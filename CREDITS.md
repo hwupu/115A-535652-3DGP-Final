@@ -10,6 +10,8 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Pongpat 4.E.2 primitive materials (Arena, Walls, Amber, Frost, Monsters, Seeds) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Pongpat 4.D.3 primitive and particle materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives and particle settings) | Original project work; no third-party content |
 | Pongpat 4.E.1 primitive materials (Player, CreatureA, CreatureB, Arena) | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives and plain colours) | Original project work; no third-party content |
+| Shared surface physics presets and test-ramp Sand colour (#17) | Pongpat (@empongpat) + Codex | Project Magic tools (Unity physics settings and plain colour; reuses project primitive materials) | Original project work; no third-party content |
+| Golf ball physics material (existing tuning; import-extension repair #17) | Henry (@hwupu); repair by Pongpat (@empongpat) + Codex | Project Magic tools / Unity AssetDatabase | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
