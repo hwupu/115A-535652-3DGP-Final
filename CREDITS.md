@@ -28,6 +28,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Farm Game UI - Starter 2D | maanetorn | https://assetstore.unity.com/packages/slug/318607 | Unity Asset Store EULA (not redistributed) |
 | Platformer Kit | Kenney | https://kenney.nl/assets/platformer-kit | CC0 |
 | Mini Forest | Kenney | https://kenney.nl/assets/mini-forest | CC0 |
+| Minigolf Kit | Kenney | https://kenney.nl/assets/minigolf-kit | CC0 |
 | Skyboxes | Kenney | https://kenney.nl/assets/skyboxes | CC0 |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Carefree | Kevin MacLeod | https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/ | CC BY 3.0 |

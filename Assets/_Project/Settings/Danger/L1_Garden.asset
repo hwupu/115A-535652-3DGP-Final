@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 458bb742e67014e32b82a593ec7a170f, type: 3}
   m_Name: L1_Garden
   m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Danger.DangerConfig
-  StartSeconds: 0
-  ShotCostSeconds: 0
-  WarningBelowSeconds: 0
-  CriticalBelowSeconds: 0
+  StartSeconds: 150
+  ShotCostSeconds: 10
+  WarningBelowSeconds: 75
+  CriticalBelowSeconds: 35
