@@ -138,6 +138,35 @@ namespace Project3DGP.Game.Tests
             shotObject.SetActive(false);   // release the input before the assets go
         }
 
+        [UnityTest]
+        public IEnumerator ShotController_AppliesTheUnlockedSkills()
+        {
+            _standard.AimConeDegrees = 10f;
+            _standard.MarkerCycleSeconds = 2f;
+            _skill.MarkerCycleScale = 1.5f;   // Steady Paws
+            _skill.AimConeScale = 0.5f;       // Eagle Eye (one skill with both effects, for the test)
+            var session = Session();
+            var actions = Track(InputActionAsset.FromJson(File.ReadAllText("Assets/_Project/Settings/Input/GolfControls.inputactions")));
+            var input = Track(ScriptableObject.CreateInstance<GolfInput>());
+            input.SetActions(actions);
+            var ballObject = Track(GameObject.CreatePrimitive(PrimitiveType.Sphere));
+            ballObject.AddComponent<Rigidbody>().isKinematic = true;
+            var ball = ballObject.AddComponent<GolfBall>();
+            var shotObject = Track(new GameObject("Shot"));
+            shotObject.SetActive(false);
+            var shot = shotObject.AddComponent<ShotController>();
+            shot.Configure(input, ball, new[] { _standard });
+            shotObject.SetActive(true);
+            yield return null;   // Start reads the session
+
+            Assert.That(shot.AimConeDegrees, Is.EqualTo(10f).Within(1e-4f), "no skill yet: the club's cone");
+            Assert.That(shot.MarkerCycleSeconds, Is.EqualTo(2f).Within(1e-4f));
+            session.AddXp(300);   // level 3 unlocks the skill
+            Assert.That(shot.AimConeDegrees, Is.EqualTo(5f).Within(1e-4f), "the skill halves the cone");
+            Assert.That(shot.MarkerCycleSeconds, Is.EqualTo(3f).Within(1e-4f), "the skill slows the marker");
+            shotObject.SetActive(false);
+        }
+
         [Test]
         public void LevelUpNotice_ListsWhatEveryPassedLevelUnlocked()
         {

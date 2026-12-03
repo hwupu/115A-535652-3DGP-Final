@@ -8,7 +8,7 @@ namespace Project3DGP.EditorTools
 {
     /// <summary>
     /// Magic > Game > Set Up Leveling (#70). Creates what is missing:
-    ///   Settings/Skills/SkillA, SkillB      placeholder skills (names TBD; the team decides the real ones)
+    ///   Settings/Skills/SkillA, SkillB      placeholder skills; Magic > Game > Apply Shot Skills (#158) makes them real
     ///   GameSession prefab > Unlocks        if empty: Lv2 Sledgehammer, Lv3 Skill A, Lv4 Mysterious, Lv5 Skill B
     ///   Prefabs/Shared/XpSeed.prefab        the XP collectible level owners place (ball rolls through it: +20 XP)
     /// Existing assets and a filled unlock table are never changed. No scene is touched.

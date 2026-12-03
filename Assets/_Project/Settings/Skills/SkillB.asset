@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4c44157d4e8048ec9b119787c820dd2, type: 3}
   m_Name: SkillB
   m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Session.SkillProfile
-  DisplayName: Skill B
-  Description: Placeholder skill, unlocked at level 5. The real skill is TBD.
+  DisplayName: Eagle Eye
+  Description: 'You see the line: the aim cone is half as wide, so the ball goes
+    closer to where you aim.'
+  MarkerCycleScale: 1
+  AimConeScale: 0.5
