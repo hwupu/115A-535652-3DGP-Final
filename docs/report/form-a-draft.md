@@ -8,7 +8,7 @@
 
 | Field | Value |
 |---|---|
-| Group ID | ☐ _ask TA / E3_ |
+| Group ID | **4** |
 | Game title | **Hole in One for Her Heart** (main menu title, `GameUiBuilder.GameTitle`) ☐ confirm |
 | Members | Henry 吳普軒 314553047 · Bahadir Emre Koksal 柯昊瀚 314540047 · Pongpat Weesommai 余蓬勃 310540028 |
 | Slides | **Instructor's pptx template** (only the background may change) ☐ get from E3 |
@@ -103,7 +103,7 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 
 ## 5. Open questions (mark on paper)
 
-1. ☐ Group ID and the pptx template (E3).
+1. ✅ Group ID = 4. ☐ pptx template (E3).
 2. ☐ Speaker split and order (§1).
 3. ☐ Who records and edits the teaser (1–3 min) and the long E3 video (3–5 min)?
 4. ☐ Which technique is explained with source code (§2 #10)?

@@ -7,7 +7,7 @@
 
 | Field | Value | ☐ |
 |---|---|---|
-| Group ID | _ask TA / E3_ | ☐ |
+| Group ID | **4** (E3 zip: `4_HoleInOneForHerHeart.zip` ☐ confirm name format) | ✅ |
 | Game | Hole in One for Her Heart | ☐ |
 | Members | Henry 吳普軒 314553047 · Bahadir Emre Koksal 柯昊瀚 314540047 · Pongpat Weesommai 余蓬勃 310540028 | ☐ |
 
@@ -80,7 +80,7 @@ Copy the items, with counts, into Form B:
 | NPC skills | 5 (cat) | ❌ #24, #34 | ❌ #26 |
 | Lighting ≥ 3 / level | ✅ | ❌ | ❌ |
 
-Henry could still close two group-level gaps: **real skills** for SkillA/SkillB (leveling → 6) and **placing the Lever** (one more interaction). ☐ PO decides.
+Henry could still close two group-level gaps: **real skills** for SkillA/SkillB (leveling → 6) and **placing the Lever** (one more interaction): #158. ☐ PO decides.
 
 ### 2.4 Particle inventory (for report §10)
 
@@ -157,7 +157,7 @@ Raw `git blame` of our `.cs` files under `Assets/_Project/` (includes blank line
 
 ## 6. Open questions (mark on paper)
 
-1. ☐ Group ID.
+1. ✅ Group ID = 4.
 2. ☐ Raise the L2/L3 state with Bahadir and Pongpat now (−60 risk); agree a Dec 14 minimum per level (playable, ≥ 100 objects, 5 FX, 4 sounds, 1 monster FSM).
 3. ☐ What LOC counts for the individual bonus (Editor tools, tests)?
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?

@@ -11,7 +11,7 @@
 
 | Field | Value | ☐ |
 |---|---|---|
-| Group ID | _ask TA / E3_ | ☐ |
+| Group ID | **4** (E3 zip: `4_HoleInOneForHerHeart.zip` ☐ confirm name format) | ✅ |
 | Game title / name | **Hole in One for Her Heart** | ☐ |
 | Members | Henry 吳普軒 (314553047) · Bahadir Emre Koksal 柯昊瀚 (314540047) · Pongpat Weesommai 余蓬勃 (310540028) | ☐ |
 | Course | 535652 3D Game Programming, 2026 Fall, instructor Sai-Keung Wong | ☐ |
