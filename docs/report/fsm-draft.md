@@ -8,7 +8,7 @@
 - Form A (presentation, 5 pts): show **>= 3 FSMs**, explain the overall workflow, explain **one in detail**.
 - Report: FSM diagrams in the evidence section.
 
-**Where we stand:** 4 FSMs qualify, 1 is a stub, and 2 are expected but not built yet.
+**Where we stand:** only **2 FSMs run in the game today** (Cat, Danger). Player mode and Level flow are written but not running in a scene, Shot has 2 states, and the Scarab and Guardian FSMs are not built yet.
 
 ## 1. Inventory
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|
 | 1 | L1 cat alert | Henry | Asleep, Twitching, Suspicious, Searching, Awake (5) | `Scripts/Game/Levels/Garden/CatAlertMachine.cs` (shown by `GardenCat.cs`) | ✅ | ☐ |
 | 2 | Danger timer | Henry (interface) / Pongpat (impl.) | Normal, Warning, Critical, Failed (4) | `Scripts/Game/Danger/IDangerTimer.cs`, `DangerManager.cs` | ✅ | ☐ |
-| 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ✅ | ☐ |
+| 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ⚠️ code done, but **not placed in any scene** (#125) | ☐ |
 | 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs` | ⚠️ the enum is done, but the real LevelManager (#27) is still open. Only test stand-ins exist today. | ☐ |
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 scarab | Bahadir | _TBD_ (#24, #34) | _not built_ | ❓ | ☐ |
