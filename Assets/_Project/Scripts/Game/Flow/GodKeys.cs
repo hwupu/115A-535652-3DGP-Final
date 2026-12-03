@@ -118,7 +118,7 @@ namespace Project3DGP.Game.Flow
         IEnumerator BonusShot(ShotController shot, GolfBall ball, LevelGoal target, Vector3 foot)
         {
             var inputWas = shot.InputEnabled;
-            yield return DemoShot(shot, ball, target.transform.position, foot, () =>
+            yield return DemoShot(shot, ball, AimPoint(target.transform), foot, () =>
             {
                 MeetBonusTargets();
                 Log("one-shot goal: bonus target hit; press again for the hole in one");
@@ -180,13 +180,21 @@ namespace Project3DGP.Game.Flow
         // Null if there is no solid ground within 4 m.
         static Vector3? FootOf(Transform target, GolfBall ball)
         {
-            var toBall = ball.Position - target.position;
+            var aim = AimPoint(target);
+            var toBall = ball.Position - aim;
             toBall.y = 0f;
             var side = toBall.sqrMagnitude > 0.001f ? toBall.normalized : Vector3.back;
             for (var step = 0.8f; step <= 4f; step += 0.8f)
-                if (GroundAt(target.position + side * step, target) is { } ground)
+                if (GroundAt(aim + side * step, target) is { } ground)
                     return ground + Vector3.up * BallRadius(ball);
             return null;
+        }
+
+        // The target's hit box (its first solid collider, wherever it was moved), else its position.
+        static Vector3 AimPoint(Transform target)
+        {
+            var box = target.GetComponentsInChildren<Collider>().FirstOrDefault(c => !c.isTrigger && c.enabled);
+            return box != null ? box.bounds.center : target.position;
         }
 
         static Vector3? GroundAt(Vector3 point, Transform ignore)
