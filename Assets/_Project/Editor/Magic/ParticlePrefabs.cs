@@ -14,6 +14,7 @@ namespace Project3DGP.EditorTools
     ///   FX_WaterSplash    one burst, the ball in the pond          (Garden)
     ///   FX_CatZzz         looping, above the sleeping cat          (Garden)
     ///   FX_FallingLeaves  looping, under a tree's crown            (Garden)
+    ///   FX_Fireflies      looping, glowing dots that are real lights (Lights module, FX_FireflyLight) (Garden, #74)
     /// </summary>
     internal static class ParticlePrefabs
     {
@@ -25,6 +26,7 @@ namespace Project3DGP.EditorTools
         public static GameObject WaterSplash => Ensure("FX_WaterSplash", BuildSplash);
         public static GameObject CatZzz => Ensure("FX_CatZzz", BuildZzz);
         public static GameObject FallingLeaves => Ensure("FX_FallingLeaves", BuildLeaves);
+        public static GameObject Fireflies => Ensure("FX_Fireflies", BuildFireflies);
 
         static GameObject Ensure(string name, System.Action<ParticleSystem> build)
         {
@@ -143,6 +145,76 @@ namespace Project3DGP.EditorTools
             noise.strength = 0.4f;
             noise.frequency = 0.3f;
             Material(p, soft: false);
+        }
+
+        // Slow glowing dots drifting in a box; about a third of them carry a small point light (the Lights module).
+        static void BuildFireflies(ParticleSystem p)
+        {
+            Looping(p, rate: 5f);
+            var main = p.main;
+            main.prewarm = true;
+            main.maxParticles = 30;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(3f, 5f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.1f);
+            main.startColor = new Color(1f, 1f, 0.45f, 1f);   // near white: over the bloom threshold, so they glow
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var shape = p.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(6f, 1.5f, 6f);
+            var noise = p.noise;
+            noise.enabled = true;
+            noise.strength = 0.35f;
+            noise.frequency = 0.4f;
+            FadeInOut(p);
+            var lights = p.lights;
+            lights.enabled = true;
+            lights.light = FireflyLight();
+            lights.ratio = 0.35f;
+            lights.maxLights = 8;
+            lights.useParticleColor = true;
+            lights.intensityMultiplier = 1f;
+            lights.rangeMultiplier = 1f;
+            lights.alphaAffectsIntensity = true;
+            Material(p, soft: true);
+        }
+
+        // The light each lit firefly copies: a small soft point light, no shadows.
+        static Light FireflyLight()
+        {
+            var path = Folder + "/FX_FireflyLight.prefab";
+            var existing = AssetDatabase.LoadAssetAtPath<Light>(path);
+            if (existing != null)
+                return existing;
+            var go = new GameObject("FX_FireflyLight");
+            try
+            {
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.range = 1.6f;
+                light.intensity = 1.2f;
+                light.color = new Color(0.9f, 1f, 0.45f);
+                light.shadows = LightShadows.None;
+                MagicMenuUtil.EnsureFolder(Folder);
+                var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
+                MagicMenuUtil.Log("Created " + path);
+                return prefab.GetComponent<Light>();
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        static void FadeInOut(ParticleSystem p)
+        {
+            var color = p.colorOverLifetime;
+            color.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f), new GradientAlphaKey(1f, 0.7f), new GradientAlphaKey(0f, 1f) });
+            color.color = gradient;
         }
 
         // ---------- helpers ----------

@@ -6,15 +6,15 @@ namespace Project3DGP.EditorTools
 {
     /// <summary>
     /// Magic > Prefabs > Create Kenney Prefabs (#74): our prefabs for the Kenney models in Assets/ThirdParty/Kenney
-    /// (Platformer Kit, Mini Forest; CC0, only the files used are committed).
-    ///   Materials/Kenney/KenneyPlatformer.mat, KenneyMiniForest.mat   URP Lit on each kit's colormap
-    ///   Prefabs/Kenney/Platformer/*.prefab, Prefabs/Kenney/MiniForest/*.prefab
+    /// (Platformer Kit, Mini Forest, Minigolf Kit; CC0, only the files used are committed).
+    ///   Materials/Kenney/KenneyPlatformer.mat, KenneyMiniForest.mat, KenneyMinigolf.mat   URP Lit on each kit's colormap
+    ///   Prefabs/Kenney/Platformer/*.prefab, Prefabs/Kenney/MiniForest/*.prefab, Prefabs/Kenney/Minigolf/*.prefab
     ///   Prefabs/Nature/Tree, Bush, Rock and Course/Fence             placeholder Visual replaced by a Kenney model,
     ///                                                                 colliders refitted; every placed copy updates
     /// Each prefab: root + Visual (the model x Scale, centred on the root in X/Z), colliders by kind (trees: trunk +
-    /// canopy; fences, hedges, barrels, crates, signs, tents, rocks: a box; blocks and small decor: none, the level
-    /// builder adds the blocks' colliders). Only what is missing: an existing prefab, a placeholder that already uses
-    /// a model, or a material is never touched.
+    /// canopy; fences, hedges, barrels, crates, signs, tents, rocks: a box; props (course-object looks, #74), blocks and
+    /// small decor: none, the level builder adds the blocks' colliders). Only what is missing: an existing prefab, a
+    /// placeholder that already uses a model, or a material is never touched.
     /// </summary>
     public static class KenneyPrefabsMenu
     {
@@ -23,7 +23,8 @@ namespace Project3DGP.EditorTools
         const string ModelRoot = "Assets/ThirdParty/Kenney";
         const string MaterialFolder = "Assets/_Project/Materials/Kenney";
 
-        public enum Kind { Block, Tree, Solid, Decor }
+        /// <summary>Prop: a look for one of our course objects (gate, cup, seed, trap): no colliders, casts shadows.</summary>
+        public enum Kind { Block, Tree, Solid, Decor, Prop }
 
         public static readonly (string Kit, string Model, Kind Kind)[] Catalog =
         {
@@ -37,6 +38,10 @@ namespace Project3DGP.EditorTools
             ("MiniForest", "tree", Kind.Tree), ("MiniForest", "tree-high", Kind.Tree), ("MiniForest", "tent", Kind.Solid),
             ("MiniForest", "rocks-low", Kind.Solid), ("MiniForest", "stones", Kind.Decor), ("MiniForest", "patch-dirt", Kind.Decor),
             ("MiniForest", "plant", Kind.Decor),
+            // Course-object looks for L1 (#74, PO 2026-12-03), placed by Garden: Kenney Course Objects.
+            ("Platformer", "door-large-open", Kind.Prop), ("Platformer", "door-rotate", Kind.Prop),
+            ("Platformer", "coin-gold", Kind.Prop), ("Platformer", "button-round", Kind.Prop),
+            ("Minigolf", "flag-red", Kind.Prop),
         };
 
         // The placeholders placed in L1 (Create Placeholder Prefabs) and the Kenney model that replaces each.
@@ -48,7 +53,7 @@ namespace Project3DGP.EditorTools
             ("Course/Fence", "Platformer", "fence-straight", Kind.Solid, 1f),
         };
 
-        static string KitFolder(string kit) => kit == "Platformer" ? "PlatformerKit" : "MiniForest";
+        static string KitFolder(string kit) => kit switch { "Platformer" => "PlatformerKit", "Minigolf" => "MinigolfKit", _ => "MiniForest" };
         static string ModelPath(string kit, string model) => $"{ModelRoot}/{KitFolder(kit)}/Models/{model}.fbx";
         public static string PrefabPath(string kit, string model) => $"{Folder}/{kit}/{model}.prefab";
         public static GameObject Load(string kit, string model) => AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(kit, model));

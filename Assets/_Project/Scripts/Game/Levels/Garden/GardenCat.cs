@@ -17,7 +17,10 @@ namespace Project3DGP.Game.Levels.Garden
     ///   Searching   sits up, eyes open, follows the ball with its head
     ///   Awake       stands up, eyes wide, tail up, stares at the ball
     /// Wiring (#31): at Start the cat follows the level's danger timer (ILevelFlow.Danger, DangerManager #7):
-    /// Normal / Warning / Critical / Failed -> SetAlert. Until DangerManager exists: F1-F4 on GardenCatTestKeys (TEMP(#7)).
+    /// Normal / Warning / Critical / Failed -> SetAlert. The level failing (time up, GodKeys F6) also wakes it.
+    /// F1-F4 on GardenCatTestKeys (TEMP(#7)) still set the stage by hand for testing.
+    /// Search (#31): with a Walker, Searching walks around Search Centre (the splash trap) within Search Radius;
+    /// leaving Searching walks back to where the cat slept, and waking up (time up) stops it where it is.
     /// </summary>
     public class GardenCat : MonoBehaviour
     {
@@ -28,8 +31,17 @@ namespace Project3DGP.Game.Levels.Garden
         [SerializeField] float blendSpeed = 4f;
         [Tooltip("The level's ILevelFlow (LevelManager, #27). Empty = the first one in the scene at Start.")]
         [SerializeField] MonoBehaviour flow;
+        [Header("Search at Critical (#31)")]
+        [Tooltip("Optional: walks the cat while Searching. TEMP(#123): the L1 stand-in until the shared NPC pathing exists.")]
+        [SerializeField] CatSearchWalker walker;
+        [Tooltip("Where the cat searches (the splash trap). Empty = where it sleeps.")]
+        [SerializeField] Transform searchCentre;
+        [Tooltip("How far around the centre it searches (m). Keep the fairway to the cup outside it.")]
+        [SerializeField] float searchRadius = 3f;
 
         IDangerTimer _danger;
+        ILevelFlow _flow;
+        Vector3 _home;
         Animator _animator;          // the rigged model's, if any
         Transform _headBone;
 
@@ -50,6 +62,7 @@ namespace Project3DGP.Game.Levels.Garden
 
         void Awake()
         {
+            _home = transform.position;
             _visual = transform.Find("Visual");
             _body = Part("Body");
             _earLeft = Part("EarLeft");
@@ -86,7 +99,10 @@ namespace Project3DGP.Game.Levels.Garden
         // The danger timer drives the cat; no timer yet (no LevelManager, or the TEMP wiring) = the test keys do.
         void Start()
         {
-            _danger = LevelFlowFinder.Find(flow)?.Danger;
+            _flow = LevelFlowFinder.Find(flow);
+            if (_flow != null)
+                _flow.LevelFailed += OnLevelFailed;
+            _danger = _flow?.Danger;
             if (_danger == null)
                 return;
             _danger.StateChanged += OnDangerChanged;
@@ -97,7 +113,11 @@ namespace Project3DGP.Game.Levels.Garden
         {
             if (_danger != null)
                 _danger.StateChanged -= OnDangerChanged;
+            if (_flow != null)
+                _flow.LevelFailed -= OnLevelFailed;
         }
+
+        void OnLevelFailed() => SetAlert(CatAlert.TimeUp);
 
         // CatAlert has the same order as DangerState: Normal = Calm, Warning, Critical, Failed = TimeUp.
         void OnDangerChanged(DangerState state) => SetAlert((CatAlert)(int)state);
@@ -108,9 +128,22 @@ namespace Project3DGP.Game.Levels.Garden
         {
             if (Animated)
                 _animator.SetInteger("State", (int)next);
+            Walk(previous, next);
             StateChanged?.Invoke(next);
             if (next == CatState.Awake)
                 WokeUp?.Invoke();
+        }
+
+        void Walk(CatState previous, CatState next)
+        {
+            if (walker == null)
+                return;
+            if (next == CatState.Searching)
+                walker.SearchAround(searchCentre != null ? searchCentre.position : _home, searchRadius);
+            else if (next == CatState.Awake)
+                walker.Stop();
+            else if (previous == CatState.Searching)
+                walker.WalkTo(_home);
         }
 
         void Update()
@@ -228,5 +261,12 @@ namespace Project3DGP.Game.Levels.Garden
         }
 
         internal void SetFlowForTests(MonoBehaviour levelFlow) => flow = levelFlow;
+
+        internal void SetSearchForTests(CatSearchWalker searchWalker, Transform centre, float radius)
+        {
+            walker = searchWalker;
+            searchCentre = centre;
+            searchRadius = radius;
+        }
     }
 }

@@ -89,6 +89,7 @@ namespace Project3DGP.EditorTools
             so.FindProperty("stageIcon").objectReferenceValue = icon;
             so.FindProperty("strokesLabel").objectReferenceValue = strokes;
             so.ApplyModifiedPropertiesWithoutUndo();
+            CatStageIconsMenu.AssignTo(hud);   // the cat-face sprites, once rendered (Game > Render Cat Stage Icons)
             return hud;
         }
 

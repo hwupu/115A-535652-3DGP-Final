@@ -17,7 +17,12 @@ namespace Project3DGP.Game.Player
     ///   exit opened -> WalkTo(exit.WalkTarget) (LevelManager then loads the next level; here it only logs)
     /// Test keys (Input System): C = PlayCelebrate, X = PlayFail, G = open the exit (as if all goals were met).
     /// TEMP(#27): also a minimal ILevelFlow, so the HUD menu button, Esc and the pause dialog work in the levels:
-    /// pause (timeScale 0, shot input off), Retry (reloads the scene), Main menu (loads MainMenu). No timer or strokes.
+    /// pause (timeScale 0, shot input off), Retry (reloads the scene), Main menu (loads MainMenu).
+    /// Optional timer, strokes and goals (L1, Magic > Level > Garden: Turn On Timer; empty = none, as in L2/L3), wired
+    /// as docs/danger-timer.md and docs/cup-scoring.md describe for LevelManager:
+    ///   Start -> danger.Begin     shot -> danger.ApplyShot + score.CountStroke     ball stops -> danger.OnBallAtRest
+    ///   pause -> danger.Pause / Resume     danger Failed -> the level fails (as ForceFail)
+    ///   all goals met -> danger.Pause, GameSession.RecordResult, LevelCompleted, exit.Open
     /// ILevelCheats: GodKeys F6 fails the level (LevelFailed -> cat wakes up in L1, then the time-up dialog).
     /// </summary>
     public class GolferAvatarTestWiring : MonoBehaviour, ILevelFlow, ILevelCheats
@@ -30,26 +35,35 @@ namespace Project3DGP.Game.Player
         [Tooltip("On = the avatar teleports to the ball when it stops (classic). Off = explore mode (#19): " +
                  "PlayerModeController lets the player walk to the ball; the stance is kept only while shooting.")]
         [SerializeField] bool teleportToBall = true;
+        [Header("Optional: timer, strokes, goals (TEMP(#27))")]
+        [Tooltip("The level's DangerManager (#7). Empty = no timer.")]
+        [SerializeField] DangerManager danger;
+        [Tooltip("The level's ScoreKeeper (#18). Empty = no strokes.")]
+        [SerializeField] ScoreKeeper score;
+        [Tooltip("The level's LevelGoals (#18). Empty = only the G key / GodKeys open the exit.")]
+        [SerializeField] LevelGoals goals;
 
         // ---------- TEMP(#27) ILevelFlow: LevelManager does all of this ----------
-        public LevelPhase Phase => _failed ? LevelPhase.Failed : exit != null && exit.IsOpen ? LevelPhase.Completed : LevelPhase.Playing;
-        public IDangerTimer Danger => null;     // DangerManager (#7)
-        public IStrokeCounter Strokes => null;  // ScoreKeeper (#18)
+        public LevelPhase Phase => _failed ? LevelPhase.Failed : _completed || (exit != null && exit.IsOpen) ? LevelPhase.Completed : LevelPhase.Playing;
+        public IDangerTimer Danger => danger;   // DangerManager (#7)
+        public IStrokeCounter Strokes => score; // ScoreKeeper (#18)
         public bool IsPaused { get; private set; }
         public event Action<bool> PausedChanged;
-        public event Action LevelStarted { add { } remove { } }
-        public event Action<LevelResult> LevelCompleted { add { } remove { } }
+        public event Action LevelStarted;
+        public event Action<LevelResult> LevelCompleted;
         public event Action LevelFailed;
 
-        bool _failed;
+        bool _failed, _completed;
 
-        /// <summary>GodKeys F6 (#143): time up now; GardenCatTestKeys wakes the cat, LevelMenus shows the time-up dialog.</summary>
+        /// <summary>GodKeys F6 (#143) and the timer running out: the cat wakes, LevelMenus shows the time-up dialog.</summary>
         public void ForceFail()
         {
             if (Phase != LevelPhase.Playing)
                 return;
+            _failed = true;   // first: unpausing must not resume the timer (and re-enter here through Failed)
             SetPaused(false);
-            _failed = true;
+            if (danger != null)
+                danger.Pause();
             shot.InputEnabled = false;
             LevelFailed?.Invoke();
         }
@@ -59,6 +73,11 @@ namespace Project3DGP.Game.Player
             if (paused == IsPaused)
                 return;
             IsPaused = paused;
+            if (danger != null)
+            {
+                if (paused) danger.Pause();
+                else if (Phase == LevelPhase.Playing) danger.Resume();
+            }
             Time.timeScale = paused ? 0f : 1f;
             shot.InputEnabled = !paused && (exit == null || !exit.IsOpen);
             PausedChanged?.Invoke(paused);
@@ -86,6 +105,9 @@ namespace Project3DGP.Game.Player
         {
             avatar.SetTool(shot.CurrentClub);
             avatar.TeleportTo(ball.Position, shot.AimYaw);
+            if (danger != null)
+                danger.Begin();
+            LevelStarted?.Invoke();
         }
 
         void OnEnable()
@@ -95,6 +117,10 @@ namespace Project3DGP.Game.Player
             shot.ClubChanged += avatar.SetTool;
             if (exit != null)
                 exit.Opened += OnExitOpened;
+            if (danger != null)
+                danger.StateChanged += OnDangerChanged;
+            if (goals != null)
+                goals.AllMet += OnAllGoalsMet;
         }
 
         void OnDisable()
@@ -104,6 +130,35 @@ namespace Project3DGP.Game.Player
             shot.ClubChanged -= avatar.SetTool;
             if (exit != null)
                 exit.Opened -= OnExitOpened;
+            if (danger != null)
+                danger.StateChanged -= OnDangerChanged;
+            if (goals != null)
+                goals.AllMet -= OnAllGoalsMet;
+        }
+
+        void OnDangerChanged(DangerState state)
+        {
+            if (state == DangerState.Failed)
+                ForceFail();
+        }
+
+        // Called by the cup before the ball stops: pause first, so the last shot can't fail the level (danger-timer.md).
+        void OnAllGoalsMet()
+        {
+            if (Phase != LevelPhase.Playing)
+                return;
+            _completed = true;
+            if (danger != null)
+                danger.Pause();
+            var result = score != null
+                ? score.BuildResult(danger != null ? danger.RemainingSeconds : 0f)
+                : new LevelResult(SceneManager.GetActiveScene().name, 0, danger != null ? danger.RemainingSeconds : 0f, 0);
+            var session = Session.GameSession.Instance;
+            if (session != null)
+                session.RecordResult(result);
+            LevelCompleted?.Invoke(result);
+            if (exit != null)
+                exit.Open();
         }
 
         void Update()
@@ -131,9 +186,19 @@ namespace Project3DGP.Game.Player
 
         void OnCameToRest()
         {
+            if (danger != null)
+                danger.OnBallAtRest();
             if (teleportToBall && (exit == null || !exit.IsOpen))
                 avatar.TeleportTo(ball.Position, shot.AimYaw);
         }
-        void OnShotTaken(ShotInfo info) => avatar.PlaySwing(info.Club);
+
+        void OnShotTaken(ShotInfo info)
+        {
+            if (danger != null)
+                danger.ApplyShot(info);
+            if (score != null)
+                score.CountStroke(info);
+            avatar.PlaySwing(info.Club);
+        }
     }
 }
