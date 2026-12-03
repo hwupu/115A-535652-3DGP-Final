@@ -18,7 +18,7 @@ namespace Project3DGP.Game.Levels.Garden
     ///   Awake       stands up, eyes wide, tail up, stares at the ball
     /// Wiring (#31): at Start the cat follows the level's danger timer (ILevelFlow.Danger, DangerManager #7):
     /// Normal / Warning / Critical / Failed -> SetAlert. The level failing (time up, GodKeys F6) also wakes it.
-    /// F1-F4 on GardenCatTestKeys (TEMP(#7)) still set the stage by hand for testing.
+    /// GodKeys F2 / F3 jump the timer to Warning / Critical for testing.
     /// Search (#31): with a Walker, Searching walks around Search Centre (the splash trap) within Search Radius;
     /// leaving Searching walks back to where the cat slept, and waking up (time up) stops it where it is.
     /// </summary>
@@ -96,7 +96,7 @@ namespace Project3DGP.Game.Levels.Garden
         }
         void OnDisable() => machine.StateChanged -= OnMachineStateChanged;
 
-        // The danger timer drives the cat; no timer yet (no LevelManager, or the TEMP wiring) = the test keys do.
+        // The danger timer drives the cat; no timer in the level = the cat stays as it is (SetAlert by hand).
         void Start()
         {
             _flow = LevelFlowFinder.Find(flow);

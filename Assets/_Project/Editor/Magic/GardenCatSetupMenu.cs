@@ -3,13 +3,12 @@ using Project3DGP.Game.Levels.Garden;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Project3DGP.EditorTools
 {
     /// <summary>
     /// Magic > Level > Garden: Set Up Cat (#21): in L1_Garden, adds GardenCat to Gameplay/Hazards/Cat (looking at
-    /// the ball) and the TEMP(#7) Systems/CatTestKeys_TEMP (F1-F4 = danger stages) until DangerManager exists.
+    /// the ball); the level's danger timer drives it (Garden: Turn On Timer; GodKeys F2 / F3 jump to Warning / Critical).
     /// Adds eyes to the Cat prefab once. Only what is missing; one Undo step; the scene is not saved.
     /// Run Magic > Level > Add Ball, Shot and Avatar first, so the cat has a ball to watch.
     /// </summary>
@@ -17,7 +16,6 @@ namespace Project3DGP.EditorTools
     {
         const string SceneName = "L1_Garden";
         const string CatPath = "Gameplay/Hazards/Cat";
-        public const string TestKeysName = "CatTestKeys_TEMP";
 
         [MenuItem(MagicMenuUtil.Root + "Level/Garden: Set Up Cat", priority = MagicMenuUtil.LevelPriority + 21)]
         static void SetUp()
@@ -52,25 +50,10 @@ namespace Project3DGP.EditorTools
                 added++;
             }
 
-            if (Object.FindAnyObjectByType<GardenCatTestKeys>(FindObjectsInactive.Include) == null)
-            {
-                var go = new GameObject(TestKeysName);
-                SceneManager.MoveGameObjectToScene(go, scene);
-                go.transform.SetParent(LevelSkeleton.Find(scene, "Systems").transform, false);
-                var keys = go.AddComponent<GardenCatTestKeys>();
-                var so = new SerializedObject(keys);
-                so.FindProperty("cat").objectReferenceValue = cat;
-                so.FindProperty("shot").objectReferenceValue = Object.FindAnyObjectByType<ShotController>(FindObjectsInactive.Include);
-                so.ApplyModifiedPropertiesWithoutUndo();
-                Undo.RegisterCreatedObjectUndo(go, "Add " + TestKeysName);
-                MagicMenuUtil.Log($"Added TEMP(#7) Systems/{TestKeysName} (F1-F4). Delete it when DangerManager drives the cat.");
-                added++;
-            }
-
             Undo.CollapseUndoOperations(undoGroup);
             if (added > 0)
                 EditorSceneManager.MarkSceneDirty(scene);
-            MagicMenuUtil.Log($"Garden cat: {added} added. Press Play and try F1-F4, then save the scene.");
+            MagicMenuUtil.Log($"Garden cat: {added} added. Press Play (F2 / F3 jump the timer), then save the scene.");
         }
     }
 }
