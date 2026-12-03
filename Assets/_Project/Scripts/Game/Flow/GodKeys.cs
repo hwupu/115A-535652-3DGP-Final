@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Project3DGP.Core.Cameras;
+using Project3DGP.Game.Danger;
 using Project3DGP.Game.Golf;
 using Project3DGP.Game.Player;
 using Project3DGP.Game.Scoring;
@@ -15,6 +16,8 @@ namespace Project3DGP.Game.Flow
     /// <summary>
     /// Dev cheats (#143) to reach the level ends quickly. Editor and development builds only (off in release builds).
     /// On the GameSession prefab (Magic > Game > Add God Keys), so every playable scene has them.
+    ///   F2  Warning now, F3 Critical now: the danger timer is fast-forwarded until it reaches that stage (for
+    ///       screenshots and the cat's Critical search). Only forward: time never comes back (Retry resets it).
     ///   F5  first press, while the level has optional bonus targets not met yet (L1: the splash trap): the hamster
     ///       swings at it, the ball drops at its foot and it is met (the trap splashes and levels the hamster up to the
     ///       second club). Next press, the one-shot goal (demo): the
@@ -27,6 +30,8 @@ namespace Project3DGP.Game.Flow
     /// </summary>
     public class GodKeys : MonoBehaviour
     {
+        [SerializeField] Key warningKey = Key.F2;
+        [SerializeField] Key criticalKey = Key.F3;
         [SerializeField] Key goalKey = Key.F5;
         [SerializeField] Key timeUpKey = Key.F6;
         [SerializeField] Key victoryKey = Key.F7;
@@ -42,6 +47,10 @@ namespace Project3DGP.Game.Flow
             var keyboard = Keyboard.current;
             if (keyboard == null)
                 return;
+            if (keyboard[warningKey].wasPressedThisFrame)
+                SkipTo(DangerState.Warning);
+            if (keyboard[criticalKey].wasPressedThisFrame)
+                SkipTo(DangerState.Critical);
             if (keyboard[goalKey].wasPressedThisFrame)
                 OneShotGoal();
             if (keyboard[timeUpKey].wasPressedThisFrame)
@@ -245,6 +254,29 @@ namespace Project3DGP.Game.Flow
             if (exit != null && !exit.IsOpen)
                 exit.Open();   // until LevelGoals (#18) opens it when all goals are met
             Log($"one-shot goal: {goals.Count} goal(s) met{(exit != null ? ", exit open" : ", no exit in this level")}");
+        }
+
+        /// <summary>
+        /// F2 / F3: fast-forwards the level's danger timer (DangerManager) in 1 s steps until it reaches the stage
+        /// (never into Failed). Ignored while the ball flies or the timer is paused, or once the stage is reached.
+        /// </summary>
+        public static void SkipTo(DangerState stage)
+        {
+            var flow = LevelFlowFinder.Find(null);
+            if (flow == null || flow.Phase != LevelPhase.Playing || flow.Danger is not DangerManager danger)
+            {
+                Log($"skip to {stage}: no running danger timer in this level");
+                return;
+            }
+            if (flow.IsPaused)
+                flow.SetPaused(false);
+            var skipped = 0;
+            while (danger.IsRunning && danger.State < stage && danger.RemainingSeconds > 1f)
+            {
+                danger.Tick(1f);
+                skipped++;
+            }
+            Log($"skip to {stage}: {skipped} s skipped, {danger.RemainingSeconds:0} s left ({danger.State})");
         }
 
         public static void TimeUp()

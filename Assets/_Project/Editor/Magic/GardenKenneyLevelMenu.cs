@@ -44,7 +44,9 @@ namespace Project3DGP.EditorTools
         const float FairwayHalfWidth = 3f;
         const int Seed = 2026;
 
-        static readonly Vector3[] DefaultBends = { new(-12f, 0f, 2f), new(-5f, 0f, 12f), new(5f, 0f, 18f) };
+        // An S (PO 2026-12-03): up the west side, across the north, down past the sleeping cat, across the south, up the
+        // east side to the cup; clear of the pond (x 3..13, z 2..22) and the trees.
+        static readonly Vector3[] DefaultBends = { new(-18f, 0f, 14f), new(-7f, 0f, 16f), new(-6f, 0f, -14f), new(18f, 0f, -15f) };
         static readonly Color FogColor = new(0.68f, 0.74f, 0.96f);
         static readonly Color SunColor = new(1f, 0.94f, 0.8f);
 
@@ -138,7 +140,7 @@ namespace Project3DGP.EditorTools
                     bend.transform.localPosition = DefaultBends[i];
                 }
                 Undo.RegisterCreatedObjectUndo(root, "Add Fairway Path");
-                MagicMenuUtil.Log($"Added {PathRoot} with 3 bend markers (move them to reshape the trail)");
+                MagicMenuUtil.Log($"Added {PathRoot} with {DefaultBends.Length} bend markers (move them to reshape the trail)");
             }
             foreach (Transform bend in root.transform)
                 points.Add(Flat(bend.position));

@@ -13,12 +13,14 @@ namespace Project3DGP.EditorTools
     ///                               only while all four are still 0 (tuning in the Inspector is kept)
     ///   Systems/DangerManager       + DangerManager with that config (the slot from the level skeleton)
     ///   Systems/AvatarWiring_TEMP   its Danger, Score and Goals fields (ScoreKeeper and LevelGoals from Add Cup, Goals and Score)
+    ///   Systems/CatTestKeys_TEMP    removed (TEMP(#7) F1-F4 and its label; GodKeys F2 / F3 jump the timer instead)
     /// Only what is missing; one Undo step (the config asset excepted); the scene is marked dirty, not saved.
     /// </summary>
     public static class GardenTimerMenu
     {
         const string SceneName = "L1_Garden";
         const string ConfigPath = "Assets/_Project/Settings/Danger/L1_Garden.asset";
+        const string TestKeysName = "CatTestKeys_TEMP";
         const float StartSeconds = 150f, ShotCostSeconds = 10f, WarningBelowSeconds = 75f, CriticalBelowSeconds = 35f;
 
         [MenuItem(MagicMenuUtil.Root + "Level/Garden: Turn On Timer", priority = MagicMenuUtil.LevelPriority + 25)]
@@ -67,6 +69,15 @@ namespace Project3DGP.EditorTools
             changed += SetIfEmpty(wiring, "goals", goals);
             if (score == null || goals == null)
                 MagicMenuUtil.Log("No ScoreKeeper or LevelGoals in the scene: run Magic > Level > Add Cup, Goals and Score, then this again.");
+
+            // The TEMP(#7) cat test keys (F1-F4 + the label at the top) are replaced by the timer and GodKeys F2/F3.
+            var testKeys = LevelSkeleton.Find(scene, "Systems/" + TestKeysName);
+            if (testKeys != null)
+            {
+                Undo.DestroyObjectImmediate(testKeys);
+                MagicMenuUtil.Log($"Removed TEMP(#7) Systems/{TestKeysName} (now GodKeys F2 warning, F3 critical)");
+                changed++;
+            }
 
             Undo.CollapseUndoOperations(undoGroup);
             if (changed > 0)

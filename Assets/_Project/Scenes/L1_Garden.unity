@@ -29896,7 +29896,6 @@ Transform:
   - {fileID: 871537471}
   - {fileID: 1210270523}
   - {fileID: 910783225}
-  - {fileID: 808101903}
   - {fileID: 1566491377}
   - {fileID: 1492559180}
   - {fileID: 616878261}
@@ -31311,52 +31310,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5149015746068261815, guid: 9cfd25c8bc9bf4d0980eebb21b56ad4a, type: 3}
   m_PrefabInstance: {fileID: 1169075772}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &808101902
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 808101903}
-  - component: {fileID: 808101904}
-  m_Layer: 0
-  m_Name: CatTestKeys_TEMP
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &808101903
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 808101902}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 780809552}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &808101904
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 808101902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e188857593daa4cc68d6e3aa0e4eb997, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Levels.Garden.GardenCatTestKeys
-  cat: {fileID: 1317332853}
-  shot: {fileID: 1210270524}
 --- !u!1001 &808968668
 PrefabInstance:
   m_ObjectHideFlags: 0
