@@ -17,3 +17,23 @@
 
 ## Decisions / open questions
 - #7 can close: L1 runs the real timer and the TEMP keys are gone.
+
+## Part 2: F5 aims at the moved trap
+
+### Prompt (verbatim)
+> i moved the target position, update the F5 script. 150s is fine. cat only get partway is fine
+
+### What the AI did
+- F5's bonus shot now aims at the target's hit box (its first solid collider's bounds centre) instead of the object's position, so it follows the trap wherever it (or its parts) was moved. PO: the 150 s budget and the cat's partial path to the trap are accepted as they are.
+
+## Part 3: trap reset and the last two snapshots
+
+### Prompts (verbatim)
+> which editor script to reset my edits of splashtrap?
+
+> i have added the other 2 screenshots. please check. merge push, close
+
+### What the AI did
+- Reset: reload the unsaved scene, or delete the trap and rerun *Place Splash Trap*, *Kenney Course Objects*, *Set Up Cat Search* (the PO re-placed it; checked: Kenney button on, cat search centre on the new trap).
+- Checked and committed `docs/images/l1-garden-portal.png` (open gate glow, confetti, Lv3 + Sledgehammer) and `l1-garden-fail.png` (time up: red sky, angry cat icon, defeat animation). L1 now has 4 snapshots.
+- Noted: the level-up line reads "Level 3! New: Skill A" (placeholder skill name).
