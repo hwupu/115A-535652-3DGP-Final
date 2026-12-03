@@ -16,7 +16,7 @@ namespace Project3DGP.Game.Flow
     /// <summary>
     /// Dev cheats (#143) to reach the level ends quickly. Editor and development builds only (off in release builds).
     /// On the GameSession prefab (Magic > Game > Add God Keys), so every playable scene has them.
-    ///   F1  shows / hides the helper line at the top left: the keys, the level phase and the danger stage.
+    ///   F1  shows / hides the helper line at the top left: which key does what.
     ///   F2  Warning now, F3 Critical now: the danger timer is fast-forwarded until it reaches that stage (for
     ///       screenshots and the cat's Critical search). Only forward: time never comes back (Retry resets it).
     ///   F5  first press, while the level has optional bonus targets not met yet (L1: the splash trap): the hamster
@@ -36,7 +36,7 @@ namespace Project3DGP.Game.Flow
         [SerializeField] Key goalKey = Key.F5;
         [SerializeField] Key timeUpKey = Key.F6;
         [SerializeField] Key victoryKey = Key.F7;
-        [Tooltip("Shows / hides the helper line at the top left (which key does what, and the danger stage).")]
+        [Tooltip("Shows / hides the helper line at the top left (which key does what).")]
         [SerializeField] Key helpKey = Key.F1;
         [SerializeField] bool showHelp = true;
 
@@ -83,13 +83,10 @@ namespace Project3DGP.Game.Flow
                 _helpFlow = null;
                 return;
             }
-            var danger = _helpFlow.Danger;
-            var state = danger != null ? $"{danger.State}, {danger.RemainingSeconds:0} s left" : "no timer";
             var text = $"God keys: {helpKey} hide   {warningKey} warning   {criticalKey} critical   " +
-                       $"{goalKey} bonus / hole in one   {timeUpKey} time up   {victoryKey} victory" +
-                       $"\nLevel: {_helpFlow.Phase}   Danger: {state}";
-            GUI.Label(new Rect(11f, 11f, 1400f, 50f), text, Shadow);   // a dark copy behind keeps it readable on grass
-            GUI.Label(new Rect(10f, 10f, 1400f, 50f), text);
+                       $"{goalKey} bonus / hole in one   {timeUpKey} time up   {victoryKey} victory";
+            GUI.Label(new Rect(11f, 11f, 1400f, 25f), text, Shadow);   // a dark copy behind keeps it readable on grass
+            GUI.Label(new Rect(10f, 10f, 1400f, 25f), text);
         }
 
         static GUIStyle _shadow;
