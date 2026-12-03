@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4c44157d4e8048ec9b119787c820dd2, type: 3}
   m_Name: SkillA
   m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Session.SkillProfile
-  DisplayName: Skill A
-  Description: Placeholder skill, unlocked at level 3. The real skill is TBD.
+  DisplayName: Steady Paws
+  Description: 'Your paws are steady: the power marker moves 1.5x slower, so it is
+    easier to stop it where you want.'
+  MarkerCycleScale: 1.5
+  AimConeScale: 1
