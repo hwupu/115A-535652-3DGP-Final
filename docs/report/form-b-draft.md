@@ -41,7 +41,7 @@
 | # | Item | Above average needs | What we can claim today | Self-score | ☐ |
 |---|---|---|---|---|---|
 | 1 | Program source (team LOC) | 800+ | ~24,200 code lines of our own C# (§3) | **6** | ☐ |
-| 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) once #158 is merged and the skill assets are applied | ☐ |
+| 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) | ☐ |
 | 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (well over 100). L2/L3: ~29 skeleton objects | **2–3** (one level) | ☐ |
 | 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 0, Pongpat 0 | **2** | ☐ |
 | 5 | Sound effects | ≥ 4 **per member** | Henry ~18 cues + 3 music tracks. Bahadir 0, Pongpat 0 (L2/L3 `SoundSet`s exist but no `GameplaySounds` in those scenes) | **2** | ☐ |

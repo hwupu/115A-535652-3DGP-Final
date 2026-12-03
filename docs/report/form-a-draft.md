@@ -77,6 +77,7 @@ God keys (#143, `Scripts/Game/Flow/GodKeys.cs`, Editor and development builds on
 
 | Key | Effect |
 |---|---|
+| F1 | Show / hide the god-keys helper line at the top left (#163) |
 | F2 / F3 | Jump the danger timer to Warning / Critical (cat twitches / searches) |
 | F5 | 1st press: hit the bonus target (L1 splash trap → level up). Next press: scripted hole in one, all goals met, portal opens |
 | F6 | Time up: fail scene (cat wakes) + time-up dialog |

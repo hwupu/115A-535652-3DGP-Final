@@ -1,6 +1,6 @@
 # FSM inventory — DRAFT for paper review (#79)
 
-> **Status:** draft, 2026-12-03. Built from the code on `main` as of that date. Print it, mark it up, and put corrections back in #79.
+> **Status:** draft, 2026-12-03. Built from the code on `main` as of that date. Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
 > The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
 
 **Course requirements**
