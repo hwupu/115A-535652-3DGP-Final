@@ -273,16 +273,16 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 | Bahadir | Camera MVP + explore mode (#19), final build (#53) ☐ add open work when merged (#10, #23, #24, #34, #40, #42, #45, #75, #123, #125) |
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics (#17, open) ☐ add open work when merged (#11, #25, #26, #27, #33, #41, #43, #44, #50, #73, #76) |
 
-### 16.2 Lines of code per member ⚠️ (replace with #82 tool output)
-Raw `git blame` of our `.cs` files under `Assets/_Project/` on `main`, 2026-12-03. **Includes blank lines and comments**; #82 will give the official count.
+### 16.2 Lines of code per member ✅ (#82)
+From `tools/loc-by-author.sh` at commit `c30a545` (2026-12-04): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
 
-| Member | Game + Core | Editor tools | Mini-exercises | Tests | Total (raw) |
-|---|---|---|---|---|---|
-| Henry (Henry Wu + Pu-Hsuan Wu) | 6,472 | 9,881 | 1,125 | 2,213 | **19,691** |
-| Pongpat | 803 | 2,768 | 1,152 | 3,549 | **8,272** |
-| Bahadir | 732 | 231 | 439 | 0 | **1,402** |
+| Member | Game | Core | Editor tools | Mini-exercises | Tests | **Code lines (all)** |
+|---|---|---|---|---|---|---|
+| Henry | 3,953 | 929 | 8,284 | 759 | 1,913 | **15,838** (19,831) |
+| Pongpat | 349 | 287 | 2,524 | 1,015 | 3,166 | **7,341** (8,272) |
+| Bahadir | 392 | 157 | 193 | 304 | 0 | **1,046** (1,402) |
 
-☐ Decide what counts as "LOC" (Editor tools? tests? comments?) and say it in the report.
+☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 4,882 · Pongpat 636 · Bahadir 549.
 
 ### 16.3 Artwork per member (with figures) ⚠️ **[SNAP]**
 | Member | Artwork | Figure |

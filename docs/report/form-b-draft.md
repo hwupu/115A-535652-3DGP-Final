@@ -19,7 +19,7 @@
 
 | | Today (self-estimate) | If L2 + L3 reach L1's level by Dec 14 |
 |---|---|---|
-| Core items (12 × 6 = 72) | ~40 | ~66–72 |
+| Core items (12 × 6 = 72) | ~42 | ~66–72 |
 | Missing-level penalty | **−60** | 0 |
 
 ☐ PO: raise this at the next sprint planning; Demo 2 (Dec 14) is the feature freeze.
@@ -40,8 +40,8 @@
 
 | # | Item | Above average needs | What we can claim today | Self-score | ☐ |
 |---|---|---|---|---|---|
-| 1 | Program source (team LOC) | 800+ | ~29,000 raw lines of our own C# (§3) | **6** | ☐ |
-| 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs unlock (Lv 1/2/4). SkillA (Lv 3) and SkillB (Lv 5) are **placeholders**: `HasSkill` is never used in gameplay | **4** (5 levels, 3 skills) | ☐ |
+| 1 | Program source (team LOC) | 800+ | ~24,200 code lines of our own C# (§3) | **6** | ☐ |
+| 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) once #158 is merged and the skill assets are applied | ☐ |
 | 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (well over 100). L2/L3: ~29 skeleton objects | **2–3** (one level) | ☐ |
 | 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 0, Pongpat 0 | **2** | ☐ |
 | 5 | Sound effects | ≥ 4 **per member** | Henry ~18 cues + 3 music tracks. Bahadir 0, Pongpat 0 (L2/L3 `SoundSet`s exist but no `GameplaySounds` in those scenes) | **2** | ☐ |
@@ -57,7 +57,7 @@
 ### 2.2 Write-out for the paper form (L1 only, today)
 
 Copy the items, with counts, into Form B:
-- **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Mysterious wand (Lv 4).
+- **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Steady Paws skill (Lv 3), Mysterious wand (Lv 4), Eagle Eye skill (Lv 5).
 - **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies.
 - **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, ending.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
@@ -80,7 +80,7 @@ Copy the items, with counts, into Form B:
 | NPC skills | 5 (cat) | ❌ #24, #34 | ❌ #26 |
 | Lighting ≥ 3 / level | ✅ | ❌ | ❌ |
 
-Henry could still close two group-level gaps: **real skills** for SkillA/SkillB (leveling → 6) and **placing the Lever** (one more interaction): #158. ☐ PO decides.
+Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's rescue switch (Pongpat's Lake greybox tool), so it counts in L3, not L1.
 
 ### 2.4 Particle inventory (for report §10)
 
@@ -124,13 +124,13 @@ Henry could still close two group-level gaps: **real skills** for SkillA/SkillB 
 | 2000–3000 | +5 to +9 |
 | 1500–2000 | +1 to +4 |
 
-Raw `git blame` of our `.cs` files under `Assets/_Project/` (includes blank lines and comments; **replace with the #82 tool** before printing):
+From `tools/loc-by-author.sh` (#82) at `c30a545`, 2026-12-04. **Code lines** (no blank or comment-only lines):
 
-| Member | Game + Core | Editor | Mini-ex | Tests | Total (raw) | Likely bonus |
+| Member | Game + Core | Editor | Mini-ex | Tests | Code lines | Likely bonus |
 |---|---|---|---|---|---|---|
-| Henry | 6,472 | 9,881 | 1,125 | 2,213 | 19,691 | +10 |
-| Pongpat | 803 | 2,768 | 1,152 | 3,549 | 8,272 | +10 if Editor/tests count; Game + Core alone < 1500 |
-| Bahadir | 732 | 231 | 439 | 0 | 1,402 | 0 today |
+| Henry | 4,882 | 8,284 | 759 | 1,913 | 15,838 | +10 |
+| Pongpat | 636 | 2,524 | 1,015 | 3,166 | 7,341 | +10 if Editor/tests count; Game + Core alone < 1500 |
+| Bahadir | 549 | 193 | 304 | 0 | 1,046 | 0 today |
 
 ☐ Ask the TA which code counts (Editor tools? tests? mini-exercises?).
 
@@ -161,6 +161,6 @@ Raw `git blame` of our `.cs` files under `Assets/_Project/` (includes blank line
 2. ☐ Raise the L2/L3 state with Bahadir and Pongpat now (−60 risk); agree a Dec 14 minimum per level (playable, ≥ 100 objects, 5 FX, 4 sounds, 1 monster FSM).
 3. ☐ What LOC counts for the individual bonus (Editor tools, tests)?
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?
-5. ☐ Make SkillA/SkillB real skills (leveling 4 → 6)?
+5. ✅ Real skills picked and built (#158): Steady Paws, Eagle Eye.
 6. ☐ Place explore mode (#125) and LevelManager (#27) in the scenes so Player mode and Level flow count as running FSMs.
 7. ☐ "Others" items to write on the form.
