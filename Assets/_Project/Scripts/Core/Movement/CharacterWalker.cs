@@ -168,11 +168,18 @@ namespace Project3DGP.Core.Movement
                 _verticalSpeed += gravity * Time.deltaTime;
 
             // 5. Move. The controller stops at walls and slides along them.
-            _controller.Move((_horizontalVelocity + Vector3.up * _verticalSpeed) * Time.deltaTime);
+            var before = transform.position;
+            var hits = _controller.Move((_horizontalVelocity + Vector3.up * _verticalSpeed) * Time.deltaTime);
 
-            // 6. Keep only the motion that really happened: hitting a wall takes the momentum away.
-            var velocity = _controller.velocity;
-            _horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+            // 6. Only when we hit something at the side (a wall), keep just the motion that really happened:
+            //    the momentum into the wall is lost, the sliding along it stays. Without a side hit the momentum
+            //    is kept as it is. (Always copying the measured motion made the walker stick at high frame rates:
+            //    the first tiny step from standing got lost, so the speed was reset to 0 every frame.)
+            if ((hits & CollisionFlags.Sides) != 0 && Time.deltaTime > 0f)
+            {
+                var moved = (transform.position - before) / Time.deltaTime;
+                _horizontalVelocity = new Vector3(moved.x, 0f, moved.z);
+            }
             Speed = _horizontalVelocity.magnitude;
         }
     }
