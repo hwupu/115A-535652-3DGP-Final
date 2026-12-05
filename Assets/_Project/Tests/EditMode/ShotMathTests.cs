@@ -41,6 +41,15 @@ namespace Project3DGP.Game.Tests
         }
 
         [Test]
+        public void ShotYaw_UsesTheGivenCone_ForSkills()   // #158: Eagle Eye halves the club's 10 degree cone
+        {
+            Assert.That(ShotMath.ShotYaw(5f, 90f, 1f), Is.EqualTo(92.5f).Within(1e-4f));
+            var v = ShotMath.Velocity(_club, 5f, aimYaw: 90f, power01: 1f, spread: -1f);
+            var flatYaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg;
+            Assert.That(flatYaw, Is.EqualTo(87.5f).Within(1e-3f));
+        }
+
+        [Test]
         public void Velocity_HasSpeedPitchAndYaw()
         {
             var v = ShotMath.Velocity(_club, aimYaw: 90f, power01: 1f, spread: 0f);   // yaw 90 = +X

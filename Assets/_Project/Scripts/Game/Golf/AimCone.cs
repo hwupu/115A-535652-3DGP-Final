@@ -34,7 +34,7 @@ namespace Project3DGP.Game.Golf
             if (!visible)
                 return;
 
-            var halfCone = shot.CurrentClub.AimConeDegrees * 0.5f;
+            var halfCone = shot.AimConeDegrees * 0.5f;   // the club's cone, narrowed by skills (#158)
             var yaw = shot.AimYaw;   // TEMP(#19): CameraRig.AimYaw
             var origin = ball.Position + Vector3.up * lift;
             // Quaternion.Euler(0, angle, 0) * forward = a flat arrow turned to that yaw.

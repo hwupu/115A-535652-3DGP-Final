@@ -28,6 +28,9 @@ namespace Project3DGP.Game.Golf
         [SerializeField] bool clubsFromSession = true;
 
         GameSession _session;
+        // Unlocked skills (#158) scale the club's Control and Accuracy; 1 = no skill.
+        float _markerCycleScale = 1f;
+        float _aimConeScale = 1f;
 
         readonly PingPongGauge _marker = new();
         bool _pointerOverUi;   // a click on a HUD button (e.g. Menu) must not also shoot
@@ -37,6 +40,10 @@ namespace Project3DGP.Game.Golf
         public IReadOnlyList<ClubProfile> AvailableClubs => clubs;
         /// <summary>Power marker position 0..1 for the HUD power meter.</summary>
         public float PowerMarker01 => _marker.Value01;
+        /// <summary>The current club's aim cone (full width, degrees), narrowed by unlocked skills (#158). The AimCone draws it.</summary>
+        public float AimConeDegrees => CurrentClub != null ? CurrentClub.AimConeDegrees * _aimConeScale : 0f;
+        /// <summary>Seconds for one up-and-down of the power marker: the club's, slowed by unlocked skills (#158).</summary>
+        public float MarkerCycleSeconds => CurrentClub != null ? CurrentClub.MarkerCycleSeconds * _markerCycleScale : 0f;
         /// <summary>LevelManager turns it off on complete / fail / pause.</summary>
         public bool InputEnabled { get; set; } = true;
         // Where the player is aiming now (degrees). TEMP(#19): replace with CameraRig.AimYaw. Internal on purpose:
@@ -72,6 +79,7 @@ namespace Project3DGP.Game.Golf
 
         void SyncClubsFromSession()
         {
+            ApplySkills();
             if (_session.UnlockedClubs.Count == 0)
                 return;   // a session without clubs: keep the Inspector list
             clubs = new List<ClubProfile>(_session.UnlockedClubs);
@@ -101,7 +109,8 @@ namespace Project3DGP.Game.Golf
 
         void Update()
         {
-            _marker.Tick(Time.deltaTime);
+            if (InputEnabled)   // input off (walking to the exit, game over, demo shot): the meter waits
+                _marker.Tick(Time.deltaTime);
             // Read here, not in OnShoot: the Input System UI module can't answer during input callbacks.
             _pointerOverUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
@@ -111,9 +120,28 @@ namespace Project3DGP.Game.Golf
             if (club == null || club == CurrentClub)
                 return;
             CurrentClub = club;
-            // Control: the club decides how fast the marker runs (one up-and-down = MarkerCycleSeconds).
-            _marker.CyclesPerSecond = 1f / Mathf.Max(0.1f, club.MarkerCycleSeconds);
+            ApplyMarkerSpeed();
             ClubChanged?.Invoke(club);
+        }
+
+        // Control: the club (and Steady Paws, #158) decides how fast the marker runs (one up-and-down = MarkerCycleSeconds).
+        void ApplyMarkerSpeed()
+        {
+            if (CurrentClub != null)
+                _marker.CyclesPerSecond = 1f / Mathf.Max(0.1f, MarkerCycleSeconds);
+        }
+
+        // Skills (#158): multiply the effects of every unlocked skill (a level-up raises GameSession.Changed).
+        void ApplySkills()
+        {
+            _markerCycleScale = 1f;
+            _aimConeScale = 1f;
+            foreach (var skill in _session.UnlockedSkills)
+            {
+                _markerCycleScale *= skill.MarkerCycleScale;
+                _aimConeScale *= skill.AimConeScale;
+            }
+            ApplyMarkerSpeed();
         }
 
         /// <summary>Clubs can change only while aiming (keys, wheel, the HUD club panel).</summary>
@@ -144,11 +172,37 @@ namespace Project3DGP.Game.Golf
             var power = _marker.Stop();                       // the player's timing = the power
             var aimYaw = AimYaw;
             var spread = UnityEngine.Random.Range(-1f, 1f);   // accuracy: somewhere inside the cone
-            var velocity = ShotMath.Velocity(CurrentClub, aimYaw, power, spread);
+            var velocity = ShotMath.Velocity(CurrentClub, AimConeDegrees, aimYaw, power, spread);
 
             SetPhase(ShotPhase.InFlight);
             ball.Hit(velocity);
             ShotTaken?.Invoke(new ShotInfo(CurrentClub, aimYaw, power, velocity));
+        }
+
+        /// <summary>
+        /// Dev cheat (GodKeys F5 demo, #143): a perfect shot into target with the current club. Same events as a
+        /// click (ShotTaken: swing, sound, stroke); the ball leaves after launchDelay (the swing's impact) and flies a
+        /// scripted arc (GolfBall.FlyTo), then comes to rest there and landed is called. Ignores InputEnabled.
+        /// False if no shot is possible now (ball moving, no club).
+        /// </summary>
+        public bool TakeScriptedShot(Vector3 target, float launchDelay, Action landed = null)
+        {
+            if (Phase != ShotPhase.Aiming || !ball.IsAtRest || CurrentClub == null)
+                return false;
+            var from = ball.Position;
+            var flat = target - from;
+            flat.y = 0f;
+            var distance = flat.magnitude;
+            var seconds = Mathf.Clamp(distance / 12f, 0.8f, 3.5f);   // about 12 m/s across the ground
+            var apex = Mathf.Clamp(distance * 0.3f, 1.5f, 12f);
+            var aimYaw = Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
+            var velocity = (target - from) / seconds + Vector3.up * (4f * apex / seconds);   // the arc's launch velocity
+
+            _marker.Stop();
+            SetPhase(ShotPhase.InFlight);
+            ball.FlyTo(target, launchDelay, seconds, apex, landed);
+            ShotTaken?.Invoke(new ShotInfo(CurrentClub, aimYaw, 1f, velocity));
+            return true;
         }
 
         void OnBallCameToRest()

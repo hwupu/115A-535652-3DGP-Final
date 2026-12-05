@@ -8,17 +8,28 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Character reference art (docs only) | Google Gemini (AI-generated) | AI-generated | AI-generated, own use |
 | Pongpat 4.C.4 primitive materials (Character, Movable Cube, Boundary) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Pongpat 4.E.2 primitive materials (Arena, Walls, Amber, Frost, Monsters, Seeds) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
+| Pongpat 4.D.3 primitive and particle materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives and particle settings) | Original project work; no third-party content |
+| Pongpat 4.E.1 primitive materials (Player, CreatureA, CreatureB, Arena) | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives and plain colours) | Original project work; no third-party content |
+| Shared surface physics presets and test-ramp Sand colour (#17) | Pongpat (@empongpat) + Codex | Project Magic tools (Unity physics settings and plain colour; reuses project primitive materials) | Original project work; no third-party content |
+| Golf ball physics material (existing tuning; import-extension repair #17) | Henry (@hwupu); repair by Pongpat (@empongpat) + Codex | Project Magic tools / Unity AssetDatabase | Original project work; no third-party content |
+| Cup scoring prefab and shared ScoreKeeper prefab (#18) | Henry (@hwupu), original primitive cup; Pongpat (@empongpat) + Codex, scoring setup | Project Magic tools (existing cup/flag and placeholder materials) | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
 | L2 Windy Desert materials and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
 | invalid1.wav | mmaal | https://freesound.org/s/663859/ | CC0 |
 | Prince hamster (hero) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Princess hamster 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Sir Grumblepaws (cat) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
+| Golf Club And Ball 3D model (modified) | Yanez Designs | https://skfb.ly/6ARt8 | CC BY 4.0 |
+| Sledgehammer Weapon [Free Download] 3D model (modified) | scrampunk | https://skfb.ly/6vQU7 | CC BY 4.0 |
+| Cardcaptor Sakura wand 3D model (modified; fan art of CLAMP's Cardcaptor Sakura) | Akiko.Tomiyoshi | https://skfb.ly/6YvrV | CC BY 4.0 |
+| Main menu background and title lettering | Henry (@hwupu), generated with Google Gemini | AI-generated | AI-generated, own use |
 | Lilita One font | Juan Montoreano | https://fonts.google.com/specimen/Lilita+One | SIL OFL 1.1 |
 | Farm Game UI - Starter 2D | maanetorn | https://assetstore.unity.com/packages/slug/318607 | Unity Asset Store EULA (not redistributed) |
 | Platformer Kit | Kenney | https://kenney.nl/assets/platformer-kit | CC0 |
 | Mini Forest | Kenney | https://kenney.nl/assets/mini-forest | CC0 |
+| Minigolf Kit | Kenney | https://kenney.nl/assets/minigolf-kit | CC0 |
 | Mini Arena | Kenney | https://kenney.nl/assets/mini-arena | CC0 |
 | Pirate Kit | Kenney | https://kenney.nl/assets/pirate-kit | CC0 |
 | Graveyard Kit | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 |

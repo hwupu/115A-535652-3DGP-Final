@@ -95,6 +95,16 @@ namespace Project3DGP.Game.Session
         /// <summary>Shot skills (#70): code checks this before using a skill's effect.</summary>
         public bool HasSkill(SkillProfile skill) => skill != null && _data.HasSkill(skill.name);
 
+        /// <summary>The skills of the unlock table that are unlocked now (#158): ShotController applies their effects.</summary>
+        public IEnumerable<SkillProfile> UnlockedSkills
+        {
+            get
+            {
+                foreach (var unlock in unlocks)
+                    if (unlock != null && HasSkill(unlock.Skill)) yield return unlock.Skill;
+            }
+        }
+
         /// <summary>The unlock rows of exactly this level (the level-up notice lists them).</summary>
         public IEnumerable<LevelUnlock> UnlocksAt(int level)
         {

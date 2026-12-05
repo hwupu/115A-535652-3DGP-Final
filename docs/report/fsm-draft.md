@@ -1,0 +1,146 @@
+# FSM inventory — DRAFT for paper review (#79)
+
+> **Status:** draft, 2026-12-03. Built from the code on `main` as of that date. Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
+> The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
+
+**Course requirements**
+- Form B (program): **>= 5 FSMs, each >= 4 states** (3–4 FSMs = partial).
+- Form A (presentation, 5 pts): show **>= 3 FSMs**, explain the overall workflow, explain **one in detail**.
+- Report: FSM diagrams in the evidence section.
+
+**Where we stand:** only **2 FSMs run in the game today** (Cat, Danger). Player mode and Level flow are written but not running in a scene, Shot has 2 states, and the Scarab and Guardian FSMs are not built yet.
+
+## 1. Inventory
+
+| # | FSM | Owner | States (count) | Source file | Counts? | Review ☐ |
+|---|---|---|---|---|---|---|
+| 1 | L1 cat alert | Henry | Asleep, Twitching, Suspicious, Searching, Awake (5) | `Scripts/Game/Levels/Garden/CatAlertMachine.cs` (shown by `GardenCat.cs`) | ✅ | ☐ |
+| 2 | Danger timer | Henry (interface) / Pongpat (impl.) | Normal, Warning, Critical, Failed (4) | `Scripts/Game/Danger/IDangerTimer.cs`, `DangerManager.cs` | ✅ | ☐ |
+| 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ⚠️ code done, but **not placed in any scene** (#125) | ☐ |
+| 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs` | ⚠️ the enum is done, but the real LevelManager (#27) is still open. Only test stand-ins exist today. | ☐ |
+| 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
+| 6 | L2 scarab | Bahadir | _TBD_ (#24, #34) | _not built_ | ❓ | ☐ |
+| 7 | L3 puzzle / clockwork guardian | Pongpat | _TBD_ (#26) | _not built_ | ❓ | ☐ |
+
+Not counted, since Form B grades the game, not the mini-exercises: the swing animation in Henry's mini-exercise 4.A.1 (`MiniExercises/Henry/4A1_HierarchicalModel/Scripts/SwingAnimator.cs`: Address, Backswing, Downswing, FollowThrough, Return).
+
+**To reach 5 solid FSMs, we need at least one of these:**
+- LevelManager (#27) implements `LevelPhase` for real, so #4 becomes ✅.
+- Scarab (#24) and/or Guardian/Puzzle (#26) are built with **>= 4 states each** and an explicit state enum.
+- Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
+
+**Proposed for the slides (>= 3):** Cat (explained in detail: it is visible on screen and driven by Danger), Danger, Player mode. ☐ agree
+
+---
+
+## 2. Diagrams
+
+Mermaid source; GitHub renders it. For the printed report, export each one to an image.
+
+### 2.1 L1 cat alert (Henry) — 5 states
+
+The cat follows the danger timer only; there is no noise input (PO 2026-10-28). `GardenCat` maps `DangerState` to `CatAlert` and calls `SetAlert`; `Tick` only handles the timed Twitching → Suspicious step.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Asleep
+    Asleep --> Twitching : danger Warning
+    Twitching --> Suspicious : after 4 s (SuspiciousAfterSeconds)
+    Asleep --> Searching : danger Critical
+    Twitching --> Searching : danger Critical
+    Suspicious --> Searching : danger Critical
+    Searching --> Suspicious : back to Warning (time given back)
+    Twitching --> Asleep : Normal (retry)
+    Suspicious --> Asleep : Normal (retry)
+    Searching --> Asleep : Normal (retry)
+    Asleep --> Awake : time up
+    Twitching --> Awake : time up
+    Suspicious --> Awake : time up
+    Searching --> Awake : time up
+    Awake --> Asleep : Normal (retry)
+    Awake --> [*] : level lost
+```
+
+| State | What the player sees |
+|---|---|
+| Asleep | lying, eyes closed, slow breathing |
+| Twitching | ears flick, tail swishes |
+| Suspicious | eyes half open, looks left and right |
+| Searching | sits up and follows the ball with its head; walks around the splash trap (`CatSearchWalker`, #31) |
+| Awake | stands, eyes wide, stares at the ball → level lost |
+
+### 2.2 Danger timer (interface Henry, DangerManager Pongpat) — 4 states
+
+The state comes from the remaining time and the level's `DangerConfig` thresholds. A shot's time cost can make the bar jump past a stage (e.g. Normal → Critical). Failed is entered only after the ball comes to rest, so the last shot can still finish.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Normal : Begin / ResetDanger
+    Normal --> Warning : remaining <= WarningBelowSeconds
+    Normal --> Critical : shot cost jump
+    Warning --> Critical : remaining <= CriticalBelowSeconds
+    Critical --> Failed : remaining = 0 (countdown, or ball at rest after the last shot)
+    Warning --> Normal : ResetDanger (retry)
+    Critical --> Normal : ResetDanger (retry)
+    Failed --> Normal : ResetDanger (retry)
+```
+
+Listeners: HUD (bar and stage icon), the L1 cat, and the danger vignette effect. The L2 sandstorm and L3 ice will listen too (planned).
+
+A shot cost alone never fails the level (`ApplyShot` passes `allowFailure: false`), so the timer reaches 0 in Critical and Failed comes after the ball rests. ☐ Pongpat: check this.
+
+### 2.3 Player mode (Bahadir) — 4 states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Walking : level start
+    Walking --> Shooting : near the resting ball (armed)
+    Shooting --> Walking : Q (cancel; walk away to re-arm)
+    Shooting --> BallInFlight : click = shot taken
+    BallInFlight --> Walking : ball comes to rest
+    Walking --> Finished : exit opened (all goals)
+    Shooting --> Finished : exit opened
+    BallInFlight --> Finished : exit opened
+    Finished --> [*]
+```
+
+☐ Bahadir: check this.
+
+### 2.4 Level flow (interface Henry, LevelManager Pongpat #27) — 4 states ⚠️
+
+From the `ILevelFlow` contract and the UI test stand-in (`UiTestLevelFlow`). **Confirm once LevelManager exists.**
+
+```mermaid
+stateDiagram-v2
+    [*] --> Intro
+    Intro --> Playing : LevelStarted
+    Playing --> Completed : all goals met (LevelCompleted)
+    Playing --> Failed : time up (LevelFailed)
+    Failed --> Playing : Retry
+    Playing --> Playing : Retry
+    Completed --> [*] : next level loads
+```
+
+Pause is a flag (`IsPaused`), not a state. ☐ PO: keep it that way, or make Paused a 5th state?
+
+### 2.5 Shot (Henry) — 2 states ❌ (not counted)
+
+```mermaid
+stateDiagram-v2
+    [*] --> Aiming
+    Aiming --> InFlight : click (ShotTaken)
+    InFlight --> Aiming : ball at rest
+```
+
+### 2.6 Scarab (Bahadir) — TODO
+### 2.7 Puzzle / clockwork guardian (Pongpat) — TODO
+
+---
+
+## 3. Open questions (mark on paper)
+
+1. ☐ Does Danger count as Pongpat's FSM or Henry's? (Henry wrote the interface and enum, Pongpat wrote `DangerManager`.) This matters for the per-member slide split.
+2. ☐ Level flow: is it OK to count it before #27 is merged?
+3. ☐ Extend Shot to >= 4 states, or leave it?
+4. ☐ Scarab and Guardian: owners, please list your planned states (>= 4) here.
+5. ☐ Which FSM gets the detailed explanation in the presentation?
