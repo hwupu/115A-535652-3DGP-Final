@@ -25,7 +25,7 @@ namespace Project3DGP.EditorTools
     /// </summary>
     public static class LevelUiMenu
     {
-        const string SelectSoundPath = "Assets/ThirdParty/Freesound/sfx_platform_leave_663859.mp3";   // CC0, docs/assets.md
+        internal const string SelectSoundPath = "Assets/ThirdParty/Freesound/sfx_platform_leave_663859.mp3";   // CC0, docs/assets.md
 
         [MenuItem(MagicMenuUtil.Root + "Level/Add HUD and Menus", priority = MagicMenuUtil.LevelPriority + 5)]
         static void Add()
