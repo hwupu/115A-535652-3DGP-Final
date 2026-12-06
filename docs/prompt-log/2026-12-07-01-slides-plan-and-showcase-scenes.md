@@ -25,3 +25,16 @@
 ## Open questions
 - Regenerate the journey illustration with scarabs and the clockwork guardian (prompt C in the slide draft)?
 - L2 / L3 owners: add your particles and sounds to the showcase scenes when they exist.
+
+## Follow-up: animated sound scene
+
+> push
+
+- Pushed the branch and opened PR #164 (code only; the scenes come after they are built in Unity).
+
+> please pull, then update the sound effect showcase the character should be animated with club and ball while ball hit? and change to ball land, even, change characters like cat walk. even, change to portal when gate open?
+
+- Nothing new to pull. Checked the built `SC_Shots` and `SC_Particles` scenes. The log showed one run started in Play mode (`InvalidOperationException`), so `ShowcaseScenes.Open` now stops with a message during Play mode.
+- `SC_Sounds` now acts out every sound's event on a small garden set (`SoundStage` runtime, `SoundStageBuilder` editor). The sound plays at the moment the event happens: the hamster swings the right tool (sound and sparks at impact, ball flies), the ball lands, hits a wall, flies out of bounds, splashes into the pond, drops into the cup (confetti), passes through an XP seed; the hamster walks (footstep sounds), celebrates (level up) and gets scared while the cat wakes (time up); the cat twitches, then turns suspicious, or wakes; the gate's bars go and the portal surface opens with a pulsing glow. The camera glides to each event, and everything resets before the next sound. GUI sounds and music play without an action. Each list row has an `Action` field, so L2/L3 owners can pick one for their sounds.
+- The cat has no walk clip (its states are Asleep, Twitching, Suspicious, Searching and Awake), so the cat sounds use its state changes and the hamster does the walking.
+- The first-version `SC_Sounds` (not committed) blocked the rebuild ("no change.. overwritten by uinty?"). The tool now offers to replace its SoundShowcase and Stage objects after a confirm dialog.

@@ -14,7 +14,9 @@ namespace Project3DGP.EditorTools
     ///   L1 / L2 / L3                      each level's ground, wall, footstep and gate sounds + its extras
     ///   Menus (GUI)                       UiSounds clicks + the club card sound
     ///   Music                             the picked BGM tracks (Add Music) + the ending fanfare
-    /// The hamster stands next to the list for the video. L2 / L3 owners add their own rows (e.g. music) in the Inspector.
+    /// Each sound effect is acted out on a small garden set (SoundStageBuilder / SoundStage): the swing, the ball landing,
+    /// hitting the wall, the pond, the cup, the seed, footsteps, the cat, the portal opening; the sound plays at that moment.
+    /// L2 / L3 owners add their own rows (e.g. music) in the Inspector and pick an Action.
     /// Built once: if the scene already has a SoundShowcase, nothing is added.
     /// </summary>
     public static class ShowcaseSoundSceneMenu
@@ -24,6 +26,30 @@ namespace Project3DGP.EditorTools
         static readonly (string Level, string Name)[] Levels =
         {
             ("L1_Garden", "L1 Sunny Garden"), ("L2_Desert", "L2 Windy Desert"), ("L3_Lake", "L3 Frozen Lake"),
+        };
+
+        // SoundSet field or extra name -> what the stage acts out. Not listed (GUI, music, IceCrack) = just the sound.
+        static readonly Dictionary<string, SoundAction> Actions = new()
+        {
+            [nameof(SoundSet.ShotClub)] = SoundAction.SwingClub,
+            [nameof(SoundSet.ShotHammer)] = SoundAction.SwingHammer,
+            [nameof(SoundSet.ShotTap)] = SoundAction.SwingTap,
+            [nameof(SoundSet.BounceGround)] = SoundAction.BallLand,
+            [nameof(SoundSet.BounceHard)] = SoundAction.BallHitHard,
+            [nameof(SoundSet.OutOfBounds)] = SoundAction.OutOfBounds,
+            [nameof(SoundSet.Footstep)] = SoundAction.Footsteps,
+            [nameof(SoundSet.GoalReached)] = SoundAction.Goal,
+            [nameof(SoundSet.GateOpen)] = SoundAction.GateOpen,
+            [nameof(SoundSet.XpCollect)] = SoundAction.XpSeed,
+            [nameof(SoundSet.LevelUp)] = SoundAction.LevelUp,
+            [nameof(SoundSet.LevelFailed)] = SoundAction.TimeUp,
+            ["CatSuspicious"] = SoundAction.CatSuspicious,
+            ["CatWake"] = SoundAction.CatWake,
+            ["PondSplash"] = SoundAction.PondSplash,
+            ["ScarabHit"] = SoundAction.BallHitHard,
+            ["SandLanding"] = SoundAction.BallLand,
+            ["GuardianHit"] = SoundAction.BallHitHard,
+            ["SnowLanding"] = SoundAction.BallLand,
         };
 
         static readonly Dictionary<string, string> ExtraTriggers = new()
@@ -46,24 +72,38 @@ namespace Project3DGP.EditorTools
                 MagicMenuUtil.Log("No Kenney Impact Sounds found (pull the branch).");
                 return;
             }
-            PlaceholderPrefabsMenu.CreateAll();
+            if (!SoundStageBuilder.PrepareAssets())
+                return;
             foreach (var (level, _) in Levels)
                 AddSoundsMenu.EnsureSet(level);
 
             if (!ShowcaseScenes.Open(SceneName, out var scene))
                 return;
-            if (Object.FindAnyObjectByType<SoundShowcase>(FindObjectsInactive.Include) != null)
+            var existing = Object.FindAnyObjectByType<SoundShowcase>(FindObjectsInactive.Include);
+            if (existing != null)
             {
-                MagicMenuUtil.Log($"Skipped: {SceneName} already has a SoundShowcase. Press Play, then P to play all.");
-                return;
+                if (Object.FindAnyObjectByType<SoundStage>(FindObjectsInactive.Include) != null)
+                {
+                    MagicMenuUtil.Log($"Skipped: {SceneName} already has a SoundShowcase. Press Play, then P to play all.");
+                    return;
+                }
+                // The first version (a list and a standing hamster, no SoundStage): replace it, but only if the human agrees.
+                if (!EditorUtility.DisplayDialog("Rebuild SC_Sounds?",
+                        "This SC_Sounds is the first version (sound list only, no animated stage).\n\n" +
+                        "Replace its SoundShowcase and Stage objects with the animated version? Other objects stay.",
+                        "Replace", "Cancel"))
+                {
+                    MagicMenuUtil.Log("Cancelled: SC_Sounds left as it is.");
+                    return;
+                }
+                var oldStage = ShowcaseScenes.FindRoot(scene, "Stage");
+                if (oldStage != null)
+                    Object.DestroyImmediate(oldStage);
+                Object.DestroyImmediate(existing.gameObject);
+                MagicMenuUtil.Log("Removed the first-version SoundShowcase and Stage.");
             }
 
-            // Something to look at: the hamster on a patch of grass, right of the list.
-            var stage = new GameObject("Stage").transform;
-            ShowcaseScenes.Ground(stage, Vector3.zero, 20f);
-            ShowcaseScenes.Place(PlaceholderPrefabsMenu.Folder + "/Characters/Hamster.prefab", stage, new Vector3(0.7f, 0f, 0f), 200f);
-            var camera = Camera.main.transform;
-            camera.SetPositionAndRotation(new Vector3(0f, 0.9f, -3f), Quaternion.Euler(8f, 0f, 0f));
+            var soundStage = SoundStageBuilder.Build();
 
             var go = new GameObject("SoundShowcase");
             var sfx = Source(go.transform, "Sfx");
@@ -72,6 +112,7 @@ namespace Project3DGP.EditorTools
             var so = new SerializedObject(showcase);
             so.FindProperty("sfxSource").objectReferenceValue = sfx;
             so.FindProperty("musicSource").objectReferenceValue = music;
+            so.FindProperty("stage").objectReferenceValue = soundStage;
             var list = so.FindProperty("entries");
             list.arraySize = 0;
 
@@ -147,6 +188,8 @@ namespace Project3DGP.EditorTools
             var item = Next(list, group, title, trigger);
             item.FindPropertyRelative("Set").objectReferenceValue = set;
             item.FindPropertyRelative("Key").stringValue = key;
+            if (Actions.TryGetValue(key, out var action))
+                item.FindPropertyRelative("Action").enumValueIndex = (int)action;
         }
 
         static void OwnCue(SerializedProperty list, string group, string title, string trigger, (string Group, float Volume) pick)

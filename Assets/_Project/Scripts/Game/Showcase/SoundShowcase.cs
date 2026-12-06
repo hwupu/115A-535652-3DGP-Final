@@ -25,11 +25,15 @@ namespace Project3DGP.Game.Showcase
         public string Key = "";
         public AudioClip Music;
         public SoundCue Cue = new();
+        [Tooltip("What the stage acts out (the sound plays at the event's moment). None = just the sound.")]
+        public SoundAction Action;
     }
 
     /// <summary>
     /// Recording scene for the slides (#54; Form A: play the sounds and show their trigger events): every game sound on
     /// a list, grouped by level, with its trigger event and a level meter. Plays in 2D (no distance fall-off).
+    /// With a SoundStage, each sound's event is acted out (swing, ball lands, footsteps, cat wakes, portal opens...)
+    /// and the sound plays at that moment.
     ///   Up / Down   select          Space   play          P   play all in order          H   hide the text
     /// Music plays for <see cref="musicSeconds"/> at its Cue volume and fades out. L2 / L3 owners: add your sounds as rows in the Inspector.
     /// Built by Magic > Showcase > Build Sound Effects Scene.
@@ -38,6 +42,8 @@ namespace Project3DGP.Game.Showcase
     {
         [SerializeField] AudioSource sfxSource;
         [SerializeField] AudioSource musicSource;
+        [Tooltip("Optional: acts out each sound's trigger event.")]
+        [SerializeField] SoundStage stage;
         [SerializeField] List<SoundEntry> entries = new();
         [Tooltip("Seconds of each music track (then it fades out).")]
         [SerializeField] float musicSeconds = 10f;
@@ -100,9 +106,22 @@ namespace Project3DGP.Game.Showcase
             _index = (index % entries.Count + entries.Count) % entries.Count;
         }
 
-        /// <summary>Plays an entry; returns how long it lasts (seconds).</summary>
+        /// <summary>
+        /// Plays an entry; returns how long its sound lasts (seconds). With a stage, the stage acts out the event and
+        /// plays the sound at its moment (wait for stage.IsBusy to know when it is over).
+        /// </summary>
         float Play(SoundEntry entry)
         {
+            if (stage != null)
+            {
+                if (entry.Music == null && entry.Action != SoundAction.None)
+                {
+                    StopMusic();
+                    stage.Perform(entry.Action, () => PlayCue(entry), entry.Set != null ? entry.Set.StepDistance : 0.7f);
+                    return 0f;
+                }
+                stage.Perform(SoundAction.None, null);   // reset the set and go back to the main view
+            }
             if (entry.Music != null)
             {
                 if (_musicFade != null)
@@ -116,6 +135,11 @@ namespace Project3DGP.Game.Showcase
             }
 
             StopMusic();
+            return PlayCue(entry);
+        }
+
+        float PlayCue(SoundEntry entry)
+        {
             var cue = Resolve(entry);
             var clip = cue?.Pick();
             if (clip == null)
@@ -189,7 +213,11 @@ namespace Project3DGP.Game.Showcase
             for (var i = 0; i < entries.Count; i++)
             {
                 _index = i;
-                yield return new WaitForSeconds(Play(entries[i]) + gapSeconds);
+                var seconds = Play(entries[i]);
+                yield return null;   // the stage starts its event
+                while (stage != null && stage.IsBusy)
+                    yield return null;
+                yield return new WaitForSeconds(seconds + gapSeconds);
             }
             _playAll = null;
         }

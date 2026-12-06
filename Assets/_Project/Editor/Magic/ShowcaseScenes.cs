@@ -23,6 +23,11 @@ namespace Project3DGP.EditorTools
         public static bool Open(string name, out Scene scene)
         {
             scene = default;
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                MagicMenuUtil.Log("Stop Play mode first, then run this again.");
+                return false;
+            }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
                 MagicMenuUtil.Log("Cancelled: open scenes were not saved.");
