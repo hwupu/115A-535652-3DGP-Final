@@ -6,7 +6,8 @@ namespace Project3DGP.Core.Environment
     /// Base class of every zone. Put a subclass on an object with a trigger collider.
     ///   ApplyEffect   runs every physics step while a target is inside (continuous effects).
     ///   OnPlayerEnter runs once when a target enters (one-off effects).
-    ///   ApplyEffectToBody  runs every physics step for other loose Rigidbodies inside (e.g. a rolling bush).
+    ///   ApplyEffectToBody  runs every physics step for other loose Rigidbodies inside (e.g. a rolling bush);
+    ///                      a body with AirborneEffectsOnly (e.g. the golf ball) only while it is in the air.
     /// A target is anything with an IEnvironmentTarget on it or on a parent of the collider.
     /// </summary>
     [RequireComponent(typeof(Collider))]
@@ -25,8 +26,13 @@ namespace Project3DGP.Core.Environment
         {
             var target = other.GetComponentInParent<IEnvironmentTarget>();
             if (target != null) ApplyEffect(target);
-            else if (other.attachedRigidbody != null) ApplyEffectToBody(other.attachedRigidbody);
+            else if (other.attachedRigidbody != null && AffectsBody(other.attachedRigidbody))
+                ApplyEffectToBody(other.attachedRigidbody);
         }
+
+        // A body marked AirborneEffectsOnly (e.g. the golf ball) is affected only while it is in the air.
+        static bool AffectsBody(Rigidbody body) =>
+            !body.TryGetComponent<AirborneEffectsOnly>(out var airborneOnly) || !airborneOnly.IsGrounded;
 
         protected virtual void OnPlayerEnter(IEnvironmentTarget player) { }
         protected abstract void ApplyEffect(IEnvironmentTarget player);

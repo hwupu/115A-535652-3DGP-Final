@@ -14,13 +14,16 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Golf ball physics material (existing tuning; import-extension repair #17) | Henry (@hwupu); repair by Pongpat (@empongpat) + Codex | Project Magic tools / Unity AssetDatabase | Original project work; no third-party content |
 | Cup scoring prefab and shared ScoreKeeper prefab (#18) | Henry (@hwupu), original primitive cup; Pongpat (@empongpat) + Codex, scoring setup | Project Magic tools (existing cup/flag and placeholder materials) | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| Bahadir 4.B.1 / 4.B.2 materials and Chaser prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
-| L2 Windy Desert materials and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| L2 Windy Desert materials (incl. HotPlateGlow) and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
 | invalid1.wav | mmaal | https://freesound.org/s/663859/ | CC0 |
 | Prince hamster (hero) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Princess hamster 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Sir Grumblepaws (cat) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
+| Sand golem 3D model | Bahadir (@bahadir-koksal), generated with Tripo3D AI from Henry's concept art | https://www.tripo3d.ai | CC BY 4.0 |
+| Golem rig and animations (Mutant Walking, Mutant Idle, Kick Soccerball) | Adobe Mixamo | https://www.mixamo.com | Adobe Mixamo terms (royalty-free) |
 | Golf Club And Ball 3D model (modified) | Yanez Designs | https://skfb.ly/6ARt8 | CC BY 4.0 |
 | Sledgehammer Weapon [Free Download] 3D model (modified) | scrampunk | https://skfb.ly/6vQU7 | CC BY 4.0 |
 | Cardcaptor Sakura wand 3D model (modified; fan art of CLAMP's Cardcaptor Sakura) | Akiko.Tomiyoshi | https://skfb.ly/6YvrV | CC BY 4.0 |
