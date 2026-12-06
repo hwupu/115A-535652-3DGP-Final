@@ -1,4 +1,4 @@
-# 2026-12-07 01 — Slide plan and recording (showcase) scenes (#54)
+# 2026-12-07 02 — Slide plan and recording (showcase) scenes (#54)
 
 - **Who:** Henry + Claude Opus 5.5 (Claude Code)
 - **Related:** #54 (presentation), `docs/report/form-a-draft.md`, `docs/report/slides-draft.md`
@@ -38,3 +38,7 @@
 - `SC_Sounds` now acts out every sound's event on a small garden set (`SoundStage` runtime, `SoundStageBuilder` editor). The sound plays at the moment the event happens: the hamster swings the right tool (sound and sparks at impact, ball flies), the ball lands, hits a wall, flies out of bounds, splashes into the pond, drops into the cup (confetti), passes through an XP seed; the hamster walks (footstep sounds), celebrates (level up) and gets scared while the cat wakes (time up); the cat twitches, then turns suspicious, or wakes; the gate's bars go and the portal surface opens with a pulsing glow. The camera glides to each event, and everything resets before the next sound. GUI sounds and music play without an action. Each list row has an `Action` field, so L2/L3 owners can pick one for their sounds.
 - The cat has no walk clip (its states are Asleep, Twitching, Suspicious, Searching and Awake), so the cat sounds use its state changes and the hamster does the walking.
 - The first-version `SC_Sounds` (not committed) blocked the rebuild ("no change.. overwritten by uinty?"). The tool now offers to replace its SoundShowcase and Stage objects after a confirm dialog.
+
+> perfect. merge. and merge the architecture-slide-diagram too
+
+- Committed the three built scenes, merged PR #164, opened and merged a PR for `docs/architecture-slide-diagram`. Renumbered this log to 02 (that branch already uses 2026-12-07-01).
