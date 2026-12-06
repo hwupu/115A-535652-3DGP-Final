@@ -174,6 +174,42 @@ flowchart LR
   GOD --> LM
 ```
 
+Slide version (16:9, links grouped per subsystem): exported as [`img/architecture-slide.png`](img/architecture-slide.png) and [`img/architecture-slide.svg`](img/architecture-slide.svg). Re-export with `npx -y @mermaid-js/mermaid-cli -i <file>.mmd -o img/architecture-slide.png -b white -s 3` (same for `.svg`, without `-s`).
+
+![Architecture, slide version](img/architecture-slide.png)
+
+```mermaid
+flowchart TB
+  subgraph Shot[Player + Golf]
+    direction LR
+    IN[GolfInput] --> PMC[PlayerModeController] --> SC[ShotController + AimCone] --> BALL[GolfBall Rigidbody]
+    IN --> CAM[CameraRig]
+    PMC --> AV[GolferAvatar + Animator]
+    CP[ClubProfile SO] --> SC
+  end
+  subgraph Level[Level scene]
+    direction LR
+    SK[ScoreKeeper + LevelGoals + Cup] --> EXIT[LevelExit portal] --> LM[LevelManager ILevelFlow] --> DM[DangerManager IDangerTimer]
+  end
+  subgraph Session[Cross-scene]
+    direction LR
+    GOD[GodKeys] ~~~ GS[GameSession<br/>XP, unlocks, settings, results] --> SAVE[Save store ISaveStore]
+  end
+  subgraph LevelSpecific[Level-specific]
+    direction LR
+    CAT[L1 GardenCat + CatAlertMachine] ~~~ WIND[L2 wind + scarabs] ~~~ ICE[L3 ice + guardian]
+  end
+  subgraph Feedback
+    direction LR
+    HUD[HUD + menus] ~~~ FX[Particle effects] ~~~ SFX[Sound + music]
+  end
+  Shot -- "ShotTaken · CameToRest · hits" --> Level
+  Shot -- Collided --> Feedback
+  Level <-- "results · GodKeys" --> Session
+  Level -- StateChanged --> LevelSpecific
+  Level -- "StateChanged · UI" --> Feedback
+```
+
 How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubProfile`) and the power meter → `GolfBall.Hit` → `ShotTaken` makes `LevelManager` charge the shot cost on `DangerManager` and pause it → the camera follows → `CameToRest` resumes the timer → `DangerManager.StateChanged` drives the HUD and the level's escalation (cat, sandstorm, ice) → goals hit by the ball are counted by `ScoreKeeper`; the cup is last → `LevelExit` opens → `GameSession` records the result and XP → next scene. Full event flow: `docs/architecture.md` §5.
 
 ## 8. Component Description ✅ draft
