@@ -14,6 +14,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Shared surface physics presets and test-ramp Sand colour (#17) | Pongpat (@empongpat) + Codex | Project Magic tools (Unity physics settings and plain colour; reuses project primitive materials) | Original project work; no third-party content |
 | Golf ball physics material (existing tuning; import-extension repair #17) | Henry (@hwupu); repair by Pongpat (@empongpat) + Codex | Project Magic tools / Unity AssetDatabase | Original project work; no third-party content |
 | Cup scoring prefab and shared ScoreKeeper prefab (#18) | Henry (@hwupu), original primitive cup; Pongpat (@empongpat) + Codex, scoring setup | Project Magic tools (existing cup/flag and placeholder materials) | Original project work; no third-party content |
+| Shared LevelManager and DangerManager prefabs (#27, #124) | Pongpat (@empongpat) + Codex | Project Magic tools (components only) | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
