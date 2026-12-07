@@ -369,12 +369,68 @@ We built a three-level 3D golf adventure in Unity 6 in which ball physics, finit
 We thank Prof. Sai-Keung Wong and the teaching assistants of 3D Game Programming for the course material and feedback; the authors of the free assets we used (Kenney, Yanez Designs, scrampunk, Akiko.Tomiyoshi, connermusician, mmaal, Juan Montoreano, maanetorn; full list in `CREDITS.md`); and Dennis Ku for the agile course that shaped our Scrum process. ☐ check CREDITS.md for new rows before printing
 
 ## 23. Reference List ✅ draft (−5 if missing)
-1. Wong, S.-K. (2026). *3D Game Programming* course handouts (project instruction, Forms A/B, report template). NYCU.
-2. Unity Technologies. (2026). *Unity 6.3 Manual*: Rigidbody, Particle systems, Audio Source, Input System, System requirements. https://docs.unity3d.com/6000.3/Documentation/Manual/
-3. Schwaber, K., & Sutherland, J. (2020). *The Scrum Guide*. https://scrumguides.org/scrum-guide
-4. Ku, D. (2026). *Agile Software Engineering* (course slides).
-5. Campbell, J. (1949). *The Hero with a Thousand Faces*. Pantheon Books.
-6. GitHub. *About Git Large File Storage*; *About Projects*. GitHub Docs.
-7. Blender Foundation. *Blender Manual: Animation & Rigging*.
-8. Asset sources: Kenney (kenney.nl), Sketchfab models (CC BY 4.0), Freesound (CC0), Google Fonts (OFL), Tripo3D. Full list: `CREDITS.md`.
-9. ☐ Add any tutorial or paper used for A*, steering or other techniques.
+MLA 9, alphabetical. Italicize the titles in `*...*` when pasting. Licenses are added after asset entries (not MLA, but CC BY requires them). The same list is used on the slides (Works Cited + Asset Credits).
+
+☐ Before printing: replace the ZHRØ description with the real Freesound title; replace the Gemini/Tripo3D prompt summaries with the real prompts; confirm Tripo3D's publisher (VAST); add any tutorial or paper used for A*, steering or other techniques; check `CREDITS.md` for new rows.
+
+### Works Cited
+
+"About Git Large File Storage." *GitHub Docs*, GitHub, docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage. Accessed 7 Dec. 2026.
+
+"About Projects." *GitHub Docs*, GitHub, docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects. Accessed 7 Dec. 2026.
+
+*Blender Manual*. Blender Foundation, docs.blender.org/manual/en/latest/. Accessed 7 Dec. 2026.
+
+Campbell, Joseph. *The Hero with a Thousand Faces*. Pantheon Books, 1949.
+
+CLAMP. *Cardcaptor Sakura*. Kodansha, 1996–2000.
+
+"Character concept art and storybook illustrations of a hamster golfer, a princess hamster and a cat" prompt. *Gemini*, Google, 2026, gemini.google.com.
+
+Ku, Dennis. *Agile Software Engineering*. Course slides, National Yang Ming Chiao Tung University, 2026.
+
+Schwaber, Ken, and Jeff Sutherland. *The Scrum Guide*. Nov. 2020, scrumguides.org/scrum-guide.html.
+
+"3D character models of a hamster prince, a hamster princess and a cat" prompt. *Tripo3D*, VAST, Nov. 2026, www.tripo3d.ai.
+
+*Unity 6.3 User Manual*. Unity Technologies, docs.unity3d.com/6000.3/Documentation/Manual/. Accessed 7 Dec. 2026.
+
+Wong, Sai-Keung. *3D Game Programming*. Course handouts, National Yang Ming Chiao Tung University, 2026.
+
+### Asset Credits
+
+Akiko.Tomiyoshi. "Cardcaptor Sakura Wand." *Sketchfab*, skfb.ly/6YvrV. CC BY 4.0, modified.
+
+colorsCrimsonTears. "Fanfare 2 - Rpg." *Freesound*, freesound.org/s/580310/. CC0.
+
+connermusician. "Egg Shaker - 1 Throw." *Freesound*, freesound.org/s/199823/. CC0.
+
+Kenney. *Impact Sounds*. Version 1.0, kenney.nl/assets/impact-sounds. CC0.
+
+---. *Mini Forest*. Version 1.0, kenney.nl/assets/mini-forest. CC0.
+
+---. *Minigolf Kit*. Version 3.1, kenney.nl/assets/minigolf-kit. CC0.
+
+---. *Platformer Kit*. Version 4.1, kenney.nl/assets/platformer-kit. CC0.
+
+---. *Skyboxes*. Version 1.0, kenney.nl/assets/skyboxes. CC0.
+
+maanetorn. *Farm Game UI - Starter 2D*. Version 1.0, Unity Asset Store, assetstore.unity.com/packages/slug/318607.
+
+MacLeod, Kevin. "Carefree." *Calming*, Free Music Archive, 2014, freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/. CC BY 3.0.
+
+mmaal. "invalid1.wav." *Freesound*, freesound.org/s/663859/. CC0.
+
+Montoreano, Juan. *Lilita One*. Google Fonts, fonts.google.com/specimen/Lilita+One. SIL Open Font License 1.1.
+
+PulseBox. "Comedy Background." *Comedy Music*, Free Music Archive, 24 Feb. 2026, freemusicarchive.org/music/pulsebox/comedy-music/comedy-background/. CC BY-ND 4.0.
+
+scrampunk. "Sledgehammer Weapon [Free Download]." *Sketchfab*, skfb.ly/6vQU7. CC BY 4.0, modified.
+
+Sirkoto51. "Ice Cavern Loop." *Freesound*, freesound.org/s/368574/. CC BY 4.0.
+
+Smirnova, Alena. "Moderate Passion Tango." *Musical Menu*, Free Music Archive, 2021, freemusicarchive.org/music/alena-smirnova/musical-menu/moderate-passion-tangomp3/. CC BY-NC 4.0.
+
+Yanez Designs. "Golf Club And Ball." *Sketchfab*, skfb.ly/6ARt8. CC BY 4.0, modified.
+
+ZHRØ. Desert ambient music. *Freesound*, freesound.org/s/686838/. CC0.
