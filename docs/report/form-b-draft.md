@@ -53,6 +53,7 @@
 | 11 | Environment interaction | ≥ 5 different ways | Pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). Lever prefab not placed; surface physics only in a test scene | **5–6** | ☐ |
 | 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
 | 13 | Others (our own, optional) | — | Accepted in #84: **golf shot system** (power meter + accuracy cone + club profiles), **hidden time-budget danger system**. Ideas: Editor "Magic" tool suite, automated tests | ☐ | ☐ |
+| 14 | Others: **Scrum process** (group) | — | 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (52 closed), 69 pull requests with review, 16 ADRs, 71 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
 
 ### 2.2 Write-out for the paper form (L1 only, today)
 
@@ -66,6 +67,7 @@ Copy the items, with counts, into Form B:
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake.
 - **Environment interaction (5):** pond, splash trap, XP seeds, cup, gate portal.
 - **Control:** mouse + keyboard.
+- **Others (group):** Scrum process: 10 weekly sprints (milestones), project board, 97 issues, 69 PRs, 16 ADRs.
 
 ### 2.3 Per-member gaps (what each owner must add by Dec 14)
 
