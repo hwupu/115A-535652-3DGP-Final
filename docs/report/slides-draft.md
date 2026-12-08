@@ -63,53 +63,41 @@
 | 26 | Conclusion + thanks + references | `oq29lpoq29lpoq30` (prompt D) | References: report §23 (Works Cited + Asset Credits) |
 | 27 | Thank you / Q&A | `wsmgwhwsmgwhwsmg` (prompt E) | |
 
-## Slide 16 and 17 lists: sounds and particles
+## Slide 16 and 17 lists: sounds and particles (copy to the slides)
 
-The professor's rules (Form A rubric): **sound effects: play the sounds and show the triggering events in images or videos**; **particle systems: must be shown with video clips**. Form B needs **≥ 4 sounds and ≥ 5 particle systems per member**, and the live demo must show **all** of them. So each row below needs a clip in which the event happens and the effect plays. Source: `form-b-draft.md` §2.4–2.5 and `docs/audio/sound-list.md`.
+Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. **[L2]** / **[L3]** items are added by Bahadir (#40, #42) and Pongpat (#41, #73).
 
-### Slide 16: sound effects (play each one, show its trigger)
+**Sound Effects**
+- Club swing: shot with the standard club
+- Hammer swing: shot with the sledgehammer
+- Magic tap: shot with the mysterious wand
+- Soft bounce: ball lands on grass, sand or ice
+- Hard bounce: ball hits a fence, rock or wall
+- Out of bounds: ball leaves the course
+- Footsteps: hamster walks to the ball
+- Goal chime: ball in the cup or bonus trap hit
+- Gate open: all goals met, portal opens
+- XP pickup: seed collected
+- Level up: enough XP gained
+- Time up: danger bar full
+- Cat suspicious: cat starts looking around
+- Cat wake: cat wakes up, level lost
+- Pond splash: ball falls into the pond
+- UI click / back / slider: menu buttons and volume
+- Club select: switch club (1/2/3 or mouse wheel)
+- Music: menu, Sunny Garden, Windy Desert, ending + fanfare
+- **[L2]** ☐ · **[L3]** ☐
 
-| # | Sound | Level | Trigger (show this in the clip) | Clip from | Author |
-|---|---|---|---|---|---|
-| 1 | Swing: club | all | Shot with the Standard club | `SC_Shots` / gameplay | Henry |
-| 2 | Swing: sledgehammer | all | Shot with the Sledgehammer | `SC_Shots` | Henry |
-| 3 | Swing: mysterious tool | all | Shot with the Mysterious wand | `SC_Shots` | Henry |
-| 4 | Bounce on the ground (grass / sand / ice) | all | Ball lands | gameplay | Henry |
-| 5 | Bounce on a hard surface | all | Ball hits a fence, rock or wall | gameplay | Henry |
-| 6 | Out of bounds | all | Ball leaves the course and returns | gameplay | Henry |
-| 7 | Footstep (grass / sand / snow) | all | Hamster walks to the ball | gameplay | Henry |
-| 8 | Goal reached | all | Splash trap hit, ball in the cup | gameplay (F5) | Henry |
-| 9 | Gate opens | all | All goals met, portal opens | gameplay (F5) | Henry |
-| 10 | XP pickup | all | Seed collected | gameplay | Henry |
-| 11 | Level up | all | XP crosses a threshold | gameplay (F5) | Henry |
-| 12 | Time up | all | Danger bar full, cat wakes | gameplay (F6) | Henry |
-| 13 | Cat suspicious | L1 | Cat turns Suspicious | gameplay (F2) | Henry |
-| 14 | Cat wake | L1 | Cat wakes up | gameplay (F6) | Henry |
-| 15 | Pond splash | L1 | Ball in the pond | gameplay | Henry |
-| 16 | UI click / back / slider | menus | Buttons, volume slider | menu recording | Henry |
-| 17 | Club select | HUD | Club card picked (1/2/3, wheel) | gameplay | Henry |
-| M | Music: menu, L1, L2 desert, ending + fanfare | scenes | Scene start | short excerpt | third party, wired by Henry |
-| **[L2]** | Golem kick, sand landing, wind, key pickup (#42) | L2 | ☐ Bahadir: ≥ 4 own | | Bahadir |
-| **[L3]** | Ice crack, guardian hit, snow landing (#73) | L3 | ☐ Pongpat: ≥ 4 own | | Pongpat |
-
-Layout idea: a table with a ▶ icon per row (embedded audio), plus the `SC_Sounds` video (Up/Down, Space; **P** plays all) and 2–3 short gameplay clips of the triggers. Group the rows by member so each one's ≥ 4 is visible.
-
-### Slide 17: particle systems (video clips required)
-
-| # | Effect | Level | Trigger (show this in the clip) | Clip from | Author |
-|---|---|---|---|---|---|
-| 1 | `FX_ImpactSparks` | L1 | Every shot | `SC_Particles` + gameplay | Henry |
-| 2 | `FX_WaterSplash` | L1 | Ball in the pond; splash trap hit | `SC_Particles` + gameplay | Henry |
-| 3 | `FX_Confetti` | L1 | Ball in the cup | `SC_Particles` + gameplay (F5) | Henry |
-| 4 | `FX_CatZzz` | L1 | While the cat sleeps | gameplay | Henry |
-| 5 | `FX_FallingLeaves` (×8) | L1 | Ambient under trees | gameplay | Henry |
-| 6 | `FX_Fireflies` (+ particle lights) | L1 | Ambient near the cat | gameplay | Henry |
-| 7 | `FX_Embers` | L2 (L2 branch) | Always on at the hot plate | gameplay | Bahadir |
-| 8 | `FX_HeatSmoke` | L2 (L2 branch) | Always on at the hot plate | gameplay | Bahadir |
-| **[L2]** | Sand gusts, sandstorm, + 1 more (#40) | L2 | ☐ Bahadir: needs 3 more | | Bahadir |
-| **[L3]** | Icy skid, snow puffs, + 3 more (#41) | L3 | ☐ Pongpat: needs 5 | | Pongpat |
-
-Layout idea: a 3×3 grid of short looping clips (one per effect, 3–5 s, from `SC_Particles` with **H** hiding the text, **P** for the tour), each captioned "effect: trigger: author". ☐ Add L2/L3 effects to `SC_Particles` when they exist.
+**Particle Systems**
+- Impact sparks: every shot
+- Water splash: ball in the pond or splash trap
+- Confetti: ball in the cup
+- Cat "Zzz": while the cat sleeps
+- Falling leaves: under the trees
+- Fireflies: glowing lights near the cat
+- Embers: hot plate (Windy Desert)
+- Heat smoke: hot plate (Windy Desert)
+- **[L2]** ☐ · **[L3]** ☐
 
 ## Recording scenes (Magic > Showcase, `Assets/_Project/Scenes/Showcase/`, not in the build)
 
