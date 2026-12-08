@@ -1,6 +1,6 @@
 # Slides: DRAFT content plan (#54)
 
-> **Status:** draft, 2026-12-07 (updated 2026-12-08: L2 from Bahadir's branch, new story art), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
+> **Status:** draft, 2026-12-07 (updated 2026-12-08: L2 from Bahadir's branch, new story art, sound and particle lists for slides 16–17), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
 > Rules and speaker split: `form-a-draft.md`. Rubric: `docs/references/course/rubric-form-a-presentation.md`.
 > Goal: **every slide has an image or video** (+5 bonus for at most 5 slides without; −20 if more than half have none). One font family, fixed sizes (−20 otherwise).
 > **[PLACEHOLDER]** = L2 / L3 material, filled in by their owners.
@@ -45,8 +45,8 @@
 | # | Slide | Visual | Content |
 |---|---|---|---|
 | 15 | L2 Windy Desert | **[PLACEHOLDER video + 2 images + layout]** (L2 branch) | Wind on the flying ball, tumble bushes, hot plate → key → gate, sand golem, cup |
-| 16 | Sound effects | Video from `SC_Sounds` + gameplay clips + table | Every sound with its trigger (`docs/audio/sound-list.md`) |
-| 17 | Particle systems | Video from `SC_Particles` | Required as video |
+| 16 | Sound effects | Video from `SC_Sounds` + gameplay clips + table | Every sound with its trigger: list below ("Slide 16") |
+| 17 | Particle systems | Video from `SC_Particles` | Required as video: list below ("Slide 17") |
 | 18 | Technique: camera rig / explore mode / environment zones | **[PLACEHOLDER]** clip from L2 | Camera views (V), walk to the ball, zones via `IEnvironmentTarget`, golem FSM |
 
 **Block C: Pongpat (~4–5 min)**
@@ -62,6 +62,42 @@
 | 25 | Milestones | Timeline, one screenshot per sprint | Proposal → Demo 1 → Demo 2 → final |
 | 26 | Conclusion + thanks + references | `oq29lpoq29lpoq30` (prompt D) | References: report §23 (Works Cited + Asset Credits) |
 | 27 | Thank you / Q&A | `wsmgwhwsmgwhwsmg` (prompt E) | |
+
+## Slide 16 and 17 lists: sounds and particles (copy to the slides)
+
+Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. **[L2]** / **[L3]** items are added by Bahadir (#40, #42) and Pongpat (#41, #73).
+
+**Sound Effects**
+- Club swing: shot with the standard club
+- Hammer swing: shot with the sledgehammer
+- Magic tap: shot with the mysterious wand
+- Soft bounce: ball lands on grass, sand or ice
+- Hard bounce: ball hits a fence, rock or wall
+- Out of bounds: ball leaves the course
+- Footsteps: hamster walks to the ball
+- Goal chime: ball in the cup or bonus trap hit
+- Gate open: all goals met, portal opens
+- XP pickup: seed collected
+- Level up: enough XP gained
+- Time up: danger bar full
+- Cat suspicious: cat starts looking around
+- Cat wake: cat wakes up, level lost
+- Pond splash: ball falls into the pond
+- UI click / back / slider: menu buttons and volume
+- Club select: switch club (1/2/3 or mouse wheel)
+- Music: menu, Sunny Garden, Windy Desert, ending + fanfare
+- **[L2]** ☐ · **[L3]** ☐
+
+**Particle Systems**
+- Impact sparks: every shot
+- Water splash: ball in the pond or splash trap
+- Confetti: ball in the cup
+- Cat "Zzz": while the cat sleeps
+- Falling leaves: under the trees
+- Fireflies: glowing lights near the cat
+- Embers: hot plate (Windy Desert)
+- Heat smoke: hot plate (Windy Desert)
+- **[L2]** ☐ · **[L3]** ☐
 
 ## Recording scenes (Magic > Showcase, `Assets/_Project/Scenes/Showcase/`, not in the build)
 
