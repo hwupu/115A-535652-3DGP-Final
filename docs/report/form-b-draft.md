@@ -52,8 +52,8 @@
 | 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2 branch): patrol A ↔ B, detect a resting ball, chase on the NavMesh, kick the ball, cooldown | **3–4** · **6** with L2 | ☐ |
 | 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2 branch: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumble bushes. Lever prefab not placed; surface physics only in a test scene | **6** | ☐ |
 | 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
-| 13 | Others (our own, optional) | — | Accepted in #84: **golf shot system** (power meter + accuracy cone + club profiles), **hidden time-budget danger system**. Ideas: Editor "Magic" tool suite, automated tests | ☐ | ☐ |
-| 14 | Others: **Scrum process** (group) | — | 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (52 closed), 69 pull requests with review, 16 ADRs, 71 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
+| 13 | Others: **golf shot system** (game) | — | Accepted in #84 (PO 2026-12-08): cycling power meter + accuracy cone + club profiles (Standard / Sledgehammer / Mysterious: range, accuracy, swing style) + unlockable shot skills (`ShotController.cs`, `ClubProfile`) | ☐ | ☐ |
+| 14 | Others: **quality deliverable: Scrum process + automated tests** (group) | — | Scrum: 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (62 closed), 71 merged pull requests with review, 14 ADRs, 72 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Tests: 39 test files with 192 Unity Test Framework tests (124 `[Test]`, 68 `[UnityTest]`; Edit and Play mode) for the shot model, danger timer, level flow, session/XP, save/load and the mini-exercises (`Assets/_Project/Tests/`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
 
 ### 2.2 Write-out for the paper form (L1 on `main` + L2 branch)
 
@@ -67,7 +67,8 @@ Copy the items, with counts, into Form B:
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem, L2 branch):** patrol, detect, chase, kick, cooldown.
 - **Environment interaction (5 in L1, +4 in L2):** pond, splash trap, XP seeds, cup, gate portal; L2 branch: wind on the ball, hot-plate launch, key → gate, rolling bushes.
 - **Control:** mouse + keyboard.
-- **Others (group):** Scrum process: 10 weekly sprints (milestones), project board, 97 issues, 69 PRs, 16 ADRs.
+- **Others (game):** golf shot system: power meter, accuracy cone, 3 club profiles, shot skills.
+- **Others (group):** quality deliverable: Scrum process (10 weekly sprints, project board, 97 issues, 71 merged PRs, 14 ADRs) + 192 automated tests (Edit and Play mode).
 
 ### 2.3 Per-member gaps (what each owner must add by Dec 14)
 
@@ -151,7 +152,7 @@ From `tools/loc-by-author.sh` (#82) at `6c0a52c` (`main`, 2026-12-07), and for B
 | Lighting (≥ 3 different effects per region per level) | | L1: directional sun, pond shimmer spot (`LightShimmer`), exit glow point, firefly particle lights, defeat-stage key light. L2 (L2 branch): sun, key light, flickering hot-plate point light (`LightShimmer`) + glowing disc. L3: 1 directional | ⚠️ L1 + L2 |
 | Scene effects (≥ 5) | | L1: linear fog, skybox, post-processing (bloom, colour adjustments, tonemapping, vignette), sun lens flare, danger pulse volume, shadows | ✅ ≥ 5 (L1) |
 | Item composition | ≥ 3 | None (#81 optional) | — |
-| Other techniques | | Editor "Magic" tool suite (scene setup without runtime building), Edit/Play mode tests, accessibility (#47) | ☐ |
+| Other techniques | | **On hold until L2 and L3 are merged** (PO 2026-12-08). Candidates: Editor "Magic" tool suite (scene setup without runtime building), ScriptableObject data design, interface-based architecture, plus whatever L2/L3 add. Tests moved to Others row 14; accessibility (#47) not built | ⏸ |
 
 ## 5. Mini-exercises (separate grading, listed for completeness)
 
@@ -169,4 +170,4 @@ From `tools/loc-by-author.sh` (#82) at `6c0a52c` (`main`, 2026-12-07), and for B
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?
 5. ✅ Real skills picked and built (#158): Steady Paws, Eagle Eye.
 6. ☐ Place `LevelManager` in all three scenes (#124 human steps) and explore mode in L1/L3 (#125). Player mode already runs in L2 (L2 branch).
-7. ☐ "Others" items to write on the form.
+7. ✅ Core "Others" (PO 2026-12-08): golf shot system; Scrum process + automated tests as one quality-deliverable item. ⏸ Enhancement "Other techniques": decide after L2 and L3 are merged.
