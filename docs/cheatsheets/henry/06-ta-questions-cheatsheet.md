@@ -1,7 +1,7 @@
 # Cheat Sheet 6: Likely TA questions and live modifications (with snippets)
 
 Adds to sheet 5 (§5 Inspector-only changes, §6 rapid-fire Q&A). Code is located by **file + method name**.
-**The snippets were written against the current code but not compiled.** Try the starred (★) ones once before the demo, then `git restore .`
+**The snippets were written against the current code.** The 4.A.1 (B-A2…B-A5) and 4.A.3 (B-P2…B-P7) snippets were compile-checked on 2026-12-12 (0 errors, not play-tested); the 4.C.4 and 4.E.3 ones were not compiled. Try the starred (★) ones once before the demo, then `git restore .`
 
 **Rule of thumb for live edits:** Inspector first. Edit C# only when the request needs new behaviour. **Stop Play Mode before editing.** Keep it to a few lines. Changing a **Core** file affects other exercises and the game, so for a demo that's fine, but restore it afterwards.
 
