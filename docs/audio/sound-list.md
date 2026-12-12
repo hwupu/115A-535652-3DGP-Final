@@ -42,6 +42,16 @@ GameplaySounds.PlayExtra("ScarabHit", transform.position);
 ```
 The pack has no wind or ambience loops. Wind (L2) and birds (L1) still need another source (#42).
 
+## L2 Windy Desert sounds (Bahadir, #42; Freesound, not Kenney)
+| Sound | File (`Assets/ThirdParty/Freesound/`) | Event | Wired by |
+|---|---|---|---|
+| Storm wind (loop) | `sfx_wind_storm_loop_136287.mp3` | always, near each wind zone (3D Audio Source on `WindZone`, `WindZone_Cup`) | scene (Bahadir) |
+| Gate opening | `sfx_gate_open_348961.mp3` | the key is collected and the door opens (`DesertDoor.Open`) | `DesertDoor` Open Sound |
+| Golem "huh" | `sfx_golem_huh_812300.mp3` | the golem notices the resting ball (`DesertGolem` enters Chase) | `DesertGolem` Notice Sound |
+| Golem kick | `sfx_golem_kick_19081.mp3` | the golem's foot hits the ball (`DesertGolem.KickBall`) | `DesertGolem` Kick Sound |
+Credits: `CREDITS.md` (juskiddink CC BY 4.0, scriotxstudios CC BY 4.0, Sadiquecat CC0, jesges Sampling+ 1.0).
+
+
 ## GUI (`UiSounds` on every canvas, Henry)
 | Event | Sound |
 |---|---|

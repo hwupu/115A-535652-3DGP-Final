@@ -36,11 +36,16 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Mini Arena | Kenney | https://kenney.nl/assets/mini-arena | CC0 |
 | Pirate Kit | Kenney | https://kenney.nl/assets/pirate-kit | CC0 |
 | Graveyard Kit | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 |
+| Tumbleweed Jumping | ThymKruijt | https://sketchfab.com/3d-models/tumbleweed-jumping-00247b1c98ee440dad9a6abbc43a29bf | CC BY 4.0 |
 | Skyboxes | Kenney | https://kenney.nl/assets/skyboxes | CC0 |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Carefree | Kevin MacLeod | https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/ | CC BY 3.0 |
 | Comedy Background | PulseBox | https://freemusicarchive.org/music/pulsebox/comedy-music/comedy-background/ | CC BY-ND 4.0 |
 | Desert ambient music | ZHRØ | https://freesound.org/s/686838/ | CC0 |
+| Storm wind.wav | juskiddink | https://freesound.org/s/136287/ | CC BY 4.0 |
+| Open Gate and Who do you Hate? | scriotxstudios | https://freesound.org/s/348961/ | CC BY 4.0 |
+| Huh 5 | Sadiquecat | https://freesound.org/s/812300/ | CC0 |
+| WPTB_KickSnake04.wav | jesges | https://freesound.org/s/19081/ | Sampling+ 1.0 |
 | Ice Cavern Loop | Sirkoto51 | https://freesound.org/s/368574/ | CC BY 4.0 |
 | Moderate Passion Tango | Alena Smirnova | https://freemusicarchive.org/music/alena-smirnova/musical-menu/moderate-passion-tangomp3/ | CC BY-NC 4.0 |
 | Fanfare 2 - Rpg | colorsCrimsonTears | https://freesound.org/s/580310/ | CC0 |

@@ -22,6 +22,12 @@ namespace Project3DGP.Game.Levels.Desert
         [SerializeField] Collider[] blockers = Array.Empty<Collider>();
         [Tooltip("Optional: a sound played when the door starts to open.")]
         [SerializeField] AudioClip openSound;
+        [Tooltip("Open sound volume (0..1), times the game's SFX volume.")]
+        [SerializeField, Range(0f, 1f)] float openVolume = 1f;
+        [Tooltip("Full volume within this distance of the door (m); fades out linearly to Sound Max Distance.")]
+        [SerializeField] float soundMinDistance = 25f;
+        [Tooltip("Silent beyond this distance (m).")]
+        [SerializeField] float soundMaxDistance = 80f;
 
         bool _opening;
 
@@ -35,8 +41,7 @@ namespace Project3DGP.Game.Levels.Desert
             if (_opening || IsOpen || !isActiveAndEnabled)
                 return;
             _opening = true;
-            if (openSound != null)
-                AudioSource.PlayClipAtPoint(openSound, transform.position);
+            DesertAudio.Play(openSound, transform.position, openVolume, soundMinDistance, soundMaxDistance);
             StartCoroutine(Opening());
         }
 

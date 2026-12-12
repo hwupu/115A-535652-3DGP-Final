@@ -55,6 +55,13 @@ namespace Project3DGP.Game.Levels.Desert
         [Tooltip("Turning speed while facing the ball (degrees per second).")]
         [SerializeField] float turnSpeed = 240f;
 
+        [Header("Sounds (optional)")]
+        [Tooltip("Played once when the golem notices the ball and starts walking to it (e.g. a \"huh?\").")]
+        [SerializeField] AudioClip noticeSound;
+        [Tooltip("Played when the golem's foot hits the ball.")]
+        [SerializeField] AudioClip kickSound;
+        [SerializeField, Range(0f, 1f)] float soundVolume = 1f;
+
         static readonly int SpeedId = Animator.StringToHash("Speed");
         static readonly int KickId = Animator.StringToHash("Kick");
 
@@ -97,7 +104,7 @@ namespace Project3DGP.Game.Levels.Desert
             {
                 case GolemState.Idle:
                     if (BallIsTarget())
-                        Enter(GolemState.Chase);
+                        Notice();
                     else if (_timer >= idleSeconds)
                     {
                         _goal = _goal == pointA ? pointB : pointA;
@@ -107,7 +114,7 @@ namespace Project3DGP.Game.Levels.Desert
 
                 case GolemState.Patrol:
                     if (BallIsTarget())
-                        Enter(GolemState.Chase);
+                        Notice();
                     else if (Arrived())
                         Enter(GolemState.Idle);
                     break;
@@ -166,6 +173,19 @@ namespace Project3DGP.Game.Levels.Desert
             }
         }
 
+        // The golem spots the ball: "huh?", then walks to it.
+        void Notice()
+        {
+            Play(noticeSound);
+            Enter(GolemState.Chase);
+        }
+
+        // 3D sound at the golem (louder when the camera is close).
+        void Play(AudioClip clip)
+        {
+            DesertAudio.Play(clip, transform.position + Vector3.up, soundVolume);
+        }
+
         // The ball is worth a kick: resting, close, cooldown over, player not shooting, level not finished.
         bool BallIsTarget(float radius = -1f)
         {
@@ -185,6 +205,7 @@ namespace Project3DGP.Game.Levels.Desert
             var lift = Random.Range(kickLift.x, kickLift.y);
             var direction = Quaternion.Euler(-lift, yaw, 0f) * Vector3.forward;
             ball.Hit(direction * Random.Range(kickSpeed.x, kickSpeed.y));
+            Play(kickSound);
         }
 
         bool Arrived() => !_agent.pathPending && _agent.remainingDistance <= Mathf.Max(0.3f, _agent.stoppingDistance);

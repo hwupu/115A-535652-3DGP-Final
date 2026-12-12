@@ -66,8 +66,7 @@ namespace Project3DGP.Game.Levels.Desert
                 collectEffect.transform.SetParent(null, true);   // keep playing after the key is hidden
                 collectEffect.Play();
             }
-            if (collectSound != null)
-                AudioSource.PlayClipAtPoint(collectSound, transform.position);
+            DesertAudio.Play(collectSound, transform.position);
 
             gameObject.SetActive(false);
             if (door != null)
