@@ -24,7 +24,7 @@ Everything in this folder is new and written for this exercise. The character is
 - [x] Objects placed around those locations (sliding blocks, rolling bush, magma blocks); smooth animation (stick legs). Scenery props: still to add
 
 ## Reusable code in Core
-- None yet. The scripts live in `Scripts/` of this exercise. `EnvironmentZone` and `MomentumController` are candidates to move to Core for the game's wind and ice effects (#45, #23).
+- `Scripts/Core/Environment/`: `IEnvironmentTarget`, `EnvironmentZone`, `IceZone`, `SandWindZone`, `HotPlateZone` (moved there so the game's `CharacterWalker` and the other levels can use the same zones). `MomentumController` implements `IEnvironmentTarget`.
 
 ## TA modification points
 - `MomentumController`: `walkSpeed`, `sprintSpeed`, `groundAcceleration`, `airAcceleration` (air control), `jumpHeight`

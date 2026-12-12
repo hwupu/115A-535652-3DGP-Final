@@ -1,0 +1,9 @@
+Tumbleweed Jumping
+by ThymKruijt (Sketchfab: @superkiller080)
+https://sketchfab.com/3d-models/tumbleweed-jumping-00247b1c98ee440dad9a6abbc43a29bf
+
+License: Creative Commons Attribution 4.0 (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Used in "Hole in One for Her Heart" (NYCU 3D Game Programming, team project) as the look of the rolling
+tumbleweeds in Level 2 (Windy Desert). Changes: the model's own animation is not used; the file was renamed.

@@ -313,7 +313,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4013934506799853289, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1463783222}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6661107859807768110, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1128575219}
+    - targetCorrespondingSourceObject: {fileID: 6661107859807768110, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1128575218}
   m_SourcePrefab: {fileID: 100100000, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
 --- !u!1001 &5536368
 PrefabInstance:
@@ -29976,6 +29982,7 @@ Transform:
   - {fileID: 1566491377}
   - {fileID: 1492559180}
   - {fileID: 616878261}
+  - {fileID: 1117208037}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &780910982
@@ -30756,6 +30763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 798116233}
+  - component: {fileID: 798116234}
   m_Layer: 0
   m_Name: CameraRig
   m_TagString: Untagged
@@ -30778,6 +30786,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1915827052}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &798116234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798116232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add35b67dd25dae46b048283fbb7786d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Cameras.CameraRig
+  targetCamera: {fileID: 889620212}
+  input: {fileID: 11400000, guid: e011786f0734a48d4b08a0882230357f, type: 2}
+  ball: {fileID: 1347358142}
+  shot: {fileID: 1210270524}
+  player: {fileID: 861933003}
+  startView: 2
+  mouseSensitivity: 0.2
+  startPitch: 20
+  minOrbitPitch: 5
+  maxOrbitPitch: 75
+  ballFocusHeight: 0.3
+  playerFocusHeight: 3.5
+  aimDistance: 5
+  followDistance: 4
+  thirdPersonDistance: 4
+  ballViewDistance: 8
+  eyeHeight: 1.5
+  flySpeed: 8
+  flyRadius: 0.3
+  flyBlockers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  sharpness: 10
+  followSharpness: 6
+  directSharpness: 30
 --- !u!1001 &799181402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33918,7 +33963,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5486367536551862259, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
   m_PrefabInstance: {fileID: 3584611}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1128575217}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37dc4f200502a4d6ba57d1ba4e0e8278, type: 3}
@@ -35275,7 +35320,6 @@ GameObject:
   - component: {fileID: 889620213}
   - component: {fileID: 889620212}
   - component: {fileID: 889620211}
-  - component: {fileID: 889620214}
   - component: {fileID: 889620215}
   m_Layer: 0
   m_Name: Main Camera
@@ -35358,26 +35402,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1915827052}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &889620214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 889620210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dbd5168383bb426b9b4047061959dd8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project3DGP.Core::Project3DGP.Core.Cameras.OrbitFollowCamera
-  target: {fileID: 1347358147}
-  distance: 8
-  minDistance: 3
-  maxDistance: 25
-  yaw: 0
-  pitch: 25
-  mouseSensitivity: 0.2
-  zoomSensitivity: 0
 --- !u!114 &889620215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36133,7 +36157,7 @@ MonoBehaviour:
   ball: {fileID: 1347358142}
   avatar: {fileID: 861933004}
   exit: {fileID: 175892405}
-  teleportToBall: 1
+  teleportToBall: 0
   danger: {fileID: 236018371}
   score: {fileID: 871537472}
   goals: {fileID: 174004231}
@@ -44494,6 +44518,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4911408987386960892, guid: 2633482492d8243ee9dbc2ec5062121f, type: 3}
   m_PrefabInstance: {fileID: 1113649431}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1117208036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1117208037}
+  - component: {fileID: 1117208038}
+  m_Layer: 0
+  m_Name: PlayerModes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1117208037
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117208036}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 780809552}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1117208038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117208036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c816d764e47e51b4c890f94cc6f9a118, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Explore.PlayerModeController
+  input: {fileID: 11400000, guid: e011786f0734a48d4b08a0882230357f, type: 2}
+  shot: {fileID: 1210270524}
+  ball: {fileID: 1347358142}
+  avatar: {fileID: 861933004}
+  walker: {fileID: 1128575218}
+  cameraRig: {fileID: 798116234}
+  exit: {fileID: 175892405}
+  shootingOnly:
+  - {fileID: 735678223}
+  - {fileID: 1280733177}
+  shootRadius: 1.2
+  rearmMargin: 0.5
 --- !u!1 &1124212653
 GameObject:
   m_ObjectHideFlags: 0
@@ -44685,6 +44765,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4911408987386960892, guid: 2633482492d8243ee9dbc2ec5062121f, type: 3}
   m_PrefabInstance: {fileID: 1127157141}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1128575217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6661107859807768110, guid: 5f0a007df6772476ca6babfbc619f9b1, type: 3}
+  m_PrefabInstance: {fileID: 3584611}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1128575218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128575217}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d62ed0e5e11d02f41a98182bff613c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Core::Project3DGP.Core.Movement.CharacterWalker
+  walkSpeed: 3
+  sprintSpeed: 6
+  jumpHeight: 1
+  turnSpeed: 540
+  gravity: -20
+  walkingThreshold: 0.1
+  groundAcceleration: 60
+  airAcceleration: 40
+--- !u!143 &1128575219
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128575217}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Height: 5
+  m_Radius: 0.79999924
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.07999992
+  m_MinMoveDistance: 0
+  m_Center: {x: 0, y: 2.5, z: 0}
 --- !u!1001 &1132343887
 PrefabInstance:
   m_ObjectHideFlags: 0

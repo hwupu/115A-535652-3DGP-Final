@@ -1,3 +1,4 @@
+using Project3DGP.Core.Environment;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +13,7 @@ namespace Project3DGP.MiniEx.Bahadir.EnvEffects
     /// Space jumps (v = sqrt(2 g h)), Left Shift sprints.
     /// </summary>
     [RequireComponent(typeof(Rigidbody))]
-    public class MomentumController : MonoBehaviour
+    public class MomentumController : MonoBehaviour, IEnvironmentTarget
     {
         [Header("Speed (m/s)")]
         [SerializeField] float walkSpeed = 5f;

@@ -16,12 +16,16 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Cup scoring prefab and shared ScoreKeeper prefab (#18) | Henry (@hwupu), original primitive cup; Pongpat (@empongpat) + Codex, scoring setup | Project Magic tools (existing cup/flag and placeholder materials) | Original project work; no third-party content |
 | Shared LevelManager and DangerManager prefabs (#27, #124) | Pongpat (@empongpat) + Codex | Project Magic tools (components only) | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| Bahadir 4.B.1 / 4.B.2 materials and Chaser prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
+| L2 Windy Desert materials (incl. HotPlateGlow) and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
 | invalid1.wav | mmaal | https://freesound.org/s/663859/ | CC0 |
 | Prince hamster (hero) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Princess hamster 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
 | Sir Grumblepaws (cat) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |
+| Sand golem 3D model | Bahadir (@bahadir-koksal), generated with Tripo3D AI from Henry's concept art | https://www.tripo3d.ai | CC BY 4.0 |
+| Golem rig and animations (Mutant Walking, Mutant Idle, Kick Soccerball) | Adobe Mixamo | https://www.mixamo.com | Adobe Mixamo terms (royalty-free) |
 | Golf Club And Ball 3D model (modified) | Yanez Designs | https://skfb.ly/6ARt8 | CC BY 4.0 |
 | Sledgehammer Weapon [Free Download] 3D model (modified) | scrampunk | https://skfb.ly/6vQU7 | CC BY 4.0 |
 | Cardcaptor Sakura wand 3D model (modified; fan art of CLAMP's Cardcaptor Sakura) | Akiko.Tomiyoshi | https://skfb.ly/6YvrV | CC BY 4.0 |
@@ -31,11 +35,19 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Platformer Kit | Kenney | https://kenney.nl/assets/platformer-kit | CC0 |
 | Mini Forest | Kenney | https://kenney.nl/assets/mini-forest | CC0 |
 | Minigolf Kit | Kenney | https://kenney.nl/assets/minigolf-kit | CC0 |
+| Mini Arena | Kenney | https://kenney.nl/assets/mini-arena | CC0 |
+| Pirate Kit | Kenney | https://kenney.nl/assets/pirate-kit | CC0 |
+| Graveyard Kit | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 |
+| Tumbleweed Jumping | ThymKruijt | https://sketchfab.com/3d-models/tumbleweed-jumping-00247b1c98ee440dad9a6abbc43a29bf | CC BY 4.0 |
 | Skyboxes | Kenney | https://kenney.nl/assets/skyboxes | CC0 |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Carefree | Kevin MacLeod | https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/ | CC BY 3.0 |
 | Comedy Background | PulseBox | https://freemusicarchive.org/music/pulsebox/comedy-music/comedy-background/ | CC BY-ND 4.0 |
 | Desert ambient music | ZHRØ | https://freesound.org/s/686838/ | CC0 |
+| Storm wind.wav | juskiddink | https://freesound.org/s/136287/ | CC BY 4.0 |
+| Open Gate and Who do you Hate? | scriotxstudios | https://freesound.org/s/348961/ | CC BY 4.0 |
+| Huh 5 | Sadiquecat | https://freesound.org/s/812300/ | CC0 |
+| WPTB_KickSnake04.wav | jesges | https://freesound.org/s/19081/ | Sampling+ 1.0 |
 | Ice Cavern Loop | Sirkoto51 | https://freesound.org/s/368574/ | CC BY 4.0 |
 | Moderate Passion Tango | Alena Smirnova | https://freemusicarchive.org/music/alena-smirnova/musical-menu/moderate-passion-tangomp3/ | CC BY-NC 4.0 |
 | Fanfare 2 - Rpg | colorsCrimsonTears | https://freesound.org/s/580310/ | CC0 |
