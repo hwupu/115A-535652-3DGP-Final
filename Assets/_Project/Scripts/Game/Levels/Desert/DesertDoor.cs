@@ -67,5 +67,12 @@ namespace Project3DGP.Game.Levels.Desert
             _opening = false;
             Opened?.Invoke();
         }
+
+        internal void SetForTests(Transform part, Collider[] blocking, float seconds)
+        {
+            movingPart = part;
+            blockers = blocking;
+            openSeconds = seconds;
+        }
     }
 }

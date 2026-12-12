@@ -73,5 +73,7 @@ namespace Project3DGP.Game.Levels.Desert
                 door.Open();
             Collected?.Invoke();
         }
+
+        internal void SetForTests(DesertDoor linkedDoor) => door = linkedDoor;
     }
 }
