@@ -1,5 +1,6 @@
 using Project3DGP.Core.Cameras;
 using Project3DGP.Game.Controls;
+using Project3DGP.Game.Flow;
 using Project3DGP.Game.Golf;
 using Project3DGP.Game.Player;
 using Project3DGP.Game.UI;
@@ -187,6 +188,12 @@ namespace Project3DGP.EditorTools
         // TEMP(#27): until LevelManager exists, the test wiring connects ball, shot and avatar.
         static bool AddTemporaryWiring(Scene scene, ShotController shot, GolfBall ball, GolferAvatar avatar)
         {
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.GetComponentInChildren<LevelManager>(true) != null)
+                {
+                    MagicMenuUtil.Log("Skipped TEMP(#27): this scene already has LevelManager.");
+                    return false;
+                }
             if (Object.FindAnyObjectByType<GolferAvatarTestWiring>(FindObjectsInactive.Include) != null)
                 return false;
             var go = new GameObject(WiringName);

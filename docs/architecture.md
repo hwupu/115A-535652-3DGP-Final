@@ -294,6 +294,14 @@ public class LevelManager : MonoBehaviour, ILevelFlow   // ILevelFlow = what the
 `LevelManager` does the wiring: `ShotTaken` → `DangerManager.ApplyShot`, `ScoreKeeper.CountStroke`, `GolferAvatar.PlaySwing`; `GolfBall.CameToRest` → `DangerManager.OnBallAtRest`, `GolferAvatar.TeleportTo`; `LevelGoals.AllMet` → completion (stop the timer, `LevelExit.Open`, `GolferAvatar.WalkTo(exit.WalkTarget)`, then `LoadNext`); `DangerState.Failed` → failure. It reports results to `GameSession`. The proposal's generic "complete hole" fallback is a god key (#71) that calls the same completion path.
 **Explore mode (ADR-0012), for LevelManager (#27):** when the level has a `PlayerModeController`, do **not** call `GolferAvatar.TeleportTo` on `CameToRest`, and call `FaceYaw` only while shooting (`ShotController.InputEnabled` is true only then). `TEMP(#27)` `AvatarWiring_TEMP` does this with its **Teleport To Ball** switch (on = classic, off = explore; the Magic tool turns it off). Leave `ShotController.InputEnabled` to `PlayerModeController` except to turn it off on pause / complete / fail; it turns shooting off again after a pause if the player is walking.
 
+Implementation (#27, #124): `Flow/LevelManager` implements `ILevelFlow` and the optional `ILevelCheats`
+failure hook used by the existing GodKeys. It uses the scene's shared `GolfInput` for Retry; Esc stays
+with `LevelMenus` (§4.11). **Magic > Level > Add Level Systems** adds missing systems, wires empty
+references, assigns the level's existing DangerConfig and removes TEMP only when setup is ready.
+Existing objects, configs and assigned references are preserved; owners inspect and save each scene.
+**Validate Level Scene** checks components and wiring as well as slot names. Setup and smoke checks:
+[level systems guide](level-systems.md).
+
 ### 4.7b Level exit — Henry (#38)
 ```csharp
 public class LevelExit : MonoBehaviour   // the gate (L1) / portal: closed until all goals are met

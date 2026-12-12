@@ -76,6 +76,17 @@ namespace Project3DGP.Game.Danger
                 RefreshState(allowFailure: true);
         }
 
+        // LevelManager's ILevelCheats hook (GodKeys F6). Not part of the read-only timer contract.
+        internal void ForceFail()
+        {
+            if (!_begun || State == DangerState.Failed)
+                return;
+            RemainingSeconds = 0f;
+            _paused = true;
+            _inFlight = false;
+            SetState(DangerState.Failed);
+        }
+
         /// <summary>Restore the configured budget, stopped. Begin starts the next attempt.</summary>
         public void ResetDanger()
         {

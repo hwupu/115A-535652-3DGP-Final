@@ -6,6 +6,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 |-------|--------------------|--------|---------|
 | README cover image | Henry (@hwupu), generated with Google Gemini | AI-generated | Own use |
 | Character reference art (docs only) | Google Gemini (AI-generated) | AI-generated | AI-generated, own use |
+| Story illustrations for slides (docs only) | Henry (@hwupu), generated with Google Gemini | AI-generated | AI-generated, own use |
 | Pongpat 4.C.4 primitive materials (Character, Movable Cube, Boundary) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Pongpat 4.E.2 primitive materials (Arena, Walls, Amber, Frost, Monsters, Seeds) | Pongpat (@empongpat) + Codex | Project Magic setup tool | Original project work; no third-party content |
 | Pongpat 4.D.3 primitive and particle materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives and particle settings) | Original project work; no third-party content |
@@ -13,6 +14,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Shared surface physics presets and test-ramp Sand colour (#17) | Pongpat (@empongpat) + Codex | Project Magic tools (Unity physics settings and plain colour; reuses project primitive materials) | Original project work; no third-party content |
 | Golf ball physics material (existing tuning; import-extension repair #17) | Henry (@hwupu); repair by Pongpat (@empongpat) + Codex | Project Magic tools / Unity AssetDatabase | Original project work; no third-party content |
 | Cup scoring prefab and shared ScoreKeeper prefab (#18) | Henry (@hwupu), original primitive cup; Pongpat (@empongpat) + Codex, scoring setup | Project Magic tools (existing cup/flag and placeholder materials) | Original project work; no third-party content |
+| Shared LevelManager and DangerManager prefabs (#27, #124) | Pongpat (@empongpat) + Codex | Project Magic tools (components only) | Original project work; no third-party content |
 | Bahadir 4.D.1 materials, physics materials and Bush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Bahadir 4.B.1 / 4.B.2 materials and Chaser prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |

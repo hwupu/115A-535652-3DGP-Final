@@ -1,6 +1,6 @@
 # Form A (presentation and slides): DRAFT plan for paper review (#54)
 
-> **Status:** draft, 2026-12-03, built from the repo and the closed issues on that date. Print it, mark it up, and put decisions back in #54.
+> **Status:** draft, updated 2026-12-08 from `main` plus Bahadir's unmerged branch `feat/75-l2-desert-level` (marked **L2 branch**). Print it, mark it up, and put decisions back in #54.
 > The TAs fill in Form A itself. We hand it in on paper with the group ID, names and student IDs. This draft is our **plan to score full marks on it**: slide list, speakers, evidence to capture, and the live-demo script.
 > Rubric: `docs/references/course/rubric-form-a-presentation.md`. Sibling drafts: `final-report-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
 
@@ -32,7 +32,7 @@
 | Block | Speaker | Slides (section 2 #) | Target time |
 |---|---|---|---|
 | A | **Henry** | 1 title + members, 2 teaser, 3 images, 4 story, 5 design + Hero's Journey + controls, 6 architecture, 7a Level 1 | ~5 min |
-| B | **Bahadir** | 7b Level 2, 8 sound effects (shared audio manager), 9 particles, 10 technique: camera rig / explore mode / A* (if built) | ~4–5 min |
+| B | **Bahadir** | 7b Level 2, 8 sound effects (shared audio manager), 9 particles, 10 technique: camera rig / explore mode / environment zones / golem FSM | ~4–5 min |
 | C | **Pongpat** | 7c Level 3, 11 FSMs (shared), 12 workload + LOC, 13 milestones, 14 conclusion + thanks + references | ~4–5 min |
 
 ☐ PO: agree or reshuffle. Each member must also present their **own level** and **their own technique slide**.
@@ -47,16 +47,16 @@ Each missing item costs **−5**. Status: ✅ material exists · ⚠️ partial 
 |---|---|---|---|---|---|---|
 | 1 | Title page + introduction | 5 | Title, group ID, 3 members with photos; one-sentence pitch: "a hamster golf adventure to rescue the princess from Sir Grumblepaws" | Henry | ⚠️ group ID | ☐ |
 | 2 | Teaser demo video | 5 | **1–3 min**, gameplay highlights, SFX + BGM. Record **after** L2/L3 are playable. (E3 also wants a 3–5 min video: two cuts.) | ☐ who edits? | ❌ | ☐ |
-| 3 | ≥ 4 representative images | 5 | Main menu, L1 garden + cat, L2 desert, L3 lake, Ending (princess) | all | ⚠️ L1 + menu only today | ☐ |
+| 3 | ≥ 4 representative images | 5 | Main menu, L1 garden + cat, L2 desert, L3 lake, Ending (princess) | all | ⚠️ L1 + menu; L2 on the L2 branch; L3 ❌ | ☐ |
 | 4 | Game story (≥ 80 words) | 5 | Use the short story from `final-report-draft.md` §2 | Henry | ✅ text | ☐ |
 | 5 | Game design | 5 | Genre (3D golf adventure, single player), goal (finish each course before the cat wakes), **Hero's Journey** table (proposal §4), **controls** (mouse + keyboard table, report §4) | Henry | ✅ | ☐ |
 | 6 | System architecture diagram (≥ 10 components) | 5 | Diagram from report §7 (≥ 15 components) | Henry | ✅ draft | ☐ |
-| 7 | Game levels (10 pts): **per level** ~30 s video, design explanation, **≥ 2 images**, layout, **subgoal** | 10 | **L1**: subgoal = splash trap (bonus) → cup → garden portal. **L2**: wind + scarabs + target switch → gate → cup. **L3**: ricochet to switch, guardian, final cup. | each owner | L1 ✅ · L2 ❌ · L3 ❌ | ☐ |
+| 7 | Game levels (10 pts): **per level** ~30 s video, design explanation, **≥ 2 images**, layout, **subgoal** | 10 | **L1**: subgoal = splash trap (bonus) → cup → garden portal. **L2** (L2 branch): wind on the flying ball, hot plate → key → gate, sand golem kicks resting balls, cup ☐ Bahadir: confirm the subgoal. **L3**: ricochet to switch, guardian, final cup. | each owner | L1 ✅ · L2 ⚠️ L2 branch · L3 ❌ | ☐ |
 | 8 | Sound effects | 5 | **Play** the sounds and show the trigger event (clip or image). List in report §11. | each owner | ⚠️ | ☐ |
 | 9 | Particle systems | 5 | **Video clips required** (not stills). | each owner | ⚠️ | ☐ |
-| 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Candidates: (a) shot model: aim cone + cycling power meter + club profiles (Henry, `ShotController.cs`); (b) cat FSM driven by the danger timer (Henry, `CatAlertMachine.cs`); (c) explore-mode camera rig (Bahadir, `CameraRig.cs`, `PlayerModeController.cs`); (d) danger timer with shot-cost jumps (Pongpat, `DangerManager.cs`); (e) A* scarab path finding (Bahadir, #34, if built). ☐ pick the one shown in code | all | ⚠️ | ☐ |
-| 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | See `fsm-draft.md`. Proposed: Cat (in detail), Danger, Player mode | Pongpat? ☐ | ✅ draft | ☐ |
-| 12 | Workload distribution (10 pts) | 10 | Work items per member + **LOC per member** (#82) + contribution % | Pongpat? ☐ | ⚠️ needs #82 numbers | ☐ |
+| 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Candidates: (a) shot model: aim cone + cycling power meter + club profiles (Henry, `ShotController.cs`); (b) cat FSM driven by the danger timer (Henry, `CatAlertMachine.cs`); (c) explore-mode camera rig (Bahadir, `CameraRig.cs`, `PlayerModeController.cs`, in L2); (d) danger timer with shot-cost jumps (Pongpat, `DangerManager.cs`) and level flow (`LevelManager.cs`); (e) environment zones through `IEnvironmentTarget` and the golem FSM (Bahadir, L2 branch); A* stays in mini-exercise 4.B.1. ☐ pick the one shown in code | all | ⚠️ | ☐ |
+| 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | See `fsm-draft.md`. Proposed: Cat (in detail), Danger, Golem (or Player mode) | Pongpat? ☐ | ✅ draft | ☐ |
+| 12 | Workload distribution (10 pts) | 10 | Work items per member + **LOC per member** (#82) + contribution % | Pongpat? ☐ | ✅ #82 numbers in report §16.2 (re-run before the talk) | ☐ |
 | 13 | Milestones | 5 | Sprint timeline (report §17): proposal → Demo 1 (Nov 16) → Demo 2 (Dec 14) → final (Dec 28) | | ✅ draft | ☐ |
 | 14 | Conclusion + acknowledgement + references | 5 | What we built, what we learned; thanks to instructor, TAs, asset authors (CREDITS.md); reference list (report §23) | | ✅ draft | ☐ |
 
@@ -85,8 +85,8 @@ God keys (#143, `Scripts/Game/Flow/GodKeys.cs`, Editor and development builds on
 
 Draft script (narrate while playing; ~5 min):
 1. Main menu: settings, character selection, load (misc items). ☐
-2. **L1 Sunny Garden** (Henry): (walk to the ball, if explore mode #125 is placed) aim + power, one real shot (sound + impact particles), F2/F3 to show the cat states, F5 for the trap splash + level up + unlocked club, F5 for the hole in one → portal. ☐
-3. **L2 Windy Desert** (Bahadir): wind compass, gust/sandstorm, scarab patrol, target switch → gate → cup. ☐ _depends on #10, #23, #24, #117_
+2. **L1 Sunny Garden** (Henry): (walk to the ball, once explore mode #125 is placed in L1) aim + power, one real shot (sound + impact particles), F2/F3 to show the cat states, F5 for the trap splash + level up + unlocked club, F5 for the hole in one → portal. ☐
+3. **L2 Windy Desert** (Bahadir): walk in explore mode and switch camera views (V), a lofted shot through the wind, hot-plate jump to the key → gate opens, let the golem kick a resting ball, sink the cup. ☐ _depends on merging `feat/75-l2-desert-level` and the L2 danger timer (#117)_
 4. **L3 Frozen Lake** (Pongpat): ice, ricochet, guardian/puzzle, final cup. ☐ _depends on #11, #25, #26, #118_
 5. Ending: princess rescue. ☐
 6. Show one time-up (F6) for the defeat animation and the retry dialog. ☐
@@ -99,8 +99,8 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 | Member | Files to know cold |
 |---|---|
 | Henry | `Golf/ShotController.cs`, `Golf/GolfBall.cs`, `Levels/Garden/CatAlertMachine.cs` + `GardenCat.cs`, `UI/HudView.cs`, `Session/GameSession` (XP + unlocks), `Flow/GodKeys.cs` |
-| Bahadir | `Cameras/CameraRig.cs`, `Explore/PlayerModeController.cs`, L2 wind + scarab scripts (when built) |
-| Pongpat | `Danger/DangerManager.cs`, `Scoring/*` (cup, strokes), save/load, L3 scripts (when built) |
+| Bahadir | `Cameras/CameraRig.cs`, `Explore/PlayerModeController.cs`, `Core/Environment/*` (zones, `IEnvironmentTarget`, `DriftRespawner`), `Levels/Desert/DesertGolem.cs`, `DesertKey.cs`, `DesertDoor.cs`, 4.B.1 `AStarPathfinder.cs` |
+| Pongpat | `Danger/DangerManager.cs`, `Flow/LevelManager.cs`, `Scoring/*` (cup, strokes), save/load, L3 scripts (when built) |
 
 ## 5. Open questions (mark on paper)
 
@@ -108,4 +108,4 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 2. ☐ Speaker split and order (§1).
 3. ☐ Who records and edits the teaser (1–3 min) and the long E3 video (3–5 min)?
 4. ☐ Which technique is explained with source code (§2 #10)?
-5. ☐ L2 and L3 must be finishable by Dec 14 (Demo 2) for the live demo; otherwise we lose items 3, 7, 8, 9 and the "finish the game" requirement.
+5. ☐ L2 (merge the branch) and L3 must be finishable by Dec 14 (Demo 2) for the live demo; otherwise we lose items 3, 7, 8, 9 and the "finish the game" requirement.

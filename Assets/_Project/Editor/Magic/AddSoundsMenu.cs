@@ -30,9 +30,9 @@ namespace Project3DGP.EditorTools
         const int Voices = 8;
 
         // UI sounds (all scenes).
-        static readonly (string Group, float Volume) UiClick = ("impactWood_light", 0.6f);
-        static readonly (string Group, float Volume) UiBack = ("impactSoft_medium", 0.6f);
-        static readonly (string Group, float Volume) UiSlider = ("impactPlate_light", 0.35f);
+        internal static readonly (string Group, float Volume) UiClick = ("impactWood_light", 0.6f);
+        internal static readonly (string Group, float Volume) UiBack = ("impactSoft_medium", 0.6f);
+        internal static readonly (string Group, float Volume) UiSlider = ("impactPlate_light", 0.35f);
 
         // Level picks: SoundSet field (or "extra:Name") -> Kenney group and volume. Shared events first.
         static readonly Dictionary<string, (string Field, string Group, float Volume)[]> LevelPicks = new()
@@ -94,9 +94,9 @@ namespace Project3DGP.EditorTools
 
         // ---------- sound sets ----------
 
-        static string SetPath(string level) => $"{SetFolder}/Sounds_{level}.asset";
+        internal static string SetPath(string level) => $"{SetFolder}/Sounds_{level}.asset";
 
-        static SoundSet EnsureSet(string level)
+        internal static SoundSet EnsureSet(string level)
         {
             var path = SetPath(level);
             var set = AssetDatabase.LoadAssetAtPath<SoundSet>(path);
@@ -119,7 +119,7 @@ namespace Project3DGP.EditorTools
 
         static SoundCue Cue(string group, float volume) => new() { Clips = Clips(group), Volume = volume };
 
-        static AudioClip[] Clips(string group) => Directory.Exists(ClipFolder)
+        internal static AudioClip[] Clips(string group) => Directory.Exists(ClipFolder)
             ? Directory.GetFiles(ClipFolder, group + "_*.ogg").OrderBy(p => p)
                 .Select(p => AssetDatabase.LoadAssetAtPath<AudioClip>(p.Replace('\\', '/'))).Where(c => c != null).ToArray()
             : new AudioClip[0];

@@ -35,6 +35,13 @@ namespace Project3DGP.EditorTools
             ["Ending"] = new Pick(Fma + "bgm_ending_happy_tango_alena-smirnova.mp3", 1f, Freesound + "sfx_fanfare_580310.mp3"),
         };
 
+        /// <summary>The picked tracks (scene, music path, volume, jingle path or null), for the sound showcase (#54).</summary>
+        internal static IEnumerable<(string Scene, string Music, float Volume, string Jingle)> Tracks()
+        {
+            foreach (var pair in Picks)
+                yield return (pair.Key, pair.Value.Music, pair.Value.Volume, pair.Value.Jingle);
+        }
+
         [MenuItem(MagicMenuUtil.Root + "Game/Add Music", priority = MagicMenuUtil.GamePriority + 18)]
         static void Add()
         {
