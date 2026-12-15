@@ -28,3 +28,5 @@
 ## Follow-up
 - After #174 (LevelManager in L1), the drafts say Level flow runs in L1 and L2 (5 FSMs).
 - PO 2026-12-15: "yes, you can merge and delete branches": squash-merged #174, #173, #172, #170 (in that order) and deleted their branches.
+- PO 2026-12-15: "update issue/tickets too". Closed #10, #23, #24, #32, #34, #40, #42, #63, #64, #117: Bahadir had set them to Done on the board, and #171 backs each one (a comment on each says what was built and any scope change). Kept open with a status comment: #61 (4.A.2 is only a scaffold on `main`), #125 (no CameraRig component in L3), #37 (the L3 guardian is missing). Commented on #54 (slides material).
+- PO 2026-12-15: "all mini projects are done. if it is not in this code base, then it lives somewhere else". Closed #61 (4.A.2 lives outside the repo).
