@@ -29978,7 +29978,6 @@ Transform:
   - {fileID: 236018370}
   - {fileID: 871537471}
   - {fileID: 1210270523}
-  - {fileID: 910783225}
   - {fileID: 1566491377}
   - {fileID: 1492559180}
   - {fileID: 616878261}
@@ -36109,58 +36108,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1475927218688632172, guid: 2fd810e95156e4ea6ac468b3b8b550b8, type: 3}
   m_PrefabInstance: {fileID: 907202761}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &910783224
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 910783225}
-  - component: {fileID: 910783226}
-  m_Layer: 0
-  m_Name: AvatarWiring_TEMP
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &910783225
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910783224}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 780809552}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &910783226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910783224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dabf9d383b984f33a53d36a1339cea4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Player.GolferAvatarTestWiring
-  shot: {fileID: 1210270524}
-  ball: {fileID: 1347358142}
-  avatar: {fileID: 861933004}
-  exit: {fileID: 175892405}
-  teleportToBall: 0
-  danger: {fileID: 236018371}
-  score: {fileID: 871537472}
-  goals: {fileID: 174004231}
 --- !u!1001 &915130947
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74680,6 +74627,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1900946946}
+  - component: {fileID: 1900946947}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -74702,6 +74650,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 780809552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900946947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900946945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a42f6421625a4c6bbd83a93790cf27f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Flow.LevelManager
+  ball: {fileID: 1347358142}
+  shot: {fileID: 1210270524}
+  avatar: {fileID: 861933004}
+  cameraRig: {fileID: 798116234}
+  danger: {fileID: 236018371}
+  score: {fileID: 871537472}
+  goals: {fileID: 174004231}
+  exit: {fileID: 175892405}
+  input: {fileID: 11400000, guid: e011786f0734a48d4b08a0882230357f, type: 2}
+  fader: {fileID: 0}
 --- !u!1001 &1903170937
 PrefabInstance:
   m_ObjectHideFlags: 0
