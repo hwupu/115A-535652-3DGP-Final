@@ -318,7 +318,7 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 | Member | Main work items |
 |---|---|
 | Henry | Shared contracts (#6), level skeleton + scene tools (#8, #85, #95), L1 greybox + art pass (#9, #74), input (#13), ball (#14), shot sequence (#15), clubs (#16), golfer avatar (#88), GameSession (#89), ball-hit goals (#22), cat FSM + escalation (#21, #31), HUD (#20, #78), main menu (#30), tutorial (#28), story pages (#51), leveling (#70), FX (#39), L1 sounds (#72), portal (#38), hamster animation (#36), tool/ball models + title (#139), ending animations (#141), god keys (#143), accessibility (#47), mini-exercise scaffolding (#69) |
-| Bahadir | Camera rig + explore mode with procedural walk cycle (#19), explore mode placed in L1 and L2 (#125, L3 open), mini-exercise 4.D.1 environment effects (#62), final build (#53). L2 Windy Desert (#171): level layout and art pass (#10, #75), environment zones in Core + explore mode reacts to them (#45), wind on the airborne ball (#23), tumbleweeds (Sketchfab model), hot plate + key + gate, sand golem model setup and FSM, 4 L2 sounds (#42), 7 L2 particle systems (#40), sandstorm escalation (#32), banner bonus, hole finish, L2 danger config + cat, *Magic > Level > Desert* tools, Edit/Play mode tests; mini-exercises 4.B.1 A* (#63) and 4.B.2 AI characters (#64). Open: 4.A.2 (#61, scene without scripts) |
+| Bahadir | Camera rig + explore mode with procedural walk cycle (#19), explore mode placed in L1 and L2 (#125, L3 open), mini-exercise 4.D.1 environment effects (#62), final build (#53). L2 Windy Desert (#171): level layout and art pass (#10, #75), environment zones in Core + explore mode reacts to them (#45), wind on the airborne ball (#23), tumbleweeds (Sketchfab model), hot plate + key + gate, sand golem model setup and FSM, 4 L2 sounds (#42), 7 L2 particle systems (#40), sandstorm escalation (#32), banner bonus, hole finish, L2 danger config + cat, *Magic > Level > Desert* tools, Edit/Play mode tests; mini-exercises 4.A.2 navigation (#61, code outside this repo), 4.B.1 A* (#63) and 4.B.2 AI characters (#64) |
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). Open: #25, #26, #33, #41, #43, #44, #50, #73, #76 |
 
 ### 16.2 Lines of code per member ✅ (#82)
@@ -353,7 +353,7 @@ From `tools/loc-by-author.sh` at commit `4f9d7e2` (`main`, 2026-12-13, after the
 | 5 Escalation & puzzles | Nov 23 | L1 escalation, leveling, god keys, ending animations | ⚠️ |
 | 6 FX, anim, sound | Nov 30 | L1 FX/SFX, portal, hamster animation | ⚠️ |
 | 7 Integration & QA | Dec 7 | Art passes, HUD additions, misc menus | ⚠️ LevelManager merged (#166), shot skills, showcase scenes; L3 still a skeleton |
-| 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | ⚠️ L2 merged Dec 13 (#171) with explore mode in L1 and L2; L3 not built; mini-exercises: Henry and Pongpat all 4, Bahadir 3 of 4 (4.A.2 open) |
+| 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | ⚠️ L2 merged Dec 13 (#171) with explore mode in L1 and L2; L3 not built; mini-exercises: all 4 for every member |
 | 9 Final | Dec 28 | Presentation, report, video | |
 
 ☐ Add a burn-up or issues-closed-per-week chart **[SNAP]** (GitHub Insights).

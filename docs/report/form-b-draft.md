@@ -169,7 +169,7 @@ From `tools/loc-by-author.sh` (#82) at `4f9d7e2` (`main`, 2026-12-13, after the 
 |---|---|---|
 | Henry | 4A1 Hierarchical model, 4A3 Game portals, 4C4 Object interaction, 4E3 Game UI | ✅ all 4 (4A1 cube hand in open PR #172) |
 | Pongpat | 4C4 Object interaction, 4D3 Character particle effects, 4E1 Save & Load, 4E2 Function selection | ✅ all 4 (with tests) |
-| Bahadir | 4D1 Environment effects ✅; 4B1 A* ✅ (own A*: grid, binary heap, octile heuristic, click to move); 4B2 AI characters ✅ (NavMesh chaser; ☐ Bahadir: finished?); 4A2 Navigation: **scene without scripts** | ⚠️ #61 (Nov 16, late); #63, #64 still open on GitHub |
+| Bahadir | 4D1 Environment effects ✅; 4B1 A* ✅ (own A*: grid, binary heap, octile heuristic, click to move); 4B2 AI characters ✅ (NavMesh chaser); 4A2 Navigation ✅ (demoed; code lives outside this repo) | ✅ all 4 |
 
 ## 6. Open questions (mark on paper)
 
