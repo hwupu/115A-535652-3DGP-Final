@@ -228,7 +228,7 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 | 10 | `DangerManager` + `DangerConfig` | Pongpat | Time budget, shot cost, Normal/Warning/Critical/Failed |
 | 11 | `LevelGoals`, `LevelGoal`, `BallHitTarget`, `Cup` | Henry / Pongpat | Goals the ball must hit; the cup is always last |
 | 12 | `ScoreKeeper` + `LevelResult` | Pongpat | Strokes, results |
-| 13 | `LevelManager` (`ILevelFlow`) | Pongpat (#27, #124) | Level phases, pause, retry, main menu; prefab + *Magic > Add Level Systems* + Edit/Play mode tests (merged in #166). ⚠️ Running in L2 only; L1 and L3 still have an empty `LevelManager` slot |
+| 13 | `LevelManager` (`ILevelFlow`) | Pongpat (#27, #124) | Level phases, pause, retry, main menu; prefab + *Magic > Add Level Systems* + Edit/Play mode tests (merged in #166). Running in L1 (#174) and L2; L3 still has an empty slot |
 | 14 | `LevelExit` | Henry | Gate / portal that opens when all goals are met |
 | 15 | `GameSession` | Henry | Cross-scene data: XP, level, unlocked clubs, results, settings |
 | 16 | Save & load (`ISaveStore`) | Pongpat | Saves progress ⚠️ `JsonFileStore` exists in Core but is not connected to the game (#44) |
@@ -273,7 +273,7 @@ Table: sound, level, **when it is triggered**. Today there are ~18 shared/L1 cue
 4. **Environment effects through an interface** (Bahadir, #45): trigger zones (`SandWindZone`, `HotPlateZone`, `IceZone`) talk to `IEnvironmentTarget` (speed, grip, wind, launch), so the same zones act on the walking hamster, on loose Rigidbodies and in the 4.D.1 mini-exercise; `AirborneEffectsOnly` limits the wind to the flying ball without touching `GolfBall`.
 5. **Physics materials per surface** (Pongpat, #17): grass, sand, ice presets change friction and bounce. ⚠️ used only in a test scene today.
 6. **NPC path finding**: the L1 cat's search walk and the L2 golem's patrol/chase use Unity NavMesh (#123). Bahadir's own **A*** (grid, binary heap, octile heuristic, string pulling) runs in mini-exercise 4.B.1, not in the game.
-7. **Level flow with validation** (Pongpat, #27, #124): `LevelManager` drives intro, play, complete, fail and retry; *Add Level Systems* and *Validate Level Scene* check every scene; covered by Edit/Play mode tests. Running in L2 so far.
+7. **Level flow with validation** (Pongpat, #27, #124): `LevelManager` drives intro, play, complete, fail and retry; *Add Level Systems* and *Validate Level Scene* check every scene; covered by Edit/Play mode tests. Running in L1 and L2.
 8. **Danger-driven sandstorm** (Bahadir, #32): `DesertSandstorm` maps the remaining time inside each danger stage to a strength 0..1 and drives linear fog on the main camera only (the minimap stays clear) plus two generated overlay textures (tileable noise, edge vignette), so no image assets; covered by Edit and Play mode tests.
 9. **Editor tooling** ("Magic" menu, ADR-0011): scenes are built by repeatable, idempotent Editor tools instead of runtime code.
 
@@ -371,7 +371,7 @@ Ideas: accessibility work (HUD contrast, non-colour-only hazards, volume; #47); 
 
 ## 20. Discussion, Limitation, and Future Work ✅ draft
 - **Discussion:** the hidden time budget made a turn-based sport feel tense; the cat FSM makes the danger visible without extra UI.
-- **Limitations:** ☐ update at submission. As of 2026-12-15: L3 Frozen Lake is still the empty skeleton; `LevelManager` runs only in L2 (L1 and L3 have an empty slot); explore mode runs in L1 and L2, not L3; save/load is not connected to the game; no packaged build yet; the minimap icon is stretched under non-uniformly scaled, rotated parents (L2 works around it).
+- **Limitations:** ☐ update at submission. As of 2026-12-15: L3 Frozen Lake is still the empty skeleton; `LevelManager` runs in L1 and L2, not L3; explore mode runs in L1 and L2, not L3; save/load is not connected to the game; no packaged build yet; the minimap icon is stretched under non-uniformly scaled, rotated parents (L2 works around it).
 - **Future work:** more levels and clubs, a pitch angle for shots, multiplayer, more NPC skills, a level editor.
 
 ## 21. Conclusion ✅ draft

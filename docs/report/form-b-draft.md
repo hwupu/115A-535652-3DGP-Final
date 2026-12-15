@@ -48,7 +48,7 @@
 | 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3 white placeholders | **3–4** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
-| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅ (L1 + L2), Golem (5) ✅, Level flow (4) ⚠️ runs in L2 only; Shot (2) ❌. See `fsm-draft.md` | **5** if Level flow in L2 counts, else 4 | ☐ |
+| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅ (L1 + L2), Golem (5) ✅, Level flow (4) ✅ (L1 + L2); Shot (2) ❌. See `fsm-draft.md` | **6** (5 FSMs) | ☐ |
 | 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown | **6** | ☐ |
 | 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. Lever prefab not placed; surface physics only in a test scene | **6** | ☐ |
 | 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: WASD walk, Shift sprint, Space jump, V camera view, Q leave the shot (L1 + L2), 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
@@ -63,7 +63,7 @@ Copy the items, with counts, into Form B:
 - **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
-- **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4, L2).
+- **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4).
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem):** patrol, detect, chase, kick, cooldown.
 - **Environment interaction (5 in L1, +6 in L2):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup.
 - **Control:** mouse + keyboard.
@@ -83,7 +83,7 @@ Copy the items, with counts, into Form B:
 | FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ❌ guardian / puzzle |
 | NPC skills | 5 (cat) | ✅ 5 (golem) | ❌ #26 |
 | Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ❌ |
-| `LevelManager` in the scene | ❌ empty slot (*Magic > Add Level Systems*) | ✅ | ❌ |
+| `LevelManager` in the scene | ✅ (#174) | ✅ | ❌ |
 
 Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's rescue switch (Pongpat's Lake greybox tool), so it counts in L3, not L1.
 
@@ -178,5 +178,5 @@ From `tools/loc-by-author.sh` (#82) at `4f9d7e2` (`main`, 2026-12-13, after the 
 3. ☐ What LOC counts for the individual bonus (Editor tools, tests)?
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?
 5. ✅ Real skills picked and built (#158): Steady Paws, Eagle Eye.
-6. ☐ Place `LevelManager` in L1 (Henry) and L3 (#124 human steps), and explore mode in L3 (#125). L2 has both; L1 has explore mode.
+6. ☐ Place `LevelManager` in L3 (#124 human steps) and explore mode in L3 (#125). L1 (#174) and L2 have both.
 7. ✅ Core "Others" (PO 2026-12-08): golf shot system; Scrum process + automated tests as one quality-deliverable item. ⏸ Enhancement "Other techniques": decide after L3 is merged (L2 is in).

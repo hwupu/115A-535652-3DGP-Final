@@ -8,7 +8,7 @@
 - Form A (presentation, 5 pts): show **>= 3 FSMs**, explain the overall workflow, explain **one in detail**.
 - Report: FSM diagrams in the evidence section.
 
-**Where we stand:** on `main`, **4 FSMs run in every level that has them** (Cat in L1 and L2, Danger in L1 and L2, Player mode in L1 and L2, the L2 sand golem), and **Level flow runs in L2** (`LevelManager` is in the L2 scene; L1 and L3 still have an empty slot). That makes **5** if a TA accepts Level flow in one level. Shot has 2 states, and the L3 guardian is not built yet. The L2 enemy is now a **sand golem**, not the proposal's scarabs.
+**Where we stand:** on `main`, **4 FSMs run in every level that has them** (Cat in L1 and L2, Danger in L1 and L2, Player mode in L1 and L2, the L2 sand golem), and **Level flow runs in L1 and L2** (`LevelManager`, L1 in #174; L3 still has an empty slot). That makes **5**. Shot has 2 states, and the L3 guardian is not built yet. The L2 enemy is now a **sand golem**, not the proposal's scarabs.
 
 ## 1. Inventory
 
@@ -17,7 +17,7 @@
 | 1 | L1 cat alert | Henry | Asleep, Twitching, Suspicious, Searching, Awake (5) | `Scripts/Game/Levels/Garden/CatAlertMachine.cs` (shown by `GardenCat.cs`) | ✅ | ☐ |
 | 2 | Danger timer | Henry (interface) / Pongpat (impl.) | Normal, Warning, Critical, Failed (4) | `Scripts/Game/Danger/IDangerTimer.cs`, `DangerManager.cs` | ✅ | ☐ |
 | 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ✅ in L1 and L2; L3 still to do (#125) | ☐ |
-| 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs`, `LevelManager.cs` | ⚠️ runs in L2 (#171); L1 and L3: *Magic > Add Level Systems*, then save the scene | ☐ |
+| 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs`, `LevelManager.cs` | ✅ in L1 (#174) and L2 (#171); L3: *Magic > Add Level Systems*, then save the scene | ☐ |
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 sand golem | Bahadir | Idle, Patrol, Chase, Kick, Recover (5) | `Scripts/Game/Levels/Desert/DesertGolem.cs` | ✅ in L2 | ☐ |
 | 7 | L3 puzzle / clockwork guardian | Pongpat | _TBD_ (#26) | _not built_ | ❓ | ☐ |
@@ -26,7 +26,7 @@ Not counted, since Form B grades the game, not the mini-exercises: the swing ani
 
 **To reach 5 solid FSMs, we need at least one of these:**
 - ✅ L2 merged (#171): Player mode + Golem → 4 running FSMs; Level flow runs in L2.
-- Add `LevelManager` to L1 (Henry) and L3 (#124 human steps), so #4 is ✅ beyond doubt → **5**.
+- ✅ `LevelManager` added to L1 (#174) → **5**. L3 still to do (#124 human steps).
 - Guardian/Puzzle (#26) built with **>= 4 states** and an explicit state enum → 6.
 - Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
 
@@ -158,7 +158,7 @@ stateDiagram-v2
 ## 3. Open questions (mark on paper)
 
 1. ☐ Does Danger count as Pongpat's FSM or Henry's? (Henry wrote the interface and enum, Pongpat wrote `DangerManager`.) This matters for the per-member slide split.
-2. ☐ Level flow: in L2 now; Henry adds it to L1, Pongpat to L3. When?
+2. ☐ Level flow: in L1 and L2; Pongpat adds it to L3. When?
 3. ☐ Extend Shot to >= 4 states, or leave it?
 4. ☐ Guardian (Pongpat): please list the planned states (>= 4) here. ✅ Golem done (merged in #171).
 5. ☐ Which FSM gets the detailed explanation in the presentation?

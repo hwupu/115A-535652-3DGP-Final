@@ -24,3 +24,6 @@
 - Bahadir to confirm: L2 goal order (is the key required for the cup?), banner button as the subgoal, whether the sand ground is textured, whether 4.B.2 is finished. #10, #23, #32, #40, #42, #63, #64, #117 look done after #171 but are still open.
 - L3 is still the skeleton after the Dec 14 freeze: −30 until it is built.
 - Henry's open PR #172 (4.A.1 cube hand) is not in the LOC numbers yet.
+
+## Follow-up
+- After #174 (LevelManager in L1), the drafts say Level flow runs in L1 and L2 (5 FSMs).
