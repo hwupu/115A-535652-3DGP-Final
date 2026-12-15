@@ -1,6 +1,6 @@
 # Final report: DRAFT for paper review (#83)
 
-> **Status:** draft, updated 2026-12-08 from `main` (`6c0a52c`) **plus Bahadir's unmerged branch `feat/75-l2-desert-level`** (L2 level, golem, key/door, explore mode in L2, mini-exercise 4.B.1). Items that exist only on that branch are marked **(L2 branch)**; they count once the branch is merged. Print it, mark it up, and put corrections back in #83.
+> **Status:** draft, updated 2026-12-15 from `main` (`4f9d7e2`). L2 Windy Desert is now merged (#171, 2026-12-13), so the "(L2 branch)" marks are gone. L3 Frozen Lake is still the empty skeleton after the Dec 14 freeze. Print it, mark it up, and put corrections back in #83.
 > The real report is written in the **instructor's Word template** and submitted as a PDF. This draft collects the content in the template's order and flags what is still missing.
 > Legend: ✅ content ready · ⚠️ partial / needs numbers or snapshots · ❌ missing · **[SNAP]** = screenshot to capture · **☐** = review box.
 > Requirements: `docs/references/course/report-template.md`. Sibling drafts: `form-a-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
@@ -26,11 +26,11 @@
 | 4 | Game Control | 2% | | ✅ |
 | 5 | Game Play | 5% | | ✅ draft |
 | 6 | System Configuration | 2% | | ✅ |
-| 7 | System Architecture | 5% | **≥ 15 components**, diagram | ✅ draft (24) |
+| 7 | System Architecture | 5% | **≥ 15 components**, diagram | ✅ draft (26) |
 | 8 | Component Description | 8% | | ✅ draft |
-| 9 | Game Levels | 8% | **≥ 200 words + ≥ 4 snapshots per level** | L1 ✅ text · L2 ⚠️ AI draft from the L2 branch · L3 ❌ (scene is still the empty skeleton) |
-| 10 | Particle Systems | 5% | snapshots + description of **all** | ⚠️ see Form B draft §2 |
-| 11 | Sound Effects | 5% | list **all** + trigger | ⚠️ see Form B draft §2 |
+| 9 | Game Levels | 8% | **≥ 200 words + ≥ 4 snapshots per level** | L1 ✅ text · L2 ⚠️ AI draft from the merged scene, Bahadir confirms · L3 ❌ (scene is still the empty skeleton) |
+| 10 | Particle Systems | 5% | snapshots + description of **all** | ⚠️ L1 + L2 listed; L3 none; snapshots missing |
+| 11 | Sound Effects | 5% | list **all** + trigger | ⚠️ L1 + L2 listed; L3 none |
 | 12 | Technical Section | 5% | ≥ 3 techniques | ✅ draft |
 | 13 | FSMs | 5% | | ✅ `fsm-draft.md` |
 | 14 | GitHub history per member | 5% | | ⚠️ numbers below are raw |
@@ -89,8 +89,8 @@ Mouse + keyboard (Input System, `GolfControls.inputactions`).
 
 | Action | Input |
 |---|---|
-| Walk / sprint / jump (explore mode) | WASD / Left Shift / Space ⚠️ placed in L2 only (L2 branch); L1/L3 still use the orbit camera and teleport (#125) |
-| Cycle camera view | V (third person → first person → free fly → ball view) ⚠️ same |
+| Walk / sprint / jump (explore mode) | WASD / Left Shift / Space (L1 and L2; L3 not yet, #125) |
+| Cycle camera view | V (third person → first person → free fly → ball view) (L1 and L2) |
 | Orbit camera / aim | Hold right mouse button + drag |
 | Shoot | Left click (power = marker position on the cycling power meter) |
 | Switch club | 1 / 2 / 3 or mouse wheel |
@@ -101,13 +101,13 @@ Mouse + keyboard (Input System, `GolfControls.inputactions`).
 
 ## 5. Game Play ✅ draft
 
-1. **Explore:** the level starts in third person. The hamster walks to the ball (the timer keeps running). ⚠️ Placed in L2 (L2 branch: `PlayerModeController` + `CameraRig` + `CharacterWalker`); in L1 and L3 the hamster still teleports to the ball after each shot (#125).
+1. **Explore:** the level starts in third person. The hamster walks to the ball (the timer keeps running). Placed in L1 and L2 (`PlayerModeController` + `CameraRig` + `CharacterWalker`, #171); L3 not yet (#125).
 2. **Aim:** near the resting ball the hamster takes its stance. The player orbits the camera; an **aim cone** shows the club's accuracy and a **power meter** marker runs up and down.
 3. **Shoot:** left click. Power comes from the marker; the real direction is random inside the cone. The danger bar **jumps** by the level's shot cost.
 4. **Flight:** the camera follows the ball; the timer is paused.
 5. **Rest:** back to walking. Out of bounds or water → the ball returns to its last valid spot.
 6. **Goals:** bonus targets (e.g. the L1 splash trap) give XP and unlock clubs; the cup is always the last goal. All goals met → the timer stops, the exit portal opens and the hamster walks into it.
-7. **Danger escalation:** Normal → Warning → Critical → Failed. Each level reacts in its own way (L1: the cat twitches, gets suspicious, searches near the trap, wakes; L2: sandstorm and stronger gusts are planned (#40), the L2 scene has no running danger timer yet; L3: ice cracks, planned).
+7. **Danger escalation:** Normal → Warning → Critical → Failed. Each level reacts in its own way (L1: the cat twitches, gets suspicious, searches near the trap, wakes; L2: a sandstorm (scene fog + screen overlay) thickens through Warning and Critical, visual only, and the same cat wakes at time up (250 s budget, 10 s per shot); L3: ice cracks, planned (#33)).
 8. **Clubs and leveling:** clubs differ in Power / Control / Accuracy. The hamster gains XP and levels, unlocking clubs and skills (#70).
 
 ## 6. System Configuration ✅
@@ -222,25 +222,26 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 | 4 | `AimCone` | Henry | Shows the club's accuracy cone in the world |
 | 5 | `ClubProfile` (ScriptableObject) | Henry | Power / Control / Accuracy per club; tunable without code |
 | 6 | `GolferAvatar` | Henry | Hamster model, stance next to the ball, swing animation, walk to the exit |
-| 7 | `CameraRig` | Bahadir | Aim, follow, third/first person, free fly, ball view; smooth transitions. ⚠️ In L2 only (L2 branch); L1/L3 use `OrbitFollowCamera` |
-| 8 | `PlayerModeController` | Bahadir | Explore-mode FSM: Walking, Shooting, BallInFlight, Finished. ⚠️ In L2 only (L2 branch) |
-| 9 | `CharacterWalker` (Core) | Bahadir | CharacterController walking, sprint, jump; implements `IEnvironmentTarget` so zones can change speed, grip, wind and launch it (L2 branch) |
+| 7 | `CameraRig` | Bahadir | Aim, follow, third/first person, free fly, ball view; smooth transitions. In L1 and L2; L3 not yet |
+| 8 | `PlayerModeController` | Bahadir | Explore-mode FSM: Walking, Shooting, BallInFlight, Finished. In L1 and L2 |
+| 9 | `CharacterWalker` (Core) | Bahadir | CharacterController walking, sprint, jump; implements `IEnvironmentTarget` so zones can change speed, grip, wind and launch it |
 | 10 | `DangerManager` + `DangerConfig` | Pongpat | Time budget, shot cost, Normal/Warning/Critical/Failed |
 | 11 | `LevelGoals`, `LevelGoal`, `BallHitTarget`, `Cup` | Henry / Pongpat | Goals the ball must hit; the cup is always last |
 | 12 | `ScoreKeeper` + `LevelResult` | Pongpat | Strokes, results |
-| 13 | `LevelManager` (`ILevelFlow`) | Pongpat (#27, #124) | Level phases, pause, retry, main menu; prefab + *Magic > Add Level Systems* + Edit/Play mode tests (merged in #166). ⚠️ Not yet added to the scenes (each scene has an empty `LevelManager` slot) |
+| 13 | `LevelManager` (`ILevelFlow`) | Pongpat (#27, #124) | Level phases, pause, retry, main menu; prefab + *Magic > Add Level Systems* + Edit/Play mode tests (merged in #166). Running in L1 (#174) and L2; L3 still has an empty slot |
 | 14 | `LevelExit` | Henry | Gate / portal that opens when all goals are met |
 | 15 | `GameSession` | Henry | Cross-scene data: XP, level, unlocked clubs, results, settings |
 | 16 | Save & load (`ISaveStore`) | Pongpat | Saves progress ⚠️ `JsonFileStore` exists in Core but is not connected to the game (#44) |
 | 17 | HUD + menus (`HudView`, `LevelMenus`, main menu, story pages) | Henry | Danger bar, stage icon, power meter, strokes, XP bar, minimap, club picker, dialogs |
 | 18 | Effects (`ShotImpactEffect`, `BallTriggerEffect`, `GameplaySounds`, `MusicPlayer`) | Henry + owners | Particles, SFX and music |
 | 19 | `GardenCat` + `CatAlertMachine` | Henry | L1 cat FSM, poses/animations, search walk |
-| 20 | Environment zones (Core): `EnvironmentZone`, `SandWindZone`, `HotPlateZone`, `IceZone`, `AirborneEffectsOnly`, `DriftRespawner` | Bahadir | Wind pushes the airborne ball and the rolling bushes; the hot plate launches the hamster; recycled tumble bushes (L2 branch, #45, #23) |
-| 21 | `DesertKey` + `DesertDoor` | Bahadir | Spinning key reached with a hot-plate jump, collected by the hamster; the arena gate sinks into the ground (L2 branch) |
-| 22 | `DesertGolem` | Bahadir | L2 hazard NPC, 5-state FSM: Idle, Patrol (A ↔ B on the NavMesh), Chase (resting ball within 8 m), Kick (`GolfBall.Hit`, no stroke or time cost), Recover (15 s) (L2 branch) |
-| 23 | L3 ice zones, puzzle, guardian | Pongpat | ☐ when built (#25, #26, #33) |
-| 24 | `GodKeys` | Henry + Pongpat (F6 via LevelManager) | Demo cheats F1–F7 |
-| 25 | Magic Editor tools | all | Repeatable scene setup from the menu (ADR-0011), e.g. *Add Level Systems* (Pongpat), *Set Up Desert Golem* (Bahadir), showcase scenes (Henry) |
+| 20 | Environment zones (Core): `EnvironmentZone`, `SandWindZone`, `HotPlateZone`, `IceZone`, `AirborneEffectsOnly`, `DriftRespawner` | Bahadir | Wind pushes the airborne ball and the rolling bushes; the hot plate launches the hamster; recycled tumbleweeds (#45, #23) |
+| 21 | `DesertKey` + `DesertDoor` | Bahadir | Spinning key reached with a hot-plate jump, collected by the hamster; the arena gate sinks into the ground and frees the path |
+| 22 | `DesertGolem` | Bahadir | L2 hazard NPC, 5-state FSM: Idle, Patrol (A ↔ B on the NavMesh), Chase (resting ball within 8 m, "huh" sound), Kick (`GolfBall.Hit`, no stroke or time cost), Recover (15 s) |
+| 23 | `DesertSandstorm` + `SandstormTextures`, `DesertBannerBonus`, `DesertHoleFinish`, `DesertAudio` | Bahadir | L2 danger escalation (fog + generated noise/vignette overlay per danger stage, #32); banner button bonus (hamster to level 2); ball sinks into the cup with a fanfare; desert one-shot sounds |
+| 24 | L3 ice zones, puzzle, guardian | Pongpat | ☐ when built (#25, #26, #33) |
+| 25 | `GodKeys` | Henry + Pongpat (F6 via LevelManager) | Demo cheats F1–F7 |
+| 26 | Magic Editor tools | all | Repeatable scene setup from the menu (ADR-0011), e.g. *Add Level Systems* (Pongpat), *Set Up Desert Golem* and *Magic > Level > Desert* (Bahadir), showcase scenes (Henry) |
 
 ## 9. Game Levels (≥ 200 words + ≥ 4 snapshots per level)
 
@@ -249,42 +250,43 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 
 The Sunny Garden is the first course and the tutorial. It is a warm Kenney-style garden with grass, flowers, trees, fences and a small pond. Sir Grumblepaws sleeps beside the course. Tutorial prompts in the dialog bar teach the player to walk to the ball, orbit the camera, time the power meter and switch clubs. The hidden time budget drives the cat through five states: asleep, twitching (Warning), suspicious, searching (Critical) and awake (time up). While it searches, the cat walks around the splash trap; when it wakes, the level is lost and the time-up dialog offers a retry. The subgoal is a water-splash trap near the cat: hitting it is an optional bonus goal that gives XP, levels the hamster up and unlocks the second club. The final goal is the cup. When it is sunk, the timer stops, the garden portal opens and the hamster walks through it to the next level. How to play: walk to the ball, aim through the gaps in the garden, decide whether the bonus trap is worth the time cost, and sink the ball before the cat wakes up. ☐ ≈ 200 words; Henry checks it against the scene
 
-### 9.2 Level 2: Windy Desert (Bahadir) ⚠️ AI draft from the L2 branch · **[SNAP] ×4**
-☐ snapshots: overview of the arena, wind zone with tumble bushes, hot plate + key, golem kicking the ball, gate open
+### 9.2 Level 2: Windy Desert (Bahadir) ⚠️ AI draft · **[SNAP] ×4**
+☐ snapshots: overview of the arena, wind zone with tumbleweeds, hot plate + key, golem kicking the ball, sandstorm at Critical, ball sinking into the cup
 
-> ⚠️ Drafted by the AI from the scene and the code on `feat/75-l2-desert-level` (2026-12-07). **Bahadir: rewrite or confirm**, especially the order of the goals and the subgoal.
+> ⚠️ Drafted by the AI from the merged scene and code (`main`, #171) and Bahadir's prompt log of 2026-12-13. **Bahadir: rewrite or confirm**, especially the goal order (is the key required to reach the cup?) and the banner bonus as the subgoal.
 
-The Windy Desert is the second course. It is a sandy arena built from Kenney's Mini Arena, Pirate Kit and Graveyard Kit: stone walls and columns, sand rocks, crates, pirate pennants, graves and fences on one large sand plane. This is the first level where the hamster walks to the ball in explore mode, with the full camera rig (third person, first person, free fly and ball view). A wide **wind zone** crosses the course. The wind pushes the ball only while it is in the air, so a high shot drifts sideways but a ball that lands rolls to a stop normally. Half-transparent tumble bushes roll through the wind from five spawn points and can knock the ball. Next to the course a glowing **hot plate** (embers, heat smoke, a flickering light) launches the hamster into the air to reach a spinning **key**. Collecting the key opens the arena **gate**, which sinks into the ground. A **sand golem** patrols between two points. When the ball rests within 8 m, the golem walks to it and kicks it in a random direction, then rests for 15 seconds. The kick costs no stroke and no time, but it can ruin a good position. How to play: walk to the ball, read the wind, decide when to take the hot-plate detour for the key, keep the ball away from the golem's path and sink it in the cup. ☐ ≈ 220 words
+The Windy Desert is the second course. It is a sandy arena built from Kenney's Mini Arena, Pirate Kit and Graveyard Kit: stone walls and columns, sand rocks, crates, pirate pennants, graves and fences on one large sand plane. This is the first level where the hamster walks to the ball in explore mode, with the full camera rig (third person, first person, free fly and ball view). A wide **wind zone** crosses the course. The wind pushes the ball only while it is in the air, so a high shot drifts sideways but a ball that lands rolls to a stop normally. Tumbleweeds roll through the wind from five spawn points and can knock the ball; wind streaks, drifting dust and a storm sound show where the wind blows. Next to the course a glowing **hot plate** (embers, heat smoke, a flickering light) launches the hamster into the air to reach a shining, spinning **key**. Collecting the key opens the arena **gate**, which sinks into the ground with a creak. A **sand golem** patrols between two points. When the ball rests within 8 m, it grunts, walks to the ball and kicks it in a random direction, then rests for 15 seconds. The kick costs no stroke and no time, but it can ruin a good position. The subgoal is a red button on a banner: hitting it is an optional bonus that levels the hamster up and unlocks the sledgehammer. Sir Grumblepaws naps here too, and as the time budget runs low a sandstorm darkens the arena; when time is up, the cat wakes. When the ball reaches the cup, it sinks into the hole with confetti and a fanfare, and the hamster walks to the exit. How to play: walk to the ball, read the wind, take the hot-plate detour for the key, keep the ball away from the golem and sink it before the storm peaks. ☐ ≈ 300 words
 
 ### 9.3 Level 3: Frozen Lake (Pongpat) ❌ · **[SNAP] ×4**
 ☐ Pongpat: ≥ 200 words (ice, ricochet walls, ice cracks at Warning, slippery zones at Critical, guardian + switch chain, princess tower, ending).
 
 ## 10. Particle Systems ⚠️
-Snapshot + one-line description for **every** effect. Today there are 8 effects: 6 in L1 (Henry): impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies; 2 in L2 (Bahadir, L2 branch): hot-plate embers and heat smoke. Table with triggers: `form-b-draft.md` §2.4. L3 has none yet (#41); L2 needs 3 more (#40). ☐ **[SNAP]** each one
+Snapshot + one-line description for **every** effect. Today there are 13 effects: 6 in L1 (Henry): impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies; 7 in L2 (Bahadir): wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks (L2 also reuses confetti and the cat "Zzz"). The L2 sandstorm is fog + a screen overlay, not a particle system. Table with triggers: `form-b-draft.md` §2.4. L3 has none yet (#41). ☐ **[SNAP]** each one
 
 ## 11. Sound Effects ⚠️
-Table: sound, level, **when it is triggered**. Today there are ~18 cues + 4 music tracks (menu, L1, L2 desert ambient, ending), wired by Henry. L2 (L2 branch) plays the shared gameplay cues (swing, bounce, goal, gate…) through `GameplaySounds` and the desert music, but has no L2-specific sound yet (#42). Table: `form-b-draft.md` §2.5 and `docs/audio/sound-list.md`. L3: none wired yet (#73). ☐
+Table: sound, level, **when it is triggered**. Today there are ~18 shared/L1 cues (Henry) + 4 L2 sounds (Bahadir: storm wind loop near the wind zones, gate opening, golem "huh" when it notices the ball, golem kick) + 4 music tracks (menu, L1, L2 desert ambient, ending). L2 also plays the shared cues through `GameplaySounds` and the fanfare when the ball sinks. Table: `form-b-draft.md` §2.5 and `docs/audio/sound-list.md`. L3: none wired yet (#73). ☐
 
 ## 12. Technical Section (≥ 3 techniques) ✅ draft
 1. **Shot model with club profiles** (Henry): cycling power meter, accuracy cone with randomised yaw, per-club Power/Control/Accuracy ScriptableObjects; Rigidbody impulse and rest detection; last-valid-position reset.
 2. **Danger-driven FSMs** (Henry + Pongpat): one hidden time budget (`DangerManager`) with event-based stages; each level listens and escalates in its own way (the cat FSM in L1).
-3. **Explore mode and camera rig** (Bahadir): CharacterController walking, sprint/jump, six camera views with smooth transitions, an explicit player-mode FSM with re-arm distance. Placed in L2 (L2 branch); L1/L3 still to do (#125).
-4. **Environment effects through an interface** (Bahadir, #45, L2 branch): trigger zones (`SandWindZone`, `HotPlateZone`, `IceZone`) talk to `IEnvironmentTarget` (speed, grip, wind, launch), so the same zones act on the walking hamster, on loose Rigidbodies and in the 4.D.1 mini-exercise; `AirborneEffectsOnly` limits the wind to the flying ball without touching `GolfBall`.
+3. **Explore mode and camera rig** (Bahadir): CharacterController walking, sprint/jump, six camera views with smooth transitions, an explicit player-mode FSM with re-arm distance. Placed in L1 and L2; L3 still to do (#125).
+4. **Environment effects through an interface** (Bahadir, #45): trigger zones (`SandWindZone`, `HotPlateZone`, `IceZone`) talk to `IEnvironmentTarget` (speed, grip, wind, launch), so the same zones act on the walking hamster, on loose Rigidbodies and in the 4.D.1 mini-exercise; `AirborneEffectsOnly` limits the wind to the flying ball without touching `GolfBall`.
 5. **Physics materials per surface** (Pongpat, #17): grass, sand, ice presets change friction and bounce. ⚠️ used only in a test scene today.
-6. **NPC path finding**: the L1 cat's search walk and the L2 golem's patrol/chase use Unity NavMesh (#123). Bahadir's own **A*** (grid, binary heap, octile heuristic, string pulling) runs in mini-exercise 4.B.1 (L2 branch), not in the game.
-7. **Level flow with validation** (Pongpat, #27, #124): `LevelManager` drives intro, play, complete, fail and retry; *Add Level Systems* and *Validate Level Scene* check every scene; covered by Edit/Play mode tests.
-8. **Editor tooling** ("Magic" menu, ADR-0011): scenes are built by repeatable, idempotent Editor tools instead of runtime code.
+6. **NPC path finding**: the L1 cat's search walk and the L2 golem's patrol/chase use Unity NavMesh (#123). Bahadir's own **A*** (grid, binary heap, octile heuristic, string pulling) runs in mini-exercise 4.B.1, not in the game.
+7. **Level flow with validation** (Pongpat, #27, #124): `LevelManager` drives intro, play, complete, fail and retry; *Add Level Systems* and *Validate Level Scene* check every scene; covered by Edit/Play mode tests. Running in L1 and L2.
+8. **Danger-driven sandstorm** (Bahadir, #32): `DesertSandstorm` maps the remaining time inside each danger stage to a strength 0..1 and drives linear fog on the main camera only (the minimap stays clear) plus two generated overlay textures (tileable noise, edge vignette), so no image assets; covered by Edit and Play mode tests.
+9. **Editor tooling** ("Magic" menu, ADR-0011): scenes are built by repeatable, idempotent Editor tools instead of runtime code.
 
 ## 13. Finite State Machines ✅
 Copy from `fsm-draft.md` (table + diagrams).
 
 ## 14. GitHub: development history of each member ⚠️
-Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 103 commits and 70 merged PRs on `main` (2026-12-08).
+Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 86 non-merge commits and 73 merged PRs on `main` (2026-12-15).
 
 | Member | GitHub | Commits on `main` | Merged PRs | ☐ |
 |---|---|---|---|---|
-| Henry | @hwupu | 70 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 58 | ☐ |
-| Bahadir | @bahadir-koksal | 2 (+ 6 on the unmerged L2 branch) | 2 | ☐ |
+| Henry | @hwupu | 73 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 60 | ☐ |
+| Bahadir | @bahadir-koksal | 3 (the L2 work arrived as one squash merge, #171) | 3 | ☐ |
 | Pongpat | @empongpat | 10 | 10 | ☐ |
 
 Commits without merge commits; merged PRs by author.
@@ -311,31 +313,30 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 
 ## 16. Tasks and Contributions of members ⚠️ (−10 if missing)
 
-### 16.1 Work items (closed issues as of 2026-12-08, plus the L2 branch)
+### 16.1 Work items (as of 2026-12-15)
 
 | Member | Main work items |
 |---|---|
 | Henry | Shared contracts (#6), level skeleton + scene tools (#8, #85, #95), L1 greybox + art pass (#9, #74), input (#13), ball (#14), shot sequence (#15), clubs (#16), golfer avatar (#88), GameSession (#89), ball-hit goals (#22), cat FSM + escalation (#21, #31), HUD (#20, #78), main menu (#30), tutorial (#28), story pages (#51), leveling (#70), FX (#39), L1 sounds (#72), portal (#38), hamster animation (#36), tool/ball models + title (#139), ending animations (#141), god keys (#143), accessibility (#47), mini-exercise scaffolding (#69) |
-| Bahadir | Camera rig + explore mode with procedural walk cycle (#19), mini-exercise 4.D.1 environment effects (#62), final build (#53). **On the L2 branch:** L2 Windy Desert level layout (#10, #75), environment zones in Core + explore mode reacts to them (#45), wind on the airborne ball (#23), rolling tumble bushes, hot plate + key + gate, sand golem model setup and FSM, mini-exercise 4.B.1 A* (#63), 4.B.2 AI characters (#64, work in progress) |
+| Bahadir | Camera rig + explore mode with procedural walk cycle (#19), explore mode placed in L1 and L2 (#125, L3 open), mini-exercise 4.D.1 environment effects (#62), final build (#53). L2 Windy Desert (#171): level layout and art pass (#10, #75), environment zones in Core + explore mode reacts to them (#45), wind on the airborne ball (#23), tumbleweeds (Sketchfab model), hot plate + key + gate, sand golem model setup and FSM, 4 L2 sounds (#42), 7 L2 particle systems (#40), sandstorm escalation (#32), banner bonus, hole finish, L2 danger config + cat, *Magic > Level > Desert* tools, Edit/Play mode tests; mini-exercises 4.B.1 A* (#63) and 4.B.2 AI characters (#64). Open: 4.A.2 (#61, scene without scripts) |
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). Open: #25, #26, #33, #41, #43, #44, #50, #73, #76 |
 
 ### 16.2 Lines of code per member ✅ (#82)
-From `tools/loc-by-author.sh` at commit `6c0a52c` (`main`, 2026-12-07): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
+From `tools/loc-by-author.sh` at commit `4f9d7e2` (`main`, 2026-12-13, after the L2 merge): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
 
 | Member | Game | Core | Editor tools | Mini-exercises | Tests | **Code lines (all)** |
 |---|---|---|---|---|---|---|
 | Henry | 4,869 | 929 | 8,974 | 759 | 1,913 | **17,444** (21,741) |
 | Pongpat | 698 | 287 | 2,895 | 1,015 | 4,102 | **8,997** (10,110) |
-| Bahadir | 392 | 157 | 193 | 304 | 0 | **1,046** (1,402) |
-| Bahadir with the L2 branch (`afe4b4c`) | 686 | 467 | 367 | 971 | 0 | **2,491** (3,270) |
+| Bahadir | 1,129 | 467 | 703 | 971 | 168 | **3,438** (4,455) |
 
-☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 5,798 · Pongpat 985 · Bahadir 549 (1,153 with the L2 branch).
+☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 5,798 · Pongpat 985 · Bahadir 1,596. Henry's open PR #172 (4.A.1 cube hand) is not counted yet.
 
 ### 16.3 Artwork per member (with figures) ⚠️ **[SNAP]**
 | Member | Artwork | Figure |
 |---|---|---|
 | Henry | Prince hamster, princess hamster and Sir Grumblepaws models (Tripo3D AI base, decimated, rigged and animated in Blender by Henry); modified club/sledgehammer/wand models; club and stage icon renders; main menu background and title (Gemini). ⚠️ none fully hand-made | ☐ |
-| Bahadir | Sand golem (L2 branch): Tripo3D AI model from Henry's concept art, texture gaps filled, rigged and animated with Adobe Mixamo clips (idle, walk, kick), set up by Bahadir's *Set Up Desert Golem* tool; L2 level layout. ⚠️ not fully hand-made | ☐ |
+| Bahadir | Sand golem: Tripo3D AI model from Henry's concept art, texture gaps filled, rigged and animated with Adobe Mixamo clips (idle, walk, kick), set up by Bahadir's *Set Up Desert Golem* tool; L2 level layout; TumbleBush prefab and L2 materials (Unity primitives); sandstorm noise and vignette textures generated in code. ⚠️ not fully hand-made | ☐ |
 | Pongpat | ☐ (#80) | ☐ |
 
 ### 16.4 Overall contribution % ☐ team decides (by agreement, not only by LOC)
@@ -351,8 +352,8 @@ From `tools/loc-by-author.sh` at commit `6c0a52c` (`main`, 2026-12-07): `git bla
 | 4 **DEMO 1** | **Nov 16** | Playable loop + mini-exercises 1–2 | ⚠️ |
 | 5 Escalation & puzzles | Nov 23 | L1 escalation, leveling, god keys, ending animations | ⚠️ |
 | 6 FX, anim, sound | Nov 30 | L1 FX/SFX, portal, hamster animation | ⚠️ |
-| 7 Integration & QA | Dec 7 | Art passes, HUD additions, misc menus | ⚠️ LevelManager merged (#166), shot skills, showcase scenes; L2 level on a branch; L3 still a skeleton |
-| 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | |
+| 7 Integration & QA | Dec 7 | Art passes, HUD additions, misc menus | ⚠️ LevelManager merged (#166), shot skills, showcase scenes; L3 still a skeleton |
+| 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | ⚠️ L2 merged Dec 13 (#171) with explore mode in L1 and L2; L3 not built; mini-exercises: Henry and Pongpat all 4, Bahadir 3 of 4 (4.A.2 open) |
 | 9 Final | Dec 28 | Presentation, report, video | |
 
 ☐ Add a burn-up or issues-closed-per-week chart **[SNAP]** (GitHub Insights).
@@ -363,26 +364,26 @@ From `tools/loc-by-author.sh` at commit `6c0a52c` (`main`, 2026-12-07): `git bla
 |---|---|
 | Three levels with distinct mechanics, extendable; written contracts let members work in parallel; repeatable Editor tools; working shot/danger/cat core with tests | Three students with other courses; 3D art and animation are time-consuming; uneven velocity between members; physics puzzles need careful tuning |
 | **Opportunities** | **Threats** |
-| Reuse mini-exercise techniques in the game; AI assistance for boilerplate and documentation; distinctive levels help grading | Unity merge conflicts; AI-generated defects; late integration of L2/L3 before the Dec 14 freeze; asset licensing; physics instability on stage |
+| Reuse mini-exercise techniques in the game; AI assistance for boilerplate and documentation; distinctive levels help grading | Unity merge conflicts; AI-generated defects; late integration (L2 merged one day before the freeze, L3 not built); asset licensing; physics instability on stage |
 
 ## 19. And more… ☐
 Ideas: accessibility work (HUD contrast, non-colour-only hazards, volume; #47); AI-native workflow and prompt log (ADR-0001); automated Edit/Play mode tests; mini-exercise summary per member.
 
 ## 20. Discussion, Limitation, and Future Work ✅ draft
 - **Discussion:** the hidden time budget made a turn-based sport feel tense; the cat FSM makes the danger visible without extra UI.
-- **Limitations:** ☐ update at submission. As of 2026-12-08: L3 Frozen Lake is still the empty skeleton; L2 lives on an unmerged branch and has no danger timer, L2 sounds or enough particles yet; `LevelManager` is merged but not placed in the scenes; explore mode runs only in L2; save/load is not connected to the game; no packaged build yet.
+- **Limitations:** ☐ update at submission. As of 2026-12-15: L3 Frozen Lake is still the empty skeleton; `LevelManager` runs in L1 and L2, not L3; explore mode runs in L1 and L2, not L3; save/load is not connected to the game; no packaged build yet; the minimap icon is stretched under non-uniformly scaled, rotated parents (L2 works around it).
 - **Future work:** more levels and clubs, a pitch angle for shots, multiplayer, more NPC skills, a level editor.
 
 ## 21. Conclusion ✅ draft
 We built a three-level 3D golf adventure in Unity 6 in which ball physics, finite state machines, camera control, character animation, particles and spatial audio all serve one idea: finish the course before the cat wakes up. Along the way we learned to design shared contracts before coding, to keep Unity scenes conflict-free with Editor tools, to turn course rubrics into acceptance criteria and to work with AI assistants while keeping humans responsible for every decision. ☐ each member adds one sentence on what they learned
 
 ## 22. Acknowledgement ✅ draft (−5 if missing)
-We thank Prof. Sai-Keung Wong and the teaching assistants of 3D Game Programming for the course material and feedback; the authors of the free assets we used (Kenney, Yanez Designs, scrampunk, Akiko.Tomiyoshi, connermusician, mmaal, Juan Montoreano, maanetorn, Kevin MacLeod, PulseBox, Alena Smirnova, ZHRØ, Sirkoto51, colorsCrimsonTears and Adobe Mixamo; full list in `CREDITS.md`); and Dennis Ku for the agile course that shaped our Scrum process. ☐ check CREDITS.md for new rows before printing
+We thank Prof. Sai-Keung Wong and the teaching assistants of 3D Game Programming for the course material and feedback; the authors of the free assets we used (Kenney, Yanez Designs, scrampunk, Akiko.Tomiyoshi, connermusician, mmaal, Juan Montoreano, maanetorn, Kevin MacLeod, PulseBox, Alena Smirnova, ZHRØ, Sirkoto51, colorsCrimsonTears, ThymKruijt, juskiddink, scriotxstudios, Sadiquecat, jesges and Adobe Mixamo; full list in `CREDITS.md`); and Dennis Ku for the agile course that shaped our Scrum process. ☐ check CREDITS.md for new rows before printing
 
 ## 23. Reference List ✅ draft (−5 if missing)
 MLA 9, alphabetical. Italicize the titles in `*...*` when pasting. Licenses are added after asset entries (not MLA, but CC BY requires them). The same list is used on the slides (Works Cited + Asset Credits).
 
-☐ Before printing: replace the ZHRØ description with the real Freesound title; replace the Gemini/Tripo3D prompt summaries with the real prompts; confirm Tripo3D's publisher (VAST); Hart et al. (A*) is the standard A* paper, added for Bahadir's 4.B.1: keep it only if he agrees; Graveyard Kit, Mini Arena, Pirate Kit and Mixamo come from the L2 branch; check `CREDITS.md` for new rows.
+☐ Before printing: replace the ZHRØ description with the real Freesound title; replace the Gemini/Tripo3D prompt summaries with the real prompts; confirm Tripo3D's publisher (VAST); Hart et al. (A*) is the standard A* paper, added for Bahadir's 4.B.1: keep it only if he agrees; the L2 sound and tumbleweed entries were added 2026-12-15 from `CREDITS.md`; check `CREDITS.md` for new rows.
 
 ### Works Cited
 
@@ -420,6 +421,10 @@ colorsCrimsonTears. "Fanfare 2 - Rpg." *Freesound*, freesound.org/s/580310/. CC0
 
 connermusician. "Egg Shaker - 1 Throw." *Freesound*, freesound.org/s/199823/. CC0.
 
+jesges. "WPTB_KickSnake04.wav." *Freesound*, freesound.org/s/19081/. Sampling+ 1.0.
+
+juskiddink. "Storm wind.wav." *Freesound*, freesound.org/s/136287/. CC BY 4.0.
+
 Kenney. *Graveyard Kit*. Version 5.0, kenney.nl/assets/graveyard-kit. CC0.
 
 ---. *Impact Sounds*. Version 1.0, kenney.nl/assets/impact-sounds. CC0.
@@ -446,11 +451,17 @@ Montoreano, Juan. *Lilita One*. Google Fonts, fonts.google.com/specimen/Lilita+O
 
 PulseBox. "Comedy Background." *Comedy Music*, Free Music Archive, 24 Feb. 2026, freemusicarchive.org/music/pulsebox/comedy-music/comedy-background/. CC BY-ND 4.0.
 
+Sadiquecat. "Huh 5." *Freesound*, freesound.org/s/812300/. CC0.
+
 scrampunk. "Sledgehammer Weapon [Free Download]." *Sketchfab*, skfb.ly/6vQU7. CC BY 4.0, modified.
+
+scriotxstudios. "Open Gate and Who do you Hate?" *Freesound*, freesound.org/s/348961/. CC BY 4.0.
 
 Sirkoto51. "Ice Cavern Loop." *Freesound*, freesound.org/s/368574/. CC BY 4.0.
 
 Smirnova, Alena. "Moderate Passion Tango." *Musical Menu*, Free Music Archive, 2021, freemusicarchive.org/music/alena-smirnova/musical-menu/moderate-passion-tangomp3/. CC BY-NC 4.0.
+
+ThymKruijt. "Tumbleweed Jumping." *Sketchfab*, sketchfab.com/3d-models/tumbleweed-jumping-00247b1c98ee440dad9a6abbc43a29bf. CC BY 4.0.
 
 Yanez Designs. "Golf Club And Ball." *Sketchfab*, skfb.ly/6ARt8. CC BY 4.0, modified.
 

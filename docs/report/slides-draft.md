@@ -1,9 +1,9 @@
 # Slides: DRAFT content plan (#54)
 
-> **Status:** draft, 2026-12-07 (updated 2026-12-08: L2 from Bahadir's branch, new story art, sound and particle lists for slides 16–17), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
+> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
 > Rules and speaker split: `form-a-draft.md`. Rubric: `docs/references/course/rubric-form-a-presentation.md`.
 > Goal: **every slide has an image or video** (+5 bonus for at most 5 slides without; −20 if more than half have none). One font family, fixed sizes (−20 otherwise).
-> **[PLACEHOLDER]** = L2 / L3 material, filled in by their owners.
+> **[PLACEHOLDER]** = material still to capture or build; L3 is filled in by Pongpat.
 
 ## Story art we have (Gemini, `docs/art/`, slide crops in `docs/images/slide1-4.png`)
 
@@ -17,7 +17,7 @@
 | `Gemini_Generated_Image_wsmgwhwsmgwhwsmg` | Hero and princess on a green, the cat holds a blank sign, confetti (prompt E) | 27 |
 | `Gemini_Generated_Image_oq29lpoq29lpoq29` | Snowy golf celebration: hero, princess, the cat and cheering hamsters | spare (e.g. 25 or 26) |
 
-`q97n0` shows a sand golem and an ice golem. L2 now really has a **sand golem** (L2 branch), so the desert part fits; the L3 **clockwork cat guardian** does not match the ice golem yet. Keep it as mood art or regenerate it (prompt C). In `uv80j` the cat has no armour or scarf.
+`q97n0` shows a sand golem and an ice golem. L2 now really has a **sand golem**, so the desert part fits; the L3 **clockwork cat guardian** does not match the ice golem yet. Keep it as mood art or regenerate it (prompt C). In `uv80j` the cat has no armour or scarf.
 
 ## Slides
 
@@ -28,7 +28,7 @@
 | 1 | Title | `docs/images/cover-no-title.jpeg` + `title.png` | Hole in One for Her Heart · Group 4 · course |
 | 2 | Team | 3 member photos ❗ | Names, student IDs, level owned. Henry introduces everyone. |
 | 3 | Teaser video | **[PLACEHOLDER]** 1–3 min | After L2/L3 are playable |
-| 4 | Representative images | `l1-garden-tee`, `l1-garden-portal`, **[L2]**, **[L3]** | 2×2 grid with captions |
+| 4 | Representative images | `l1-garden-tee`, `l1-garden-portal`, **[L2 screenshot to capture]**, **[L3]** | 2×2 grid with captions |
 | 5 | Story 1: Ordinary World | **NEW A** + `eiv34` | Peaceful kingdom, spring tournament, princess taken |
 | 6 | Story 2: The Hero | `cm5zj` | Young inventor, magical ball, home-made clubs, no violence |
 | 7 | Story 3: The Journey | `q97n0` (or **NEW C**) | Garden → Desert → Frozen Lake |
@@ -44,10 +44,10 @@
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
-| 15 | L2 Windy Desert | **[PLACEHOLDER video + 2 images + layout]** (L2 branch) | Wind on the flying ball, tumble bushes, hot plate → key → gate, sand golem, cup |
+| 15 | L2 Windy Desert | **[PLACEHOLDER video + 2 images + layout]** (capture from the merged scene) | Wind on the flying ball, tumbleweeds, hot plate → key → gate, sand golem, banner bonus, sandstorm, cup |
 | 16 | Sound effects | Video from `SC_Sounds` + gameplay clips + table | Every sound with its trigger: list below ("Slide 16") |
 | 17 | Particle systems | Video from `SC_Particles` | Required as video: list below ("Slide 17") |
-| 18 | Technique: camera rig / explore mode / environment zones | **[PLACEHOLDER]** clip from L2 | Camera views (V), walk to the ball, zones via `IEnvironmentTarget`, golem FSM |
+| 18 | Technique: camera rig / explore mode / environment zones | **[PLACEHOLDER]** clip from L2 | Camera views (V), walk to the ball, zones via `IEnvironmentTarget`, golem FSM, danger-driven sandstorm |
 
 **Block C: Pongpat (~4–5 min)**
 
@@ -65,7 +65,7 @@
 
 ## Slide 16 and 17 lists: sounds and particles (copy to the slides)
 
-Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. **[L2]** / **[L3]** items are added by Bahadir (#40, #42) and Pongpat (#41, #73).
+Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. L2 items are from Bahadir's merged level (#171, ☐ Bahadir: check the wording); **[L3]** items are added by Pongpat (#41, #73).
 
 **Sound Effects**
 - Club swing: shot with the standard club
@@ -86,7 +86,12 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - UI click / back / slider: menu buttons and volume
 - Club select: switch club (1/2/3 or mouse wheel)
 - Music: menu, Sunny Garden, Windy Desert, ending + fanfare
-- **[L2]** ☐ · **[L3]** ☐
+- Storm wind: blowing near the wind zones (Windy Desert)
+- Gate opening: key collected, the arena gate sinks
+- Golem "huh": the golem notices the resting ball
+- Golem kick: the golem kicks the ball away
+- Win fanfare: ball sinks into the desert cup
+- **[L3]** ☐
 
 **Particle Systems**
 - Impact sparks: every shot
@@ -95,9 +100,14 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - Cat "Zzz": while the cat sleeps
 - Falling leaves: under the trees
 - Fireflies: glowing lights near the cat
+- Wind streaks: inside the wind zones (Windy Desert)
+- Dust drift: sand blowing through the wind zones
 - Embers: hot plate (Windy Desert)
 - Heat smoke: hot plate (Windy Desert)
-- **[L2]** ☐ · **[L3]** ☐
+- Key shine: glitter around the floating key
+- Key burst: the hamster collects the key
+- Button sparks: ball hits the banner's bonus button
+- **[L3]** ☐
 
 ## Recording scenes (Magic > Showcase, `Assets/_Project/Scenes/Showcase/`, not in the build)
 
