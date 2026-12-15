@@ -27,3 +27,4 @@
 
 ## Follow-up
 - After #174 (LevelManager in L1), the drafts say Level flow runs in L1 and L2 (5 FSMs).
+- PO 2026-12-15: "yes, you can merge and delete branches": squash-merged #174, #173, #172, #170 (in that order) and deleted their branches.
