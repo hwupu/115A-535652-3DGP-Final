@@ -39,12 +39,16 @@ namespace Project3DGP.MiniEx.Pongpat.Tests
         PairedEffect _collect;
         AudioClip _clip;
         float _previousTimeScale;
+        float _previousCaptureDelta;
 
         [SetUp]
         public void SetUp()
         {
             _previousTimeScale = Time.timeScale;
+            _previousCaptureDelta = Time.captureDeltaTime;
             Time.timeScale = 1f;
+            // Keep real CharacterController travel measurable in uncapped headless test frames.
+            Time.captureDeltaTime = 1f / 60f;
             _root = new GameObject("Character particle effects test");
             _root.transform.position = Origin;
             _root.SetActive(false);
@@ -86,6 +90,7 @@ namespace Project3DGP.MiniEx.Pongpat.Tests
             Object.DestroyImmediate(_clip);
             Physics.SyncTransforms();
             Time.timeScale = _previousTimeScale;
+            Time.captureDeltaTime = _previousCaptureDelta;
         }
 
         GameObject Child(string name)

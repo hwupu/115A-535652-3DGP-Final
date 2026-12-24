@@ -8,8 +8,8 @@ namespace Project3DGP.EditorTools
     internal static class LakeGreyboxMaterials
     {
         internal const string Folder = "Assets/_Project/Materials/LakeGreybox";
-        internal const string IcePath = Folder + "/IceSurface.physicsMaterial";
-        internal const string BankPath = Folder + "/BankWall.physicsMaterial";
+        internal const string IcePath = Folder + "/IceSurface.physicMaterial";
+        internal const string BankPath = Folder + "/BankWall.physicMaterial";
 
         internal static Material Ice => Colour("Ice", new Color(0.55f, 0.8f, 0.9f));
         internal static Material Snow => Colour("Snow", new Color(0.9f, 0.95f, 1f));
