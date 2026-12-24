@@ -1,6 +1,6 @@
 # Form B (program evaluation): DRAFT self-assessment for paper review (#84)
 
-> **Status:** draft, updated 2026-12-15. Built from **what is in the scenes and code on `main` (`4f9d7e2`, L2 merged in #171 on 2026-12-13)**, not from the plan. Print it, mark it up, and put decisions back in #84.
+> **Status:** draft, updated 2026-12-24. Built from **what is in the scenes and code on `main` (`9c404e8`, L3 merged in #176 on 2026-12-24)**, not from the plan. L3 facts are read from the scene file and Pongpat's docs; nobody has played it through for this draft yet. Print it, mark it up, and put decisions back in #84.
 > On presentation day we hand in Form B on paper with: group ID, names + student IDs, **each finished item written out explicitly with how many**, a self-score per item and the **total group score**. TAs verify at the source check, and **every claimed item must also appear in the slides and the live demo**.
 > Rubric: `docs/references/course/rubric-form-b-program.md`. Per item: **Above average 6**, Average 3–5, Below average 0–2.
 > Legend: ✅ claimable now · ⚠️ partial · ❌ not there · **☐** review box. "Henry" = git authors *Henry Wu* + *Pu-Hsuan Wu*.
@@ -13,16 +13,20 @@
 
 ---
 
-## 0. Headline (2026-12-15)
+## 0. Headline (2026-12-24)
 
-**L1 Sunny Garden and L2 Windy Desert are built and merged; L3 Frozen Lake is still the empty skeleton** (29 GameObjects, 1 light, no textures, no FX, no sounds, no NPC) after the Dec 14 feature freeze. L2: 532 GameObjects + 360 prefab instances (Kenney Mini Arena, Pirate Kit, Graveyard Kit), explore mode + camera rig, wind zones, tumbleweeds, hot plate + key + gate, sand golem (5-state FSM), banner bonus, running danger timer (250 s) with sandstorm escalation and the cat, 7 own particle effects, 4 own sounds, 3 lights. The hard rule "one level per member, totally different scenes and monsters" costs **−30 per missing level: −30 today (L3)**. Per-member items (particles, sounds) are now met by Henry and Bahadir, not by Pongpat.
+**All three levels are built and merged.** L3 Frozen Lake (#176) has 631 GameObjects + 36 prefab instances, ice / snow / granite textures, a rescue switch → cup → exit goal chain, a running danger timer (180 s) with spreading cracks, slippery patches and a collapsing walkway, explore mode + camera rig, `LevelManager`, HUD and 3 particle effects.
 
-| | Dec 8 (`main`) | Today (L2 merged) | If L3 reaches L1's level by Dec 28 |
+**Three gaps are left in L3, all in per-member or per-level items:** (1) **no sound at all** (no `GameplaySounds`, no `MusicPlayer`, no clip in the scene; needs ≥ 4, #73); (2) **no monster**, only a static `GuardianPlaceholder` (#26); (3) **3 of 5 particle effects** (#41). The rule "one level per member, totally different scenes **and monsters**" costs −30 per missing level: the level now exists, but without a monster a TA could still object.
+
+| | Dec 15 (L2 merged) | Today (L3 merged) | If L3 gets sounds, a monster and 2 more particles by Dec 28 |
 |---|---|---|---|
-| Core items (12 × 6 = 72) | ~42 | ~60–63 | ~70–72 |
-| Missing-level penalty | −60 | **−30** | 0 |
+| Core items (12 × 6 = 72) | ~60–63 | ~66–67 | ~70–72 |
+| Missing-level penalty | −30 | **0**, at risk while L3 has no monster | 0 |
 
-☐ PO: the freeze has passed; decide with Pongpat what L3 can still reach by Dec 28 (Dec 21 is the buffer).
+☐ PO: decide with Pongpat which of the three L3 gaps to close by Dec 28. Suggested order: sounds, monster, particles.
+
+Sounds are the quickest: the L3 sound set (`Sounds_L3_Lake.asset`) and the "Ice Cavern Loop" track are already in the repo. The *Magic > Game > Add Sounds* and music tools place the shared cues and the track in the scene. To give Pongpat his own ≥ 4, his level code still has to play L3 sounds such as `IceCrack` and `SnowLanding` (`docs/audio/sound-list.md`).
 
 ---
 
@@ -32,7 +36,7 @@
 |---|---|---|---|---|
 | L1 Sunny Garden | Henry | Built: 539 GameObjects + 903 prefab instances, textured, lit, FX, sounds, cat NPC | Sir Grumblepaws (cat) | ✅ |
 | L2 Windy Desert | Bahadir | Built (#171): 532 GameObjects + 360 prefab instances, Kenney models, wind, key + gate, golem, danger timer + sandstorm, FX, sounds, explore mode | **Sand golem** (Tripo3D + Mixamo, patrols and kicks the ball), replaces the planned scarabs. L2 also reuses the L1 cat as the time-up threat | ✅ |
-| L3 Frozen Lake | Pongpat | Empty skeleton (`LakeGreybox` tools/materials merged in #147/#148 but not used in the scene; `LevelManager` slot empty) | Guardian: **not in code** (#26) | ❌ (#11, #118, #25) |
+| L3 Frozen Lake | Pongpat | Built (#176): 631 GameObjects + 36 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, switch → cup → exit, danger timer + ice escalation, weather, explore mode, `LevelManager`. No sounds; full playthrough and Windows check pending | ❌ Static `GuardianPlaceholder` only, no behaviour (#26) | ⚠️ scene ✅, monster ❌ |
 
 ## 2. Core items (6 pts each for above average)
 
@@ -40,52 +44,52 @@
 
 | # | Item | Above average needs | What we can claim today | Self-score | ☐ |
 |---|---|---|---|---|---|
-| 1 | Program source (team LOC) | 800+ | ~29,900 code lines of our own C# (§3) | **6** | ☐ |
+| 1 | Program source (team LOC) | 800+ | ~38,800 code lines of our own C# (§3) | **6** | ☐ |
 | 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) | ☐ |
-| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3: 29 skeleton objects | **4** (two of three levels) | ☐ |
-| 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 0 | **4** | ☐ |
-| 5 | Sound effects | ≥ 4 **per member** | Henry ~18 cues + 4 music tracks. Bahadir 4 (storm wind loop, gate opening, golem "huh", golem kick) + the shared cues. Pongpat 0 (no `GameplaySounds` in L3) | **4** | ☐ |
-| 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3 white placeholders | **3–4** | ☐ |
+| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3 ✅ (631 + 36) | **6** | ☐ |
+| 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 3 (L3: snowfall, ice gusts, snow-landing puff) ❌ needs 2 more | **4** | ☐ |
+| 5 | Sound effects | ≥ 4 **per member** | Henry ~18 cues + 4 music tracks. Bahadir 4 (storm wind loop, gate opening, golem "huh", golem kick) + the shared cues. Pongpat 0 (L3 has no `GameplaySounds`, music or clips) | **4** | ☐ |
+| 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; a few plain-colour materials left (trail, markers, one `White`) | **4–5** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
-| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅ (L1 + L2), Golem (5) ✅, Level flow (4) ✅ (L1 + L2); Shot (2) ❌. See `fsm-draft.md` | **6** (5 FSMs) | ☐ |
-| 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown | **6** | ☐ |
-| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. Lever prefab not placed; surface physics only in a test scene | **6** | ☐ |
-| 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: WASD walk, Shift sprint, Space jump, V camera view, Q leave the shot (L1 + L2), 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
+| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels); Shot (2) ❌. See `fsm-draft.md` | **6** (5 FSMs) | ☐ |
+| 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown. L3: none | **6** | ☐ |
+| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. L3: slippery ice walking (slide and slow braking), snow catches the ball, rescue switch (lever) unlocks the cup, Critical ice patches lose their grip, walkway collapses at time up | **6** | ☐ |
+| 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: WASD walk, Shift sprint, Space jump, V camera view, Q leave the shot (all levels), 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
 | 13 | Others: **golf shot system** (game) | — | Accepted in #84 (PO 2026-12-08): cycling power meter + accuracy cone + club profiles (Standard / Sledgehammer / Mysterious: range, accuracy, swing style) + unlockable shot skills (`ShotController.cs`, `ClubProfile`) | ☐ | ☐ |
-| 14 | Others: **quality deliverable: Scrum process + automated tests** (group) | — | Scrum: 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (64 closed), 73 merged pull requests with review, 15 ADRs, 75 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Tests: 41 test files with 198 Unity Test Framework tests (127 `[Test]`, 71 `[UnityTest]`; Edit and Play mode) for the shot model, danger timer, level flow, session/XP, save/load, the L2 key/door/wind/sandstorm and the mini-exercises (`Assets/_Project/Tests/`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
+| 14 | Others: **quality deliverable: Scrum process + automated tests** (group) | — | Scrum: 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (77 closed), 79 merged pull requests (☐ not all were reviewed, e.g. #176; word this carefully), 19 ADRs, 86 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Tests: 61 test files with 271 Unity Test Framework tests (175 `[Test]`, 96 `[UnityTest]`; Edit and Play mode) for the shot model, danger timer, level flow, session/XP, save/load, the L2 key/door/wind/sandstorm, the L3 course/ice/snow and the mini-exercises (`Assets/_Project/Tests/`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
 
-### 2.2 Write-out for the paper form (L1 + L2 on `main`)
+### 2.2 Write-out for the paper form (L1 + L2 + L3 on `main`)
 
 Copy the items, with counts, into Form B:
 - **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Steady Paws skill (Lv 3), Mysterious wand (Lv 4), Eagle Eye skill (Lv 5).
-- **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks.
-- **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick.
+- **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks. **(Pongpat, 3):** snowfall, ice gusts, snow-landing puff.
+- **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick. **(Pongpat):** none yet.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
 - **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4).
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem):** patrol, detect, chase, kick, cooldown.
-- **Environment interaction (5 in L1, +6 in L2):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup.
+- **Environment interaction (5 in L1, +6 in L2, +5 in L3):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup; L3: slippery ice walking, snow catches the ball, rescue switch unlocks the cup, Critical ice patches, collapsing walkway.
 - **Control:** mouse + keyboard.
 - **Others (game):** golf shot system: power meter, accuracy cone, 3 club profiles, shot skills.
-- **Others (group):** quality deliverable: Scrum process (10 weekly sprints, project board, 97 issues, 73 merged PRs, 15 ADRs) + 198 automated tests (Edit and Play mode).
+- **Others (group):** quality deliverable: Scrum process (10 weekly sprints, project board, 97 issues, 79 merged PRs, 19 ADRs) + 271 automated tests (Edit and Play mode).
 
-### 2.3 Per-member gaps (status after the Dec 14 freeze)
+### 2.3 Per-member gaps (status 2026-12-24)
 
 | Item | Henry (L1) | Bahadir (L2) | Pongpat (L3) |
 |---|---|---|---|
-| Merged to `main` | ✅ | ✅ #171 | — |
-| Level scene playable | ✅ | ✅ shots, explore mode, danger timer, cup | ❌ #11, #118 |
-| ≥ 100 objects, textured | ✅ | ✅ (#75) | ❌ #76 |
-| Particles ≥ 5 | ✅ 6 | ✅ 7 | ❌ #41 |
+| Merged to `main` | ✅ | ✅ #171 | ✅ #176 |
+| Level scene playable | ✅ | ✅ shots, explore mode, danger timer, cup | ⚠️ yes by automated tests; full human playthrough pending |
+| ≥ 100 objects, textured | ✅ | ✅ (#75) | ✅ (#176; #76 still open) |
+| Particles ≥ 5 | ✅ 6 | ✅ 7 | ⚠️ 3 of 5 (#41) |
 | Sounds ≥ 4 | ✅ | ✅ 4 | ❌ #73 |
-| Monster (different per level) | ✅ cat | ✅ sand golem | ❌ guardian #26 |
-| FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ❌ guardian / puzzle |
+| Monster (different per level) | ✅ cat | ✅ sand golem | ❌ placeholder only (#26) |
+| FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ✅ danger timer (4) + level flow (4); guardian ❌ |
 | NPC skills | 5 (cat) | ✅ 5 (golem) | ❌ #26 |
-| Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ❌ |
-| `LevelManager` in the scene | ✅ (#174) | ✅ | ❌ |
+| Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ❌ 1 (sun; the second light only lights the UI character stage ☐ Pongpat) |
+| `LevelManager` in the scene | ✅ (#174) | ✅ | ✅ (#176) |
 
-Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's rescue switch (Pongpat's Lake greybox tool), so it counts in L3, not L1.
+Henry: **real skills** done in #158 (leveling → 6). The Lever is L3's rescue switch (placed in #176), so it counts in L3, not L1.
 
 ### 2.4 Particle inventory (for report §10)
 
@@ -105,7 +109,11 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's 
 | 12 | `FX_KeyBurst` | L2 | The hamster collects the key | Bahadir | ☐ |
 | 13 | `FX_ButtonHit` (+ `Puff`) | L2 | The ball hits the banner's bonus button | Bahadir | ☐ |
 | — | L2 also reuses `FX_Confetti` (cup) and `FX_CatZzz` (cat); the sandstorm is fog + a screen overlay, not particles | L2 | | | |
-| — | L3: icy skid, snow puffs, crack decals (#41) | L3 | | Pongpat | ❌ |
+| 14 | `FX_LakeSnowfall` (×2) | L3 | Always on over both basins | Pongpat | ☐ |
+| 15 | `FX_LakeIceGusts` (×2) | L3 | A low gust every 12 s | Pongpat | ☐ |
+| 16 | `FX_SnowImpact` | L3 | The ball lands on or rolls onto snow (`LakeBallSnow`) | Pongpat | ☐ |
+| — | The growing ice cracks are line renderers with a reveal shader, not particles | L3 | | | |
+| — | L3 needs 2 more, e.g. icy skid, crack burst, confetti at the cup (#41) | L3 | | Pongpat | ❌ |
 
 ### 2.5 Sound inventory (for report §11)
 
@@ -130,7 +138,7 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's 
 | — | Fanfare (reused) | L2 | The ball sinks into the cup (`DesertHoleFinish`) | Bahadir |
 | — | L3 ice crack, guardian hit, snow landing (#73) | L3 | | Pongpat ❌ |
 
-\* shared cues, wired in L1 and L2 (`GameplaySounds`); not in L3 yet. All clips are third-party (Kenney, Freesound, FMA), listed in `CREDITS.md`.
+\* shared cues, wired in L1 and L2 (`GameplaySounds`); **not in L3**, which is silent today. All clips are third-party (Kenney, Freesound, FMA), listed in `CREDITS.md`.
 
 ## 3. Individual bonus (LOC written by one member)
 
@@ -140,13 +148,13 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's 
 | 2000–3000 | +5 to +9 |
 | 1500–2000 | +1 to +4 |
 
-From `tools/loc-by-author.sh` (#82) at `4f9d7e2` (`main`, 2026-12-13, after the L2 merge). **Code lines** (no blank or comment-only lines):
+From `tools/loc-by-author.sh` (#82) at `9c404e8` (`main`, 2026-12-24, after the L3 merge). **Code lines** (no blank or comment-only lines):
 
 | Member | Game + Core | Editor | Mini-ex | Tests | Code lines | Likely bonus |
 |---|---|---|---|---|---|---|
 | Henry | 5,798 | 8,974 | 759 | 1,913 | 17,444 | +10 |
-| Pongpat | 985 | 2,895 | 1,015 | 4,102 | 8,997 | +10 if Editor/tests count; Game + Core alone < 1500 |
-| Bahadir | 1,596 | 703 | 971 | 168 | 3,438 | +10 if all count; Game + Core alone 1,596 → +1 to +4 |
+| Pongpat | 1,600 | 7,204 | 1,015 | 8,112 | 17,931 | +10 if Editor/tests count; Game + Core alone 1,600 → +1 to +4 |
+| Bahadir | 1,594 | 703 | 971 | 168 | 3,436 | +10 if all count; Game + Core alone 1,594 → +1 to +4 |
 
 ☐ Ask the TA which code counts (Editor tools? tests? mini-exercises?).
 
@@ -155,28 +163,28 @@ From `tools/loc-by-author.sh` (#82) at `4f9d7e2` (`main`, 2026-12-13, after the 
 | Item | Scoring | Today | Claim ☐ |
 |---|---|---|---|
 | Extra level | +5 each (≤ +10) | None | — |
-| Simulation technique | +2 each own (≤ +10) | Rigidbody ball with rest detection, aim-cone launch math, NavMesh search; L2: own wind/launch/grip zones on the walker and airborne-only wind on the ball. No steering, mass-spring or cloth. Mostly built-in Unity physics, so weak | ☐ maybe +2–4 |
+| Simulation technique | +2 each own (≤ +10) | Rigidbody ball with rest detection, aim-cone launch math, NavMesh search; L2: own wind/launch/grip zones on the walker and airborne-only wind on the ball; L3: ice inertia for the walking hamster (acceleration, braking, slide) and snow catches. No steering, mass-spring or cloth. Mostly built-in Unity physics, so weak | ☐ maybe +2–4 |
 | Network game | ≤ +10 | None | — |
 | Artwork made by us | ≥ 3 above average | Hamster, princess, cat: **Tripo3D AI-generated**, then decimated, rigged and animated by Henry in Blender; Sketchfab tools modified by Henry's scripts; Gemini menu art. Sand golem (Bahadir): Tripo3D from Henry's concept art, Mixamo rig and clips. **No fully hand-made model** for any member (#80 closed without one) | ⚠️ ☐ ask TA whether AI base + own rig/animation counts |
-| Lighting (≥ 3 different effects per region per level) | | L1: directional sun, pond shimmer spot (`LightShimmer`), exit glow point, firefly particle lights, defeat-stage key light. L2: sun, key light, flickering hot-plate point light (`LightShimmer`) + glowing disc. L3: 1 directional | ⚠️ L1 + L2 |
-| Scene effects (≥ 5) | | L1: linear fog, skybox, post-processing (bloom, colour adjustments, tonemapping, vignette), sun lens flare, danger pulse volume, shadows. L2: sandstorm fog + noise/vignette overlay driven by the danger stage | ✅ ≥ 5 (L1) |
+| Lighting (≥ 3 different effects per region per level) | | L1: directional sun, pond shimmer spot (`LightShimmer`), exit glow point, firefly particle lights, defeat-stage key light. L2: sun, key light, flickering hot-plate point light (`LightShimmer`) + glowing disc. L3: 1 directional sun (+ the UI character-stage light) | ⚠️ L1 + L2 |
+| Scene effects (≥ 5) | | L1: linear fog, skybox, post-processing (bloom, colour adjustments, tonemapping, vignette), sun lens flare, danger pulse volume, shadows. L2: sandstorm fog + noise/vignette overlay driven by the danger stage. L3: ice fracture reveal shader; no fog, own skybox or post-processing | ✅ ≥ 5 (L1) |
 | Item composition | ≥ 3 | None (#81 optional) | — |
-| Other techniques | | **On hold until L2 and L3 are merged** (PO 2026-12-08); L2 is merged, L3 is not. Candidates: Editor "Magic" tool suite (scene setup without runtime building), ScriptableObject data design, interface-based architecture, L2's procedural sandstorm textures (no image assets). Tests moved to Others row 14; accessibility (#47) not built | ⏸ |
+| Other techniques | | **On hold until L2 and L3 are merged** (PO 2026-12-08); both are merged now, so ☐ **PO: decide**. Candidates: Editor "Magic" tool suite (scene setup without runtime building), ScriptableObject data design, interface-based architecture, L2's procedural sandstorm textures (no image assets), L3's growing-fracture shader. Tests moved to Others row 14; accessibility (#47) not built | ⏸ |
 
 ## 5. Mini-exercises (separate grading, listed for completeness)
 
 | Member | Exercise folders | State |
 |---|---|---|
-| Henry | 4A1 Hierarchical model, 4A3 Game portals, 4C4 Object interaction, 4E3 Game UI | ✅ all 4 (4A1 cube hand in open PR #172) |
+| Henry | 4A1 Hierarchical model, 4A3 Game portals, 4C4 Object interaction, 4E3 Game UI | ✅ all 4 (4A1 cube hand merged in #172) |
 | Pongpat | 4C4 Object interaction, 4D3 Character particle effects, 4E1 Save & Load, 4E2 Function selection | ✅ all 4 (with tests) |
 | Bahadir | 4D1 Environment effects ✅; 4B1 A* ✅ (own A*: grid, binary heap, octile heuristic, click to move); 4B2 AI characters ✅ (NavMesh chaser); 4A2 Navigation ✅ (demoed; code lives outside this repo) | ✅ all 4 |
 
 ## 6. Open questions (mark on paper)
 
 1. ✅ Group ID = 4.
-2. ✅ L2 merged (#171) with danger timer, 7 particles and 4 sounds. ☐ Pongpat: L3 is still the skeleton (−30). Minimum per level: playable, ≥ 100 objects, 5 FX, 4 sounds, 1 monster FSM.
+2. ✅ L2 merged (#171) with danger timer, 7 particles and 4 sounds. ✅ L3 merged (#176). ☐ Pongpat: still missing 4 sounds, 2 particle effects and a monster.
 3. ☐ What LOC counts for the individual bonus (Editor tools, tests)?
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?
 5. ✅ Real skills picked and built (#158): Steady Paws, Eagle Eye.
-6. ☐ Place `LevelManager` in L3 (#124 human steps) and explore mode in L3 (#125). L1 (#174) and L2 have both.
-7. ✅ Core "Others" (PO 2026-12-08): golf shot system; Scrum process + automated tests as one quality-deliverable item. ⏸ Enhancement "Other techniques": decide after L3 is merged (L2 is in).
+6. ✅ `LevelManager` and explore mode are in all three levels (L3 in #176).
+7. ✅ Core "Others" (PO 2026-12-08): golf shot system; Scrum process + automated tests as one quality-deliverable item. ⏸ Enhancement "Other techniques": L3 is merged, so this is ready to decide.

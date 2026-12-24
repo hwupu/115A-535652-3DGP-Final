@@ -1,6 +1,6 @@
 # FSM inventory — DRAFT for paper review (#79)
 
-> **Status:** draft, updated 2026-12-15 from `main` (`4f9d7e2`, L2 merged in #171). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
+> **Status:** draft, updated 2026-12-24 from `main` (`9c404e8`, L3 merged in #176). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
 > The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
 
 **Course requirements**
@@ -8,7 +8,7 @@
 - Form A (presentation, 5 pts): show **>= 3 FSMs**, explain the overall workflow, explain **one in detail**.
 - Report: FSM diagrams in the evidence section.
 
-**Where we stand:** on `main`, **4 FSMs run in every level that has them** (Cat in L1 and L2, Danger in L1 and L2, Player mode in L1 and L2, the L2 sand golem), and **Level flow runs in L1 and L2** (`LevelManager`, L1 in #174; L3 still has an empty slot). That makes **5**. Shot has 2 states, and the L3 guardian is not built yet. The L2 enemy is now a **sand golem**, not the proposal's scarabs.
+**Where we stand:** **5 FSMs** run on `main`. Danger, Player mode and Level flow run in all three levels, the cat in L1 and L2, and the sand golem in L2. Shot has 2 states, and the L3 guardian is not built. The L2 enemy is a **sand golem**, not the proposal's scarabs.
 
 ## 1. Inventory
 
@@ -16,17 +16,17 @@
 |---|---|---|---|---|---|---|
 | 1 | L1 cat alert | Henry | Asleep, Twitching, Suspicious, Searching, Awake (5) | `Scripts/Game/Levels/Garden/CatAlertMachine.cs` (shown by `GardenCat.cs`) | ✅ | ☐ |
 | 2 | Danger timer | Henry (interface) / Pongpat (impl.) | Normal, Warning, Critical, Failed (4) | `Scripts/Game/Danger/IDangerTimer.cs`, `DangerManager.cs` | ✅ | ☐ |
-| 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ✅ in L1 and L2; L3 still to do (#125) | ☐ |
-| 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs`, `LevelManager.cs` | ✅ in L1 (#174) and L2 (#171); L3: *Magic > Add Level Systems*, then save the scene | ☐ |
+| 3 | Player mode (explore) | Bahadir | Walking, Shooting, BallInFlight, Finished (4) | `Scripts/Game/Explore/PlayerModeController.cs` | ✅ in all three levels | ☐ |
+| 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs`, `LevelManager.cs` | ✅ in all three levels | ☐ |
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 sand golem | Bahadir | Idle, Patrol, Chase, Kick, Recover (5) | `Scripts/Game/Levels/Desert/DesertGolem.cs` | ✅ in L2 | ☐ |
-| 7 | L3 puzzle / clockwork guardian | Pongpat | _TBD_ (#26) | _not built_ | ❓ | ☐ |
+| 7 | L3 guardian | Pongpat | _TBD_ (#26) | _not built_ (static `GuardianPlaceholder` in the scene) | ❌ | ☐ |
 
 Not counted, since Form B grades the game, not the mini-exercises: the swing animation in Henry's mini-exercise 4.A.1 (`MiniExercises/Henry/4A1_HierarchicalModel/Scripts/SwingAnimator.cs`: Address, Backswing, Downswing, FollowThrough, Return).
 
 **To reach 5 solid FSMs, we need at least one of these:**
 - ✅ L2 merged (#171): Player mode + Golem → 4 running FSMs; Level flow runs in L2.
-- ✅ `LevelManager` added to L1 (#174) → **5**. L3 still to do (#124 human steps).
+- ✅ `LevelManager` added to L1 (#174) → **5**, and to L3 (#176).
 - Guardian/Puzzle (#26) built with **>= 4 states** and an explicit state enum → 6.
 - Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
 
@@ -86,7 +86,7 @@ stateDiagram-v2
     Failed --> Normal : ResetDanger (retry)
 ```
 
-Listeners: HUD (bar and stage icon), the L1 cat, the danger vignette effect and `LevelManager` (Failed → level lost). In L2 the cat (same `GardenCat`) and the sandstorm (`DesertSandstorm`: fog and overlay strength per stage) listen too; L3 ice is planned. The golem does not listen to the timer.
+Listeners: HUD (bar and stage icon), the L1 cat, the danger vignette effect and `LevelManager` (Failed → level lost). In L2 the cat (same `GardenCat`) and the sandstorm (`DesertSandstorm`: fog and overlay strength per stage) listen too. In L3 `LakeIceDanger` listens: fissures grow with the time spent, four side patches turn slippery at Critical, and the rescue walkway falls at Failed. It follows the danger states and is not an FSM of its own. The golem does not listen to the timer.
 
 A shot cost alone never fails the level (`ApplyShot` passes `allowFailure: false`), so the timer reaches 0 in Critical and Failed comes after the ball rests. ☐ Pongpat: check this.
 
@@ -151,14 +151,14 @@ stateDiagram-v2
 ```
 
 ☐ Bahadir: check this.
-### 2.7 Puzzle / clockwork guardian (Pongpat) — TODO
+### 2.7 L3 guardian (Pongpat): not built (#26)
 
 ---
 
 ## 3. Open questions (mark on paper)
 
 1. ☐ Does Danger count as Pongpat's FSM or Henry's? (Henry wrote the interface and enum, Pongpat wrote `DangerManager`.) This matters for the per-member slide split.
-2. ☐ Level flow: in L1 and L2; Pongpat adds it to L3. When?
+2. ✅ Level flow runs in all three levels.
 3. ☐ Extend Shot to >= 4 states, or leave it?
-4. ☐ Guardian (Pongpat): please list the planned states (>= 4) here. ✅ Golem done (merged in #171).
+4. ☐ Guardian (Pongpat): will it be built by Dec 28? If yes, list its states (>= 4) here. It is not needed for the 5 FSMs, but L3 has no monster without it. ✅ Golem done (merged in #171).
 5. ☐ Which FSM gets the detailed explanation in the presentation?
