@@ -41,6 +41,7 @@ namespace Project3DGP.Core.Movement
         [SerializeField] float airAcceleration = 40f;
 
         CharacterController _controller;
+        CharacterSurfaceMotion _surfaceMotion;
         float _verticalSpeed;   // falling speed (m/s); the CharacterController has no physics of its own
         Vector3 _horizontalVelocity;   // our own momentum on the ground plane (m/s)
 
@@ -72,6 +73,7 @@ namespace Project3DGP.Core.Movement
         {
             // Turning the controller on makes it start from wherever the transform is now.
             _controller.enabled = true;
+            _surfaceMotion = GetComponent<CharacterSurfaceMotion>();
             _verticalSpeed = 0f;
             ClearMotionAndEffects();
         }
@@ -89,6 +91,8 @@ namespace Project3DGP.Core.Movement
         void ClearMotionAndEffects()
         {
             _horizontalVelocity = Vector3.zero;
+            if (_surfaceMotion != null)
+                _surfaceMotion.ResetMotion();
             _pendingSpeedFactor = _speedFactor = 1f;
             _pendingGripFactor = _gripFactor = 1f;
             _pendingWind = _wind = Vector3.zero;
@@ -138,6 +142,9 @@ namespace Project3DGP.Core.Movement
 
         void Update()
         {
+            if (Time.deltaTime <= 0f)
+                return;
+
             var speedFactor = EffectsEnabled ? _speedFactor : 1f;
             var gripFactor = EffectsEnabled ? _gripFactor : 1f;
             var wind = EffectsEnabled ? _wind : Vector3.zero;
@@ -151,10 +158,17 @@ namespace Project3DGP.Core.Movement
 
             // 2. Momentum: the velocity moves towards the wanted velocity by at most acceleration * dt.
             //    A small acceleration (ice) gives a slow start and a long slide.
-            var acceleration = (IsGrounded ? groundAcceleration : airAcceleration) * gripFactor;
-            _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, wanted, acceleration * Time.deltaTime);
+            var acceleration = IsGrounded ? groundAcceleration : airAcceleration;
+            var useSurface = _surfaceMotion != null && _surfaceMotion.isActiveAndEnabled;
+            // Share one velocity with zone impulses and wall collisions. Apply grip only once.
+            _horizontalVelocity = useSurface
+                ? _surfaceMotion.ResolveVelocity(_horizontalVelocity, wanted, _verticalSpeed <= 0f,
+                    Time.deltaTime, acceleration, gripFactor)
+                : Vector3.MoveTowards(_horizontalVelocity, wanted, acceleration * gripFactor * Time.deltaTime);
 
             // 3. Face the walking direction, turning at most turnSpeed degrees per second (smooth, no snapping).
+            if (useSurface)
+                direction = _horizontalVelocity; // face the slide even after releasing the keys
             if (direction.sqrMagnitude > 0.0001f)
             {
                 var facing = Quaternion.LookRotation(direction);
@@ -180,6 +194,8 @@ namespace Project3DGP.Core.Movement
                 var moved = (transform.position - before) / Time.deltaTime;
                 _horizontalVelocity = new Vector3(moved.x, 0f, moved.z);
             }
+            if (useSurface)
+                _surfaceMotion.RecordPosition();
             Speed = _horizontalVelocity.magnitude;
         }
     }

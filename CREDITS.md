@@ -4,6 +4,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 
 | Asset | Author / Publisher | Source | License |
 |-------|--------------------|--------|---------|
+| Frozen Lake north challenge course, weather extension and course-plan SVG | Pongpat (@empongpat) + Codex | Original Magic-authored layout and source-derived diagram; existing registered Lake meshes/textures/particle material reused | Original project work; existing reused licenses unchanged |
 | README cover image | Henry (@hwupu), generated with Google Gemini | AI-generated | Own use |
 | Character reference art (docs only) | Google Gemini (AI-generated) | AI-generated | AI-generated, own use |
 | Story illustrations for slides (docs only) | Henry (@hwupu), generated with Google Gemini | AI-generated | AI-generated, own use |
@@ -19,6 +20,14 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Bahadir 4.B.1 / 4.B.2 materials and Chaser prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
 | Frozen Lake greybox materials and physics materials | Pongpat (@empongpat) + Codex | Project Magic setup tool (Unity primitives) | Original project work; no third-party content |
 | L2 Windy Desert materials (incl. HotPlateGlow) and TumbleBush prefab | Bahadir (@bahadir-koksal) + Claude | Unity Editor (primitives) | Original project work; no third-party content |
+| Frozen Lake route fractures, original URP Fracture shader and material, CriticalEdge outlines, ice-danger colours and physics materials (#33) | Pongpat (@empongpat) + Codex | Project Magic ice-danger setup tool (primitive geometry, colour and friction settings) | Original project work; no third-party content |
+| Frozen Lake snowfall and ice-gust particle systems | Pongpat (@empongpat) + Codex | Project Magic atmosphere tool; existing shared soft-particle material and Unity built-in particle texture | Original project work; no third-party content |
+| Frozen Lake player-motion profiles (LakeIce, LakeCriticalIce) | Pongpat (@empongpat) + Codex | Project Magic player ice-physics tool; acceleration, braking and air-control configuration | Original project work; no third-party content |
+| Frozen Lake ball snow-landing configuration and impact puff | Pongpat (@empongpat) + Codex | Project Magic snow-landing tool; existing shared soft-particle material and Unity built-in particle texture | Original project work; no third-party content |
+| Frozen Lake faceted hills, ice columns, snow caps and landscape materials | Pongpat (@empongpat) + Codex | Project Magic landscape tools; registered Kenney pines/rocks/palette reused unchanged | Original project geometry/material settings; reused Kenney assets CC0 |
+| Cracked blue ice texture and derived normal-map source | Pongpat (@empongpat) + Codex, generated with built-in ImageGen | Original AI generation; appearance reference not redistributed | AI-generated original project asset, own use |
+| Granular powder-snow texture and derived normal-map source | Pongpat (@empongpat) + Codex, generated with built-in ImageGen | Original AI generation; snow reference not redistributed | AI-generated original project asset, own use |
+| Speckled gray granite texture and derived normal-map source | Pongpat (@empongpat) + Codex, generated with built-in ImageGen | Original AI generation; granite reference not redistributed | AI-generated original project asset, own use |
 | Egg Shaker - 1 Throw | connermusician | https://freesound.org/s/199823/ | CC0 |
 | invalid1.wav | mmaal | https://freesound.org/s/663859/ | CC0 |
 | Prince hamster (hero) 3D model | Henry (@hwupu), generated with Tripo3D AI; rigged and animated for this project | https://www.tripo3d.ai | CC BY 4.0 |

@@ -32,6 +32,7 @@ namespace Project3DGP.MiniEx.Pongpat.Tests
 
             _audio = _root.AddComponent<AudioSource>();
             _audio.playOnAwake = false;
+            _audio.Stop(); // AddComponent on an active host has already run its initial OnEnable.
             _clip = AudioClip.Create("Test cue", 22050, 1, 44100, false);
             _effect = _root.AddComponent<PairedEffect>();
             SetField("particles", _particles);

@@ -27,6 +27,9 @@ namespace Project3DGP.Game.Danger
         public float Progress01 => _startSeconds > 0f ? Mathf.Clamp01(1f - RemainingSeconds / _startSeconds) : 0f;
         public bool IsRunning => _begun && !_paused && !_inFlight && State != DangerState.Failed;
 
+        // Read the attempt's sampled budget, including shot costs, without maintaining a second clock.
+        internal float SpentSeconds => _startSeconds - RemainingSeconds;
+
         public event Action<DangerState> StateChanged;
         public event Action<float> ProgressJumped;
         /// <summary>Raised on entering the named state; a jump can skip Warning entirely.</summary>

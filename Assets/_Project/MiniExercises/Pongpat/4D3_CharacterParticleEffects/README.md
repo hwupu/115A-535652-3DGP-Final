@@ -26,7 +26,7 @@ The on-screen counters show accepted paired events. Eight collectibles allow rep
 - `Editor/Magic/PongpatCharacterParticleEffectsSetupMenu.cs`: authors the arena, character, eight collectibles and three distinct particle systems in the Editor. Runtime code only operates these existing objects.
 - Original dust, jump and collection particle settings and primitive materials, authored by this setup tool. No assignment scripts, models or particle presets were copied.
 
-Existing `Core/Movement/CharacterWalker` supplies movement and gravity unchanged. Kenney's previously registered CC0 sounds supply the audio. These reused parts are **not claimed as new work**. This is an agent-assisted first version; Pongpat must refine it by hand and practise explaining and changing it before the TA demo (ADR-0010).
+Existing `Core/Movement/CharacterWalker` supplies movement and gravity. This exercise does not add the optional `CharacterSurfaceMotion` component introduced for Frozen Lake, so it keeps the walker's direct movement response. Kenney's previously registered CC0 sounds supply the audio. These reused parts are **not claimed as new work**. This is an agent-assisted first version; Pongpat must refine it by hand and practise explaining and changing it before the TA demo (ADR-0010).
 
 ## Requirement checklist
 
@@ -68,6 +68,8 @@ Reuse target: [#41 lake particles, FX and sound pairing](https://github.com/hwup
 ## Validation
 
 **Window > General > Test Runner > PlayMode**: run `PongpatPairedEffectTests` and `PongpatCharacterParticleEffectsTests`. Tests exercise world-space bursts and reset, incomplete effect configurations, actual movement blocked by a wall, grounded/airborne jumps, and one-time proximity collection. Then perform the checklist above with visible particles and audible sound: automated counts alone do not verify their appearance or audibility.
+
+After changes to the shared walker, rerun `PongpatCharacterParticleEffectsTests` and the manual move/sprint/jump/wall/reset checks in this standalone scene (project rule 13). The 2026-12-07 Lake ice-motion extension is optional and must not add sliding here. Unity passed all 3 character-particle and 5 paired-effect regression tests. The walking fixture sets/restores a 60 Hz captured frame duration so uncapped headless frames allow measurable gravity and movement; the audio fixture explicitly stops a newly added source before checking rejected playback. Visible/audible manual checks remain required.
 
 ## References
 

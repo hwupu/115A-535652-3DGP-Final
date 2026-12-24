@@ -2,6 +2,8 @@
 
 Owner: Pongpat. Scene: `Assets/_Project/Scenes/L3_Lake.unity`.
 
+**Current setup:** use [Frozen Lake playable level](frozen-lake-playable.md) and **Magic > Level > Lake: Build Playable Level** for the assembled landscape, weather, UI and real level flow. This page documents the original temporary blockout and its preservation rules; it is not a claim that the blockout alone is the finished level.
+
 The ticket's older `Level3_FrozenLake.unity` name maps to the existing `L3_Lake` scene. Keep that filename and its GUID. This blockout tests a bank shot into a side pocket followed by a return to the final cup. It uses project primitives and the existing lever prefab; no Asset Store content is required.
 
 ## Layout
@@ -32,7 +34,7 @@ The guardian must remain distinct from the Garden cat and Desert scarabs (ADR-00
 - **Magic > Level > Lake: Validate Temporary Layout** reports the blockout's setup for review.
 - Static surfaces and walls belong under `Environment/Course` and `Environment/Boundary`; tower/dressing belong under `Environment/Props`. The switch and cup belong under `Gameplay/Goal`, and the guardian proxy under `Gameplay/Hazards`.
 - The tool only fills the Ground collider's physics material when that reference is null. An existing material and its settings remain intact. The ground and existing tee/cup heights do not move. A non-colliding ice visual sits 0.002 m above the original floor; it does not introduce a second floor collider.
-- Generated assets live in `Assets/_Project/Materials/LakeGreybox/`: five colour materials, `IceSurface.physicsMaterial` (friction 0.02, Minimum combine) and `BankWall.physicsMaterial` (zero friction, restitution 1, Maximum bounce combine). These are temporary, editable defaults; the shared ball's damping still slows shots. Existing generated assets retain all manual tuning.
+- Generated assets live in `Assets/_Project/Materials/LakeGreybox/`: five colour materials, `IceSurface.physicMaterial` (friction 0.02, Minimum combine) and `BankWall.physicMaterial` (zero friction, restitution 1, Maximum bounce combine). These are temporary, editable defaults; the shared ball's damping still slows shots. Existing generated assets retain all manual tuning. The extension was corrected during #33 before either physics asset had been generated in this checkout; no existing files or GUIDs were moved or regenerated.
 - Existing objects are identified by their hierarchy paths. Rerunning creates only missing objects and does not reset human placement or overwrite material settings. Scene changes support Undo; inspect and save them yourself.
 
 The switch uses the existing `BallHitTarget` behaviour. Cup acceptance/completion and goal aggregation are follow-up #18; level win/retry/transition orchestration is #27. The timed puzzle, guardian AI, ice escalation, final textures, and lighting are outside #11. The cup marker alone does not complete the level.
