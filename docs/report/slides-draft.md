@@ -1,9 +1,9 @@
 # Slides: DRAFT content plan (#54)
 
-> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176; 2026-12-26: ice golem #178 and L3 sounds #179), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
+> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176; 2026-12-26: ice golem #178, L3 sounds #179, and #180–#184: last L3 particles, second switch, twilight art, rescue, scoring), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
 > Rules and speaker split: `form-a-draft.md`. Rubric: `docs/references/course/rubric-form-a-presentation.md`.
 > Goal: **every slide has an image or video** (+5 bonus for at most 5 slides without; −20 if more than half have none). One font family, fixed sizes (−20 otherwise).
-> **[PLACEHOLDER]** = material still to capture or build; L3 is ready to capture, with golem and sounds.
+> **[PLACEHOLDER]** = material still to capture or build; all three levels and the Ending are ready to capture.
 
 ## Story art we have (Gemini, `docs/art/`, slide crops in `docs/images/slide1-4.png`)
 
@@ -118,7 +118,7 @@ Record these four cues in L3. Keep the switch and golem in view for the last two
 - **Frozen Lake** — Snow sprays up once as the ball stops.
 - **Frozen Lake** — Blue and white chips break away as each fissure opens.
 
-Use the 16-second `Frozen-Lake.mp4` capture from L3 for slide 17. The five shots start at 0, 3, 6, 9 and 12 seconds in the order above. Gusts and snow impact play at one-third speed and the skid at half speed. The footage uses close-up cameras and the saved level’s emitters.
+Use the 16-second `Frozen-Lake.mp4` capture from L3 for slide 17 (☐ not in the repo: Pongpat shares the file). The five shots start at 0, 3, 6, 9 and 12 seconds in the order above. Gusts and snow impact play at one-third speed and the skid at half speed. The footage uses close-up cameras and the saved level’s emitters.
 
 ## Recording scenes (Magic > Showcase, `Assets/_Project/Scenes/Showcase/`, not in the build)
 

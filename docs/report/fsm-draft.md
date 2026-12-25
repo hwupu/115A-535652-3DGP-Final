@@ -1,6 +1,6 @@
 # FSM inventory — DRAFT for paper review (#79)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`558c720`; L3 ice golem and puzzle merged in #178). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
+> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`; L3 ice golem merged in #178, two-switch puzzle in #181). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
 > The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
 
 **Course requirements**
@@ -21,7 +21,7 @@
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 sand golem | Bahadir | Idle, Patrol, Chase, Kick, Recover (5) | `Scripts/Game/Levels/Desert/DesertGolem.cs` | ✅ in L2 | ☐ |
 | 7 | L3 ice golem | Pongpat | Idle, Patrol, Chase, Kick, Recover, TurningAway, Distracted (7) | `Scripts/Game/Levels/Lake/LakeIceGolem.cs` | ✅ in L3 (#178) | ☐ |
-| 8 | L3 rescue puzzle | Pongpat | Guarded, Turning, EastSwitchReady, CupUnlocked, Rescued (5) | `Scripts/Game/Levels/Lake/LakeRescuePuzzle.cs` | ✅ in L3 (#178) | ☐ |
+| 8 | L3 rescue puzzle | Pongpat | Guarded, Turning, EastSwitchReady, CupUnlocked, Rescued (5) | `Scripts/Game/Levels/Lake/LakeRescuePuzzle.cs` | ✅ in L3 (#178, #181) | ☐ |
 
 Not counted, since Form B grades the game, not the mini-exercises: the swing animation in Henry's mini-exercise 4.A.1 (`MiniExercises/Henry/4A1_HierarchicalModel/Scripts/SwingAnimator.cs`: Address, Backswing, Downswing, FollowThrough, Return).
 
@@ -152,6 +152,7 @@ stateDiagram-v2
 ```
 
 ☐ Bahadir: check this.
+
 ### 2.7 Frozen Lake ice golem and rescue puzzle (Pongpat, #26 and #35)
 
 The ice golem patrols a 26 m route from the bank pocket past the western snow shelves. It notices a reachable resting ball within 12 m, chases at 2.6 m/s and kicks the ball in a random direction at 21–25 m/s. It turns away when the rescue lever flips. That first switch interrupts **any** guard state, including a kick before impact.
