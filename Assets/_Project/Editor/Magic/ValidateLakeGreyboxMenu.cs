@@ -45,7 +45,9 @@ namespace Project3DGP.EditorTools
             if (ice != null && ice.GetComponent<Collider>() != null)
                 problems.Add("IceVisual should have no collider; Ground provides the floor at y=0.");
             Solid(scene, LakeGreyboxMenu.PropsPath + "/RescueTower/Body", problems);
-            Solid(scene, LakeGreyboxMenu.GuardianPath + "/Body", problems);
+            var guardian = LevelSkeleton.Find(scene, LakeGreyboxMenu.GuardianPath);
+            var animated = guardian != null && guardian.TryGetComponent<Project3DGP.Game.Levels.Lake.LakeIceGolem>(out _);
+            Solid(scene, LakeGreyboxMenu.GuardianPath + (animated ? "" : "/Body"), problems);
 
             var target = Required(scene, LakeGreyboxMenu.SwitchPath, problems);
             if (target != null)

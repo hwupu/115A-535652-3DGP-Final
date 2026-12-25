@@ -66,7 +66,7 @@ public class GolfBall : MonoBehaviour            // Rigidbody + SphereCollider
     public bool IsAtRest { get; }
     public Vector3 LastValidPosition { get; }   // last position on valid ground
 
-    public void Hit(Vector3 velocity);                         // called by ShotController only
+    public void Hit(Vector3 velocity);                         // player shots via ShotController, NPC kicks see §6
     public void AddExternalForce(Vector3 force, ForceMode mode); // wind (Desert), ice, traps
     public void ResetToLastValid();                            // out of bounds, invalid zone
 
@@ -489,6 +489,8 @@ sequenceDiagram
 - **L3 ball snow catches** (Pongpat, 2026-12-07, [ADR-0018](decisions/0018-lake-ball-snow-landing.md)): the PO approved catching landings and roll-ins on physical snow, with one ground puff and the next shot allowed from that spot. Lake-owned `LakeBallSnow` uses public ball events and Unity Rigidbody velocity/sleep behavior; the normal ball rest detector completes the shot. Explicit solid snow bindings exclude decorative caps and parent ice colliders. A shot may leave its initial snow support before that patch can catch it again. No shared ball signature or ownership changes; scripted flights bypass the response.
 
 - **L3 expanded course** (Pongpat, 2026-12-13, [ADR-0019](decisions/0019-lake-expanded-challenge-course.md)): the PO approved an approximately 80×110 m footprint, preserved bank/rescue opening, two alternating doglegs, snow traps and a narrower final approach. A separate explicit Magic command adds the north basin and migrates only recognized default rim/cup/gate poses. Lake-owned authored route/floor data supports clearance checks and append-only surface integration. Shared player/ball/camera/flow contracts remain unchanged; #118 uses the existing real goal-to-exit flow rather than restoring its obsolete TEMP/G path.
+
+- **L3 rescue switch and ice golem** (Pongpat, 2026-12-25, [ADR-0020](decisions/0020-lake-ice-golem.md)). The lever's BallHitTarget and LakeRescuePuzzle are separate prerequisites under LevelGoals. On contact the golem turns away, completing the second prerequisite, then remains distracted for eight seconds. The cup stays unlocked until Retry. As in L2, a golem may call GolfBall.Hit on a resting ball while the player is walking. Only player shots raise ShotTaken and incur stroke and shot-time costs. This exception to the caller rule in §4.1 needs Henry's review.
 
 ## 7. Open questions
 - Real name and look of the Mysterious tool.
