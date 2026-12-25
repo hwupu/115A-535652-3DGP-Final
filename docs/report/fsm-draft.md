@@ -21,14 +21,14 @@
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 sand golem | Bahadir | Idle, Patrol, Chase, Kick, Recover (5) | `Scripts/Game/Levels/Desert/DesertGolem.cs` | ✅ in L2 | ☐ |
 | 7 | L3 ice golem | Pongpat | Idle, Patrol, Chase, Kick, Recover, TurningAway, Distracted (7) | `Scripts/Game/Levels/Lake/LakeIceGolem.cs` | ✅ in L3 (#178) | ☐ |
-| 8 | L3 rescue puzzle | Pongpat | Guarded, Turning, CupUnlocked, Rescued (4) | `Scripts/Game/Levels/Lake/LakeRescuePuzzle.cs` | ✅ in L3 (#178) | ☐ |
+| 8 | L3 rescue puzzle | Pongpat | Guarded, Turning, EastSwitchReady, CupUnlocked, Rescued (5) | `Scripts/Game/Levels/Lake/LakeRescuePuzzle.cs` | ✅ in L3 (#178) | ☐ |
 
 Not counted, since Form B grades the game, not the mini-exercises: the swing animation in Henry's mini-exercise 4.A.1 (`MiniExercises/Henry/4A1_HierarchicalModel/Scripts/SwingAnimator.cs`: Address, Backswing, Downswing, FollowThrough, Return).
 
 **To reach 5 solid FSMs, we need at least one of these:**
 - ✅ L2 merged (#171): Player mode + Golem → 4 running FSMs; Level flow runs in L2.
 - ✅ `LevelManager` added to L1 (#174) → **5**, and to L3 (#176).
-- ✅ Ice golem (7 states) and rescue puzzle (4 states) in L3 (#178) → **7**.
+- ✅ Ice golem (7 states) and rescue puzzle (5 states) in L3 (#178, #35) → **7**.
 - Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
 
 **Proposed for the slides (>= 3):** Cat (explained in detail: it is visible on screen and driven by Danger), Danger, Golem (or Player mode). ☐ agree
@@ -152,9 +152,9 @@ stateDiagram-v2
 ```
 
 ☐ Bahadir: check this.
-### 2.7 Frozen Lake ice golem and rescue puzzle (Pongpat, #26)
+### 2.7 Frozen Lake ice golem and rescue puzzle (Pongpat, #26 and #35)
 
-The ice golem patrols a 26 m route from the bank pocket past the western snow shelves. It notices a reachable resting ball within 12 m, chases at 2.6 m/s and kicks the ball in a random direction at 21–25 m/s. It turns away when the lever flips. The switch interrupts **any** guard state, including a kick before impact.
+The ice golem patrols a 26 m route from the bank pocket past the western snow shelves. It notices a reachable resting ball within 12 m, chases at 2.6 m/s and kicks the ball in a random direction at 21–25 m/s. It turns away when the rescue lever flips. That first switch interrupts **any** guard state, including a kick before impact.
 
 ```mermaid
 stateDiagram-v2
@@ -175,13 +175,15 @@ stateDiagram-v2
     Distracted --> Guarding : after 8 s
 ```
 
-Kicks require a resting ball and a walking player at impact. The ice golem can chase again 4 seconds after impact, including the 2 seconds it spends recovering. The cup remains available when patrol resumes. The puzzle reads three latched goals, so repeated switch contacts cannot restart the distraction.
+Kicks require a resting ball and a walking player at impact. The ice golem can chase again 4 seconds after impact, including the 2 seconds it spends recovering. The east lever remains armed when patrol resumes. Repeated hits on the first lever cannot restart the distraction. Only an accepted hit on the second lever opens the cup.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Guarded
     Guarded --> Turning : ball hits lever
-    Turning --> CupUnlocked : golem finishes turning
+    Turning --> EastSwitchReady : golem finishes turning
+    EastSwitchReady --> CupUnlocked : ball hits east lever
+    EastSwitchReady --> Guarded : Retry
     CupUnlocked --> Rescued : ball enters cup
     Rescued --> [*] : exit opens
     Turning --> Guarded : Retry

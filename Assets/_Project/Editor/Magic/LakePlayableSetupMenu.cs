@@ -94,7 +94,11 @@ namespace Project3DGP.EditorTools
                 Run("Level/Add HUD and Menus");
                 Run("Level/Lake: Add Time-Out Plunge");
                 Run("Level/Lake: Set Up Audio");
-                if (LakeCourseRouteChecks.Expansion(scene) != null) LakeCourseExpansionIntegration.Apply(scene);
+                if (LakeCourseRouteChecks.Expansion(scene) != null)
+                {
+                    LakeCourseExpansionIntegration.Apply(scene);
+                    LakeEastSwitchMenu.Ensure(scene);
+                }
                 completed = true;
             }
             catch (Exception error)

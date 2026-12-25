@@ -9,7 +9,7 @@ The expansion keeps the original opening basin and adds an 80 × 60 m northern b
 | Opening | Original tee → bank → rescue switch. Existing scenery and bank collision face stay intact. |
 | Connection | Stage through (0,20), the old northern cliff gateway at (0,26), then (0,31), avoiding the pocket wall and cliff corners. |
 | First dogleg | Reach the west opening centred at (−14,38), 12 m wide. Off-line snow catches cost another setup shot. |
-| Second dogleg | Cross toward the east opening at (12,54), 8 m wide. Ground remains continuous for shorter staging shots. |
+| Second dogleg | Cross toward the east opening at (12,54), 8 m wide. Hit EastSwitch at (10, 60) beyond this opening to unlock the cup. From (12, 50), try the Standard club at half power. |
 | Final approach | Stage near (−9,64), then aim through the offset 4 m opening at (−6,68) toward the cup at (0,76). Critical side aprons leave this line clear. |
 | Finish | Cup → gate at (0,78.3) → WalkTarget near (0,79.8) → Ending. No obstacles are placed on this automatic walk. |
 
@@ -29,7 +29,7 @@ The tool adds `NorthExpansion` groups beneath the three existing LakeLandscape r
 
 The saved scene audited on 2026-12-13 already contains the required skeleton, shared ball/ShotController/avatar, aim cone, power meter, camera/explore mode, LevelManager, HUD/menus, exit and GameSession. All saved script GUIDs resolve, and the five enabled build scenes include L3 and Ending. Player ice movement and snow catches are also saved, with 13 original walking-ice bindings and 11 original snow colliders before expansion.
 
-The attached ticket's **G / TEMP** instruction was transitional. Current completion uses rescue switch → cup → LevelManager opens the gate → avatar walks through → Ending. Do not re-add `AvatarWiring_TEMP` or `OrbitFollowCamera`. **Lake: Validate Ticket 118** checks this current shared framework independently of the landscape expansion. It reports authoring facts; actual natural shots and visual acceptance remain human checks.
+The attached ticket's **G / TEMP** instruction was transitional. Current completion uses rescue switch → golem turn → east switch → cup → LevelManager opens the gate → avatar walks through → Ending. Do not re-add `AvatarWiring_TEMP` or `OrbitFollowCamera`. **Lake: Validate Ticket 118** checks this current shared framework independently of the landscape expansion. It reports authoring facts; actual natural shots and visual acceptance remain human checks.
 
 ## In Unity
 
@@ -37,6 +37,6 @@ The attached ticket's **G / TEMP** instruction was transitional. Current complet
 2. Run **Magic > Level > Lake: Expand Challenge Course**. It moves recognized default finish/rim objects and adds the new basin. There is no confirmation dialog; a custom-pose message means the operation stopped for review, without resetting those edits.
 3. Inspect `Environment/{Course,Boundary,Props}/LakeLandscape/NorthExpansion`, `Gameplay/Goal/Cup`, `Gameplay/Exit/Gate` and the two north emitters under `Environment/Weather`. Verify the floor connection at z25, all three gaps, snow/ice textures, weather coverage and clear final walk. One scene Undo restores the previous course; asset files persist.
 4. Run **Lake: Validate Expanded Course**, **Lake: Validate Playable Level**, **Lake: Validate Ticket 118**, **Lake: Validate Ice Danger**, **Lake: Validate Player Ice Physics** and **Lake: Validate Ball Snow Landing**. Resolve Console `[Magic]` warnings. Confirm enabled Build Settings order: MainMenu, L1_Garden, L2_Desert, L3_Lake, Ending.
-5. Save L3. Play from the tee using Standard Club: bank/rescue → both doglegs → final approach → cup → full gate walk → Ending. Check that ice permits controlled staging, snow catches once and allows the next shot, and a miss near the cup remains recoverable. Test pause, Warning/Critical, failure and Retry. Reopen the scene to confirm the expansion and bindings were saved.
+5. Save L3. Play from the tee using Standard Club: bank/rescue → both doglegs → east switch → final approach → cup → full gate walk → Ending. Check that ice permits controlled staging, snow catches once and allows the next shot, and a miss near the cup remains recoverable. Test pause, Warning/Critical, failure and Retry. Reopen the scene to confirm the expansion and bindings were saved.
 
 Unity verification passed **90 EditMode and 42 PlayMode checks**, including the complete expanded state in a disposable production-scene preview, real ball travel across the floor join, and two ordinary shots followed by the actual exit walk into Ending. The tests preserve the saved source scene/assets; NullGfx camera suppression is test-only. Details and result paths are in the [current prompt log](prompt-log/2026-12-13-01-lake-expansion-ticket118.md). A subsequent [#33 verification](prompt-log/2026-12-13-02-lake-danger-visibility.md) confirmed the saved production scene contains the expanded course, including the new danger visuals. Natural route balance and visual acceptance still need the human playthrough.

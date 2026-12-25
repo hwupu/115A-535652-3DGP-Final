@@ -3,6 +3,8 @@
 - Accepted by Pongpat for L3 on 2026-12-25
 - Related to [#26](https://github.com/hwupu/115A-535652-3DGP-Final/issues/26), [ADR-0011](0011-magic-menu-editor-tools.md) and [ADR-0019](0019-lake-expanded-challenge-course.md)
 
+The [two-switch decision](0021-lake-chained-switches.md) supersedes the original one-hit unlock below.
+
 ## Context
 
 The rescue switch is at (8, 8) on the ice and the expanded course ends at (0, 76). A temporary cup unlock would require a player who missed the window to travel back through the entire course. The existing switch is a single-use goal.

@@ -83,10 +83,10 @@ namespace Project3DGP.EditorTools
                     if (floor != null && !protectedObjects.Contains(floor.transform)) protectedObjects.Add(floor.transform);
             foreach (var ball in FindAll<GolfBall>(scene)) protectedObjects.Add(ball.transform);
             foreach (var cup in FindAll<Cup>(scene)) protectedObjects.Add(cup.transform);
+            foreach (var lever in FindAll<BallHitTarget>(scene)) protectedObjects.Add(lever.transform);
             var switchObject = LevelSkeleton.Find(scene, LakeGreyboxMenu.SwitchPath);
             var cupObject = LevelSkeleton.Find(scene, "Gameplay/Goal/Cup");
-            if (switchObject != null) protectedObjects.Add(switchObject.transform);
-            else problems.Add("Missing RescueSwitch; place the Lake temporary layout before checking the final route.");
+            if (switchObject == null) problems.Add("Missing RescueSwitch; place the Lake temporary layout before checking the final route.");
             if (cupObject != null) protectedObjects.Add(cupObject.transform);
             else problems.Add("Missing final Cup; the final shot corridor cannot be checked.");
 

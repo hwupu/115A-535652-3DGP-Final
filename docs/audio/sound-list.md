@@ -32,10 +32,10 @@ The bounce volume follows the impact speed, so rolling onto the next ground bloc
 | L1 | `PondSplash` | impactSoft_heavy | ball enters the pond (`BallTriggerEffect` on the pond) | Add Sounds (Henry) |
 | L3 | `LakeFracture` | Sharp ice split | First fissure by the tee begins spreading after 10 seconds of danger budget have been spent | `LakeIceDanger.Tick` (Pongpat, #73) |
 | L3 | `SnowCatch` | Muffled impact and powder crunch | A solid snow surface catches a landing or roll-in, once at the contact point | `LakeBallSnow.TryCatch` (Pongpat, #73) |
-| L3 | `RescueChime` | Glass bell | The rescue lever registers the first ball hit, before the golem finishes turning | `BallHitTarget.Reached` in `LakeRescuePuzzle` (Pongpat, #73) |
+| L3 | `RescueChime` | Glass bell | Each lever registers its first accepted ball hit | `BallHitTarget.Reached` in `LakeRescuePuzzle` (Pongpat, #73) |
 | L3 | `PatrolResume` | Mechanical clunk | The golem leaves Distracted after eight seconds and resumes patrol | `LakeIceGolem.Update` (Pongpat, #73) |
 
-**Frozen Lake setup.** Magic > Level > Lake: Set Up Audio runs the shared Add Sounds command for HUD, menus and eight gameplay voices. It adds missing Lake extras and the music player. Each extra uses its own mono WAV named after its key in `Assets/_Project/Audio/`, with slight pitch variation and the session SFX volume. The lever also receives the shared goal cue. The count excludes shared events, music and both reused golem sounds.
+**Frozen Lake setup.** Magic > Level > Lake: Set Up Audio runs the shared Add Sounds command for HUD, menus and eight gameplay voices. It adds missing Lake extras and the music player. Each extra uses its own mono WAV named after its key in `Assets/_Project/Audio/`, with slight pitch variation and the session SFX volume. Each lever also receives the shared goal cue. The count excludes shared events, music and both reused golem sounds.
 
 For slide 16, record the Lake directly. Wait at the tee for the first fissure, roll onto a snow trap, then hit the rescue lever and keep the golem in frame through the end of its distraction. A shot advances the crack budget, but the reveal waits for play to resume after flight.
 
