@@ -1,3 +1,4 @@
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Session;
@@ -83,7 +84,11 @@ namespace Project3DGP.Game.Levels.Lake
             }
             else if (State == IceGolemState.Distracted)
             {
-                if (_elapsed >= distractionSeconds) Enter(IceGolemState.Patrol);
+                if (_elapsed >= distractionSeconds)
+                {
+                    Enter(IceGolemState.Patrol);
+                    GameplaySounds.PlayExtra(LakeSounds.PatrolResume, transform.position);
+                }
             }
             else if (_agent.isOnNavMesh)
                 Guard();

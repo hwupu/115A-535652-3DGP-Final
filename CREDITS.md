@@ -52,6 +52,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 | Graveyard Kit | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 |
 | Tumbleweed Jumping | ThymKruijt | https://sketchfab.com/3d-models/tumbleweed-jumping-00247b1c98ee440dad9a6abbc43a29bf | CC BY 4.0 |
 | Skyboxes | Kenney | https://kenney.nl/assets/skyboxes | CC0 |
+| Frozen Lake effects (#73) — ice fracture, snow catch, rescue chime and patrol restart | Pongpat (@empongpat) + Codex using OpenAI Sound | Original generated audio, mixed and edited for this game | AI-generated original project assets, own use |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Carefree | Kevin MacLeod | https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Carefree/ | CC BY 3.0 |
 | Comedy Background | PulseBox | https://freemusicarchive.org/music/pulsebox/comedy-music/comedy-background/ | CC BY-ND 4.0 |

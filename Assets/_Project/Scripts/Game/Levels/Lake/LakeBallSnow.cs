@@ -1,4 +1,5 @@
 using System;
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Golf;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -106,6 +107,7 @@ namespace Project3DGP.Game.Levels.Lake
             _caughtSurface = surface;
             Hold();
             CatchCount++;
+            GameplaySounds.PlayExtra(LakeSounds.SnowCatch, point);
             if (impactPuff != null && impactPuff.gameObject.activeInHierarchy &&
                 impactPuff.main.simulationSpace == ParticleSystemSimulationSpace.World)
             {

@@ -1,5 +1,6 @@
 using System;
 using Project3DGP.Game.Danger;
+using Project3DGP.Game.Effects;
 using UnityEngine;
 
 namespace Project3DGP.Game.Levels.Lake
@@ -191,9 +192,13 @@ namespace Project3DGP.Game.Levels.Lake
             var target = Mathf.InverseLerp(HairlineStartSeconds, spent + danger.RemainingSeconds, spent);
             if (target != _progress)
             {
+                var starting = _progress == 0f;
                 _progress = crackSpreadSeconds > 0f
                     ? Mathf.MoveTowards(_progress, target, seconds / crackSpreadSeconds) : target;
                 _spread.Draw(_progress);
+                // Sound the first visible fissure, not every growing tip or shot-cost jump.
+                if (starting && earlyCracks.Length > 0 && earlyCracks[0] != null && earlyCracks[0].enabled)
+                    GameplaySounds.PlayExtra(LakeSounds.Fracture, earlyCracks[0].transform.position);
             }
 
             if (State != DangerState.Warning || _warningSeconds >= crackSpreadSeconds) return;

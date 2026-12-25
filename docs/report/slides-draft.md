@@ -85,13 +85,18 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - Pond splash: ball falls into the pond
 - UI click / back / slider: menu buttons and volume
 - Club select: switch club (1/2/3 or mouse wheel)
-- Music: menu, Sunny Garden, Windy Desert, ending + fanfare
+- Music: menu, Sunny Garden, Windy Desert, Frozen Lake, ending + fanfare
 - Storm wind: blowing near the wind zones (Windy Desert)
 - Gate opening: key collected, the arena gate sinks
 - Golem "huh": the golem notices the resting ball
 - Golem kick: the golem kicks the ball away
 - Win fanfare: ball sinks into the desert cup
-- **[L3]** ☐
+- **Frozen Lake** — Ice cracks as the first fissure spreads by the tee.
+- **Frozen Lake** — Snow crunches when it stops the ball.
+- **Frozen Lake** — The rescue switch chimes on the first hit.
+- **Frozen Lake** — The golem clicks back into patrol after eight seconds of distraction.
+
+Record these four cues in L3. Keep the switch and golem in view for the last two. The notice and kick also play in L3 and count once under L2.
 
 **Particle Systems**
 - Impact sparks: every shot

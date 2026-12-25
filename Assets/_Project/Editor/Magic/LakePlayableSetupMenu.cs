@@ -91,6 +91,7 @@ namespace Project3DGP.EditorTools
                 Run("Level/Lake: Add Ball Snow Landing");
                 Run("Level/Lake: Add Snow and Ice Wind");
                 Run("Level/Add HUD and Menus");
+                Run("Level/Lake: Set Up Audio");
                 if (LakeCourseRouteChecks.Expansion(scene) != null) LakeCourseExpansionIntegration.Apply(scene);
                 completed = true;
             }
