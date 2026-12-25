@@ -30,6 +30,14 @@ The follow-up [powder-snow appearance pass](art/lake-snow-texture.md) adds **Lak
 
 The [gray granite appearance pass](art/lake-granite-texture.md) adds **Lake: Apply Granite Textures** after snow. It textures the structural stone tower/blocker and gate/switch bases with fine mineral grains, preserving the NPC proxy and other gray scenery. The separate **Lake: Validate Granite Textures** command checks material/import/UV setup. All three appearance passes preserve custom replacements and shared prefab assets.
 
+## Twilight and course details (#76)
+
+Open only the expanded L3 scene with both levers. The saved scene already includes the [twilight pass](decisions/0022-lake-twilight.md). Use **Magic > Level > Lake: Validate Art Pass** to check the art, then inspect the view from the tee. The count covers active mesh renderers under Environment. Gameplay props, UI, particles, hidden proxies and empty parents contribute nothing to the count.
+
+**Lake: Apply Art Pass** repairs missing details and recognisable placeholder materials. It leaves existing assets and custom materials in place. Check **Environment/Lighting** for TowerLamp, EastShimmer and Lake Twilight, and **Gameplay/Exit/Gate** for ExitGlow. The game camera uses post-processing. The minimap and character stage keep their own settings. There is no dialog or automatic save. Review the Console and save after inspecting the result.
+
+In Play Mode, check the amber window and bank marker, the red and green lever states against cyan ice, and the exit pulse after completing the cup. At Warning and Critical, make sure cracks and amber edges remain easy to see. Retry should close the gate and switch off its light.
+
 ## Walking on ice
 
 **Magic > Level > Lake: Add Player Ice Physics** adds the optional movement component to this scene's walking avatar; the complete builder also runs it. Ice gradually accelerates the hamster and allows a short slide when input stops or reverses. Critical marked patches reduce grip further. Snow/stone contact restores normal movement, while sprint speed and jump height stay with `CharacterWalker`. Departing ice carries horizontal momentum through a jump; entering Shooting/Finished, changing to FreeFly/BallView or resetting clears movement appropriately. Pause freezes it.

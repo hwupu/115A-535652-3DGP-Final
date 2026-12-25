@@ -199,6 +199,10 @@ namespace Project3DGP.Game.Tests
             Assert.That(InScene<PlayerModeController>().Single().Mode, Is.EqualTo(PlayerMode.Walking));
             Assert.That(manager.Ball.IsAtRest, Is.True);
             Assert.That(InScene<GolferAvatarTestWiring>(), Is.Empty, "Only the real level flow should run.");
+            Assert.That(RenderSettings.fog, Is.True);
+            Assert.That(RenderSettings.skybox.shader.name, Is.EqualTo("Project3DGP/Lake/Twilight"));
+            var glow = manager.Exit.GetComponentInChildren<ExitGlow>();
+            Assert.That(glow.GetComponent<Light>().enabled, Is.False);
             var rescue = InScene<BallHitTarget>().Single(t => t.name == "RescueSwitch");
             var east = InScene<BallHitTarget>().Single(t => t.name == "EastSwitch");
             var marker = east.GetComponentInChildren<MinimapIcon>(true);
@@ -242,6 +246,7 @@ namespace Project3DGP.Game.Tests
 
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Completed));
             Assert.That(manager.Exit.IsOpen, Is.True);
+            Assert.That(glow.IsGlowing && glow.GetComponent<Light>().enabled, Is.True);
             Assert.That(manager.Danger.IsRunning, Is.False);
             Assert.That(manager.Avatar.IsWalking, Is.True, "The saved exit must start the automatic victory walk.");
             Assert.That(manager.Shot.InputEnabled, Is.False);

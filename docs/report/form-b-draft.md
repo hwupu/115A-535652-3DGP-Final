@@ -22,8 +22,7 @@ Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 
 **What is still missing (all Pongpat's issues):**
 1. **Score is always 0** (#43): `ScoreKeeper.BuildResult` returns `score: 0`, so the Ending shows "0 points" on every line. Not a Form B item, but everyone sees it in the demo.
 2. **Save/load** (#44): no save component on `GameSession`, so *Continue* and *Save* are disabled. Item 7 has 6 misc items without it.
-3. **L3 lighting and scene effects** (#76): one sun, no fog, no post-processing, default skybox. Enhancement points only.
-4. **Rescue sequence** in the Ending (#50): today a victory pose with the princess and the totals.
+3. **Rescue sequence** in the Ending (#50): today a victory pose with the princess and the totals.
 
 Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "totally different" monsters. In the demo, show what only the ice golem does: it guards the switch and turns away when the switch is hit.
 
@@ -40,7 +39,7 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 |---|---|---|---|---|
 | L1 Sunny Garden | Henry | Built: 539 GameObjects + 903 prefab instances, textured, lit, FX, sounds, cat NPC | Sir Grumblepaws (cat) | ✅ |
 | L2 Windy Desert | Bahadir | Built (#171): 532 GameObjects + 360 prefab instances, Kenney models, wind, key + gate, golem, danger timer + sandstorm, FX, sounds, explore mode | **Sand golem** (Tripo3D + Mixamo, patrols and kicks the ball), replaces the planned scarabs. L2 also reuses the L1 cat as the time-up threat | ✅ |
-| L3 Frozen Lake | Pongpat | Built (#176, #178, #179, #41, #35): 664 GameObjects + 39 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, rescue switch → golem turns → east switch → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
+| L3 Frozen Lake | Pongpat | Built (#176, #178, #179, #41, #35): 391 active environment meshes (#76), ~80 × 110 m course with two doglegs, textured ice / snow / granite, rescue switch → golem turns → east switch → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
 
 ## 2. Core items (6 pts each for above average)
 
@@ -50,10 +49,10 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 |---|---|---|---|---|---|
 | 1 | Program source (team LOC) | 800+ | ~39,900 code lines of our own C# (§3) | **6** | ☐ |
 | 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) | ☐ |
-| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3 ✅ (663 + 38) | **6** | ☐ |
+| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3 ✅ 391 active environment meshes, excluding gameplay objects, UI and particles | **6** | ☐ |
 | 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 5 (L3). | **6** | ☐ |
 | 5 | Sound effects | ≥ 4 **per member** | Henry ~18 shared and Garden cues. Bahadir 4 (wind, door, golem notice and kick). Pongpat 4 (ice fracture, snow catch, lever chime and patrol restart). Music excluded. | **6** | ☐ |
-| 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; a few plain-colour pieces left (cup, flag, bank marker, tower window) | **4–5** | ☐ |
+| 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; mapped cup, flag, bank marker, tower window, both levers and exit (#76) | **4–5** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
 | 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels), Ice golem (7) ✅ and Rescue puzzle (5) ✅ in L3; Shot (2) ❌. See `fsm-draft.md` | **6** (7 FSMs) | ☐ |
@@ -84,13 +83,13 @@ Copy the items, with counts, into Form B:
 |---|---|---|---|
 | Merged to `main` | ✅ | ✅ #171 | ✅ #176 |
 | Level scene playable | ✅ | ✅ shots, explore mode, danger timer, cup | ⚠️ yes by automated tests; full human playthrough pending |
-| ≥ 100 objects, textured | ✅ | ✅ (#75) | ✅ (#176; #76 still open) |
+| ≥ 100 objects, textured | ✅ | ✅ (#75) | ✅ 391 active environment meshes (#76) |
 | Particles ≥ 5 | ✅ 6 | ✅ 7 | ✅ 5 (#41) |
 | Sounds ≥ 4 | ✅ | ✅ 4 | ✅ 4 (#73) |
 | Monster (different per level) | ✅ cat | ✅ sand golem | ✅ ice golem (#26) ⚠️ also a golem that kicks the ball |
 | FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ✅ ice golem (7) + rescue puzzle (5) + danger timer (4) + level flow (4) |
 | NPC skills | 5 (cat) | ✅ 5 (golem) | ✅ 6 (ice golem) |
-| Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ❌ 1 (sun; the second light only lights the UI character stage ☐ Pongpat) |
+| Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ✅ moonlight, tower lamp, east shimmer and exit glow |
 | `LevelManager` in the scene | ✅ (#174) | ✅ | ✅ (#176) |
 
 Henry: **real skills** done in #158 (leveling → 6). The Lever is L3's rescue switch (placed in #176), so it counts in L3, not L1.
@@ -176,8 +175,8 @@ From `tools/loc-by-author.sh` (#82) at `558c720` (`main`, 2026-12-25). **Code li
 | Simulation technique | +2 each own (≤ +10) | Rigidbody ball with rest detection, aim-cone launch math, NavMesh search; L2: own wind/launch/grip zones on the walker and airborne-only wind on the ball; L3: ice inertia for the walking hamster (acceleration, braking, slide) and snow catches. No steering, mass-spring or cloth. Mostly built-in Unity physics, so weak | ☐ maybe +2–4 |
 | Network game | ≤ +10 | None | — |
 | Artwork made by us | ≥ 3 above average | Hamster, princess, cat: **Tripo3D AI-generated**, then decimated, rigged and animated by Henry in Blender; Sketchfab tools modified by Henry's scripts; Gemini menu art. Sand golem (Bahadir): Tripo3D from Henry's concept art, Mixamo rig and clips. **No fully hand-made model** for any member (#80 closed without one) | ⚠️ ☐ ask TA whether AI base + own rig/animation counts |
-| Lighting (≥ 3 different effects per region per level) | | L1: directional sun, pond shimmer spot (`LightShimmer`), exit glow point, firefly particle lights, defeat-stage key light. L2: sun, key light, flickering hot-plate point light (`LightShimmer`) + glowing disc. L3: 1 directional sun (+ the UI character-stage light) | ⚠️ L1 + L2 |
-| Scene effects (≥ 5) | | L1: linear fog, skybox, post-processing (bloom, colour adjustments, tonemapping, vignette), sun lens flare, danger pulse volume, shadows. L2: sandstorm fog + noise/vignette overlay driven by the danger stage. L3: ice fracture reveal shader; no fog, own skybox or post-processing | ✅ ≥ 5 (L1) |
+| Lighting (≥ 3 different effects per region per level) | | L1: directional sun, pond shimmer spot (`LightShimmer`), exit glow point, firefly particle lights, defeat-stage key light. L2: sun, key light, flickering hot-plate point light (`LightShimmer`) + glowing disc. L3 uses moonlight, a warm tower lamp, a cyan shimmer at the east dogleg and a pulsing gate light when the exit opens. | ✅ L1 + L2 + L3 |
+| Scene effects (≥ 5) | | L1: linear fog, skybox, post-processing (bloom, colour adjustments, tonemapping, vignette), sun lens flare, danger pulse volume, shadows. L2: sandstorm fog + noise/vignette overlay driven by the danger stage. L3 adds the twilight sky, linear fog, soft shadows, blue ambient tint, post-processing and growing ice fractures | ✅ ≥ 5 (L1) |
 | Item composition | ≥ 3 | None (#81 optional) | — |
 | Other techniques | | **On hold until L2 and L3 are merged** (PO 2026-12-08); both are merged now, so ☐ **PO: decide**. Candidates: Editor "Magic" tool suite (scene setup without runtime building), ScriptableObject data design, interface-based architecture, L2's procedural sandstorm textures (no image assets), L3's growing-fracture shader. Tests moved to Others row 14; accessibility (#47) not built | ⏸ |
 
