@@ -130,7 +130,7 @@ Owners and sprint assignments are **provisional** until confirmed at planning. A
 - [#32](https://github.com/hwupu/115A-535652-3DGP-Final/issues/32) L2: Danger escalation - sandstorm, gust strength, visibility — Bahadir
 - [#33](https://github.com/hwupu/115A-535652-3DGP-Final/issues/33) L3: Danger escalation - ice cracks and slippery danger zones — Pongpat
 - [#34](https://github.com/hwupu/115A-535652-3DGP-Final/issues/34) L2: Navigation and A* path finding for scarabs — Bahadir
-- [#35](https://github.com/hwupu/115A-535652-3DGP-Final/issues/35) Integrate distinct level puzzles end to end — Pongpat
+- [#35](https://github.com/hwupu/115A-535652-3DGP-Final/issues/35) Integrate distinct level puzzles end to end — Pongpat · [Playthrough and sign-off](level-puzzle-review.md)
 - [#70](https://github.com/hwupu/115A-535652-3DGP-Final/issues/70) Character leveling: XP, >= 5 levels, club/skill unlocks — Henry
 
 ### Sprint 6 - FX, anim, sound, polish
