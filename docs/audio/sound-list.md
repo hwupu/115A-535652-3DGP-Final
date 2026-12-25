@@ -52,6 +52,15 @@ The pack has no wind or ambience loops. Wind (L2) and birds (L1) still need anot
 Credits: `CREDITS.md` (juskiddink CC BY 4.0, scriotxstudios CC BY 4.0, Sadiquecat CC0, jesges Sampling+ 1.0).
 
 
+## L3 Frozen Lake ice golem (Pongpat, #26)
+
+The ice golem reuses both Freesound clips credited for the Desert golem. Magic > Level > Lake: Set Up Ice Golem adds two 3D Audio Sources under GuardianPlaceholder. They use the current SFX setting, with full volume through 15 m and linear falloff to silence at 60 m.
+
+| Event | Clip | Source |
+|---|---|---|
+| A path to the resting ball succeeds and Chase begins | `sfx_golem_huh_812300.mp3` | Notice |
+| The foot launches the ball, after the wind-up | `sfx_golem_kick_19081.mp3` | Kick |
+
 ## GUI (`UiSounds` on every canvas, Henry)
 | Event | Sound |
 |---|---|
