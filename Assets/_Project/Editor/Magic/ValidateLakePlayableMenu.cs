@@ -47,9 +47,13 @@ namespace Project3DGP.EditorTools
             CheckAudio(scene, problems);
             var ice = Unique<LakeIceDanger>(scene, problems);
             if (ice != null)
+            {
                 problems.AddRange(ValidateLakeIceDangerMenu.Check(scene));
+                CheckBreakthrough(scene, ice, problems);
+            }
             problems.AddRange(ValidateLakePlayerIceMotionMenu.Check(scene));
             problems.AddRange(ValidateLakeBallSnowLandingMenu.Check(scene));
+            CheckIceParticles(scene, ice, problems);
             if (LakeCourseRouteChecks.Expansion(scene) != null) problems.AddRange(ValidateLakeCourseExpansionMenu.Check(scene));
             if (rig != null)
                 CheckReferences(rig, scene, new[] { "targetCamera", "input", "ball", "shot", "player" }, problems);
@@ -233,6 +237,57 @@ namespace Project3DGP.EditorTools
                     problems.Add(target.GetType().Name + "." + field + " is empty; fill the authored reference.");
                 else if (value is Component component && component.gameObject.scene != scene)
                     problems.Add(target.GetType().Name + "." + field + " points outside L3.");
+            }
+        }
+
+        static void CheckBreakthrough(Scene scene, LakeIceDanger ice, List<string> problems)
+        {
+            var stage = new SerializedObject(ice).FindProperty("breakthrough").objectReferenceValue as LakeBreakthrough;
+            if (stage == null || stage.gameObject.scene != scene || !stage.enabled || stage.gameObject.activeSelf ||
+                stage.gameObject.layer != LayerMask.NameToLayer("Water"))
+            {
+                problems.Add("Lake time-out needs an inactive plunge on the Water layer. Run Lake: Add Time-Out Plunge.");
+                return;
+            }
+            CheckReferences(stage, scene, new[] { "golfer", "hud", "water", "splash" }, problems);
+            var data = new SerializedObject(stage);
+            var slabs = data.FindProperty("slabs");
+            var unique = new HashSet<Transform>();
+            for (var i = 0; i < slabs.arraySize; i++)
+                if (slabs.GetArrayElementAtIndex(i).objectReferenceValue is Transform slab &&
+                    slab.parent == stage.transform && slab.GetComponent<MeshFilter>()?.sharedMesh != null)
+                    unique.Add(slab);
+            if (unique.Count == 0 || unique.Count != slabs.arraySize ||
+                stage.GetComponentsInChildren<Collider>(true).Length != 0)
+                problems.Add("The plunge needs distinct ice meshes with no gameplay colliders.");
+        }
+
+        static void CheckIceParticles(Scene scene, LakeIceDanger ice, List<string> problems)
+        {
+            var snow = LakePlayableSetupMenu.InScene<LakeBallSnow>(scene);
+            if (snow.Count != 1 || ice == null) return;
+            var ball = new SerializedObject(snow[0]);
+            var surfaces = ball.FindProperty("iceSurfaces");
+            var missing = LakePlayerIceMotionMenu.CollectIceSurfaces(scene);
+            for (var i = 0; i < surfaces.arraySize; i++)
+                if (!missing.Remove(surfaces.GetArrayElementAtIndex(i).objectReferenceValue as Collider))
+                    problems.Add($"Review missing, duplicate or unexpected skid surface at index {i}.");
+            if (missing.Count > 0) problems.Add("Missing skid surfaces. Run Lake: Add Ice Particles.");
+            var skid = ball.FindProperty("skidTrail").objectReferenceValue as ParticleSystem;
+            var chips = new SerializedObject(ice).FindProperty("crackChips").objectReferenceValue as ParticleSystem;
+            var puff = ball.FindProperty("impactPuff").objectReferenceValue as ParticleSystem;
+            if (skid == chips || skid == puff || chips == puff)
+                problems.Add("The skid, chips and snow puff need separate particle systems.");
+            foreach (var effect in new[] { skid, chips })
+            {
+                if (effect == null || effect.gameObject.scene != scene || !effect.gameObject.activeInHierarchy ||
+                    effect.main.playOnAwake || effect.main.loop || effect.main.useUnscaledTime || effect.emission.enabled ||
+                    effect.main.simulationSpace != ParticleSystemSimulationSpace.World ||
+                    effect.main.stopAction != ParticleSystemStopAction.None ||
+                    !effect.TryGetComponent<ParticleSystemRenderer>(out var renderer) || !renderer.enabled || renderer.sharedMaterial == null ||
+                    renderer.renderMode == ParticleSystemRenderMode.None ||
+                    renderer.renderMode == ParticleSystemRenderMode.Mesh && renderer.mesh == null)
+                    problems.Add("Skid and chips need active, manual world-space emitters with materials and scaled time. Run Lake: Add Ice Particles.");
             }
         }
 

@@ -15,20 +15,19 @@
 
 ## 0. Headline (2026-12-26)
 
-**All three levels are built and merged.** L3 Frozen Lake (#176) has 647 GameObjects + 37 prefab instances, ice / snow / granite textures, a rescue switch → cup → exit goal chain, a running danger timer (180 s) with spreading cracks, slippery patches and a collapsing walkway, explore mode + camera rig, `LevelManager`, HUD and 3 particle effects.
+**All three levels are built and merged.** L3 Frozen Lake (#176) launched with ice / snow / granite textures, a rescue switch → cup → exit goal chain, a running danger timer (180 s) with spreading cracks, slippery patches and a collapsing walkway, explore mode + camera rig, `LevelManager`, HUD and three initial particle effects.
 
-Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 sounds + music** (#179).
+Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 sounds + music** (#179). The ball skid and fracture chips (#41) bring L3 to five distinct effects.
 
 **What is still missing (all Pongpat's issues):**
-1. **2 more particle effects** (3 of 5, #41): the only core item with a clear gap.
-2. **Score is always 0** (#43): `ScoreKeeper.BuildResult` returns `score: 0`, so the Ending shows "0 points" on every line. Not a Form B item, but everyone sees it in the demo.
-3. **Save/load** (#44): no save component on `GameSession`, so *Continue* and *Save* are disabled. Item 7 has 6 misc items without it.
-4. **L3 lighting and scene effects** (#76): one sun, no fog, no post-processing, default skybox. Enhancement points only.
-5. **Rescue sequence** in the Ending (#50): today a victory pose with the princess and the totals.
+1. **Score is always 0** (#43): `ScoreKeeper.BuildResult` returns `score: 0`, so the Ending shows "0 points" on every line. Not a Form B item, but everyone sees it in the demo.
+2. **Save/load** (#44): no save component on `GameSession`, so *Continue* and *Save* are disabled. Item 7 has 6 misc items without it.
+3. **L3 lighting and scene effects** (#76): one sun, no fog, no post-processing, default skybox. Enhancement points only.
+4. **Rescue sequence** in the Ending (#50): today a victory pose with the princess and the totals.
 
 Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "totally different" monsters. In the demo, show what only the ice golem does: it guards the switch and turns away when the switch is hit.
 
-| | Dec 15 (L2 merged) | Today (L3 with golem and sounds) | With 2 more L3 particle effects |
+| | Dec 15 (L2 merged) | Before #41 (golem and sounds) | With all five L3 effects (#41) |
 |---|---|---|---|
 | Core items (12 × 6 = 72) | ~60–63 | ~68–69 | ~70–72 |
 | Missing-level penalty | −30 | **0** | 0 |
@@ -41,7 +40,7 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 |---|---|---|---|---|
 | L1 Sunny Garden | Henry | Built: 539 GameObjects + 903 prefab instances, textured, lit, FX, sounds, cat NPC | Sir Grumblepaws (cat) | ✅ |
 | L2 Windy Desert | Bahadir | Built (#171): 532 GameObjects + 360 prefab instances, Kenney models, wind, key + gate, golem, danger timer + sandstorm, FX, sounds, explore mode | **Sand golem** (Tripo3D + Mixamo, patrols and kicks the ball), replaces the planned scarabs. L2 also reuses the L1 cat as the time-up threat | ✅ |
-| L3 Frozen Lake | Pongpat | Built (#176, #178, #179): 647 GameObjects + 37 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, switch → golem turns → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
+| L3 Frozen Lake | Pongpat | Built (#176, #178, #179, #41): 663 GameObjects + 38 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, switch → golem turns → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
 
 ## 2. Core items (6 pts each for above average)
 
@@ -51,15 +50,15 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 |---|---|---|---|---|---|
 | 1 | Program source (team LOC) | 800+ | ~39,900 code lines of our own C# (§3) | **6** | ☐ |
 | 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) | ☐ |
-| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3 ✅ (647 + 37) | **6** | ☐ |
-| 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 3 (L3: snowfall, ice gusts, snow-landing puff) ❌ needs 2 more | **4** | ☐ |
+| 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3 ✅ (663 + 38) | **6** | ☐ |
+| 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 5 (L3). | **6** | ☐ |
 | 5 | Sound effects | ≥ 4 **per member** | Henry ~18 shared and Garden cues. Bahadir 4 (wind, door, golem notice and kick). Pongpat 4 (ice fracture, snow catch, lever chime and patrol restart). Music excluded. | **6** | ☐ |
 | 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; a few plain-colour pieces left (cup, flag, bank marker, tower window) | **4–5** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
 | 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels), Ice golem (7) ✅ and Rescue puzzle (4) ✅ in L3; Shot (2) ❌. See `fsm-draft.md` | **6** (7 FSMs) | ☐ |
 | 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown. Ice golem (L3): patrol, notice, chase, kick, turn away when the switch is hit, 8 s distraction | **6** | ☐ |
-| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. L3: slippery ice walking (slide and slow braking), snow catches the ball, rescue switch (lever) turns the golem away and unlocks the cup, Critical ice patches lose their grip, walkway collapses at time up | **6** | ☐ |
+| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. L3: slippery ice walking (slide and slow braking), snow catches the ball, rescue switch (lever) turns the golem away and unlocks the cup, Critical ice patches lose their grip, ice breaks beneath the hamster at time up | **6** | ☐ |
 | 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: WASD walk, Shift sprint, Space jump, V camera view, Q leave the shot (all levels), 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
 | 13 | Others: **golf shot system** (game) | — | Accepted in #84 (PO 2026-12-08): cycling power meter + accuracy cone + club profiles (Standard / Sledgehammer / Mysterious: range, accuracy, swing style) + unlockable shot skills (`ShotController.cs`, `ClubProfile`) | ☐ | ☐ |
 | 14 | Others: **quality deliverable: Scrum process + automated tests** (group) | — | Scrum: 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (79 closed), 81 merged pull requests (☐ not all were reviewed, e.g. #176, #178, #179; word this carefully), 20 ADRs, 97 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Tests: 62 test files with 278 Unity Test Framework tests (177 `[Test]`, 101 `[UnityTest]`; Edit and Play mode) for the shot model, danger timer, level flow, session/XP, save/load, the L2 key/door/wind/sandstorm, the L3 course/ice/snow/golem/audio and the mini-exercises (`Assets/_Project/Tests/`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
@@ -68,13 +67,13 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 
 Copy the items, with counts, into Form B:
 - **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Steady Paws skill (Lv 3), Mysterious wand (Lv 4), Eagle Eye skill (Lv 5).
-- **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks. **(Pongpat, 3):** snowfall, ice gusts, snow-landing puff.
+- **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks. **Pongpat (5)** — snowfall, ice gusts, ball skid, snow impact and fracture chips.
 - **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick. **(Pongpat, 4):** first ice fracture, snow catch, rescue switch chime, golem resuming patrol. Frozen Lake also plays Ice Cavern Loop.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
 - **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4), ice golem (7), rescue puzzle (4).
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem):** patrol, detect, chase, kick, cooldown. **(ice golem):** patrol, notice, chase, kick, turn away, stay distracted.
-- **Environment interaction (5 in L1, +6 in L2, +5 in L3):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup; L3: slippery ice walking, snow catches the ball, rescue switch unlocks the cup, Critical ice patches, collapsing walkway.
+- **Environment interaction (5 in L1, +6 in L2, +5 in L3):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup; L3: slippery ice walking, snow catches the ball, rescue switch unlocks the cup, Critical ice patches, time-out plunge.
 - **Control:** mouse + keyboard.
 - **Others (game):** golf shot system: power meter, accuracy cone, 3 club profiles, shot skills.
 - **Others (group):** quality deliverable: Scrum process (10 weekly sprints, project board, 97 issues, 81 merged PRs, 20 ADRs) + 278 automated tests (Edit and Play mode).
@@ -86,7 +85,7 @@ Copy the items, with counts, into Form B:
 | Merged to `main` | ✅ | ✅ #171 | ✅ #176 |
 | Level scene playable | ✅ | ✅ shots, explore mode, danger timer, cup | ⚠️ yes by automated tests; full human playthrough pending |
 | ≥ 100 objects, textured | ✅ | ✅ (#75) | ✅ (#176; #76 still open) |
-| Particles ≥ 5 | ✅ 6 | ✅ 7 | ⚠️ 3 of 5 (#41) |
+| Particles ≥ 5 | ✅ 6 | ✅ 7 | ✅ 5 (#41) |
 | Sounds ≥ 4 | ✅ | ✅ 4 | ✅ 4 (#73) |
 | Monster (different per level) | ✅ cat | ✅ sand golem | ✅ ice golem (#26) ⚠️ also a golem that kicks the ball |
 | FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ✅ ice golem (7) + rescue puzzle (4) + danger timer (4) + level flow (4) |
@@ -114,11 +113,13 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is L3's rescue s
 | 12 | `FX_KeyBurst` | L2 | The hamster collects the key | Bahadir | ☐ |
 | 13 | `FX_ButtonHit` (+ `Puff`) | L2 | The ball hits the banner's bonus button | Bahadir | ☐ |
 | — | L2 also reuses `FX_Confetti` (cup) and `FX_CatZzz` (cat); the sandstorm is fog + a screen overlay, not particles | L2 | | | |
-| 14 | `FX_LakeSnowfall` (×2) | L3 | Always on over both basins | Pongpat | ☐ |
-| 15 | `FX_LakeIceGusts` (×2) | L3 | A low gust every 12 s | Pongpat | ☐ |
-| 16 | `FX_SnowImpact` | L3 | The ball lands on or rolls onto snow (`LakeBallSnow`) | Pongpat | ☐ |
-| — | The growing ice cracks are line renderers with a reveal shader, not particles | L3 | | | |
-| — | L3 needs 2 more, e.g. icy skid, crack burst, confetti at the cup (#41) | L3 | | Pongpat | ❌ |
+| 14 | `FX_LakeSnowfall` (×2) | L3 | Continuous flakes over the two basins | Pongpat | ✅ |
+| 15 | `FX_LakeIceGusts` (×2) | L3 | Two low bursts per 12-second cycle | Pongpat | ✅ |
+| 16 | `FX_IceSkid` | L3 | Fast ball moving along solid ice | Pongpat | ✅ |
+| 17 | `FX_SnowImpact` | L3 | Once per catch on solid snow | Pongpat | ✅ |
+| 18 | `FX_CrackChips` | L3 | Advancing tips of the danger-driven fractures | Pongpat | ✅ |
+
+The two basins share the same weather effects. Only the chips count toward the total for the cracks. The crack lines use a reveal shader. The plunge reuses the Garden splash from item 2.
 
 ### 2.5 Sound inventory (for report §11)
 
@@ -191,7 +192,7 @@ From `tools/loc-by-author.sh` (#82) at `558c720` (`main`, 2026-12-25). **Code li
 ## 6. Open questions (mark on paper)
 
 1. ✅ Group ID = 4.
-2. ✅ L2 merged (#171) with danger timer, 7 particles and 4 sounds. ✅ L3 merged (#176). ✅ Ice golem (#178) and 4 sounds (#179). ☐ Pongpat: 2 more particle effects (#41).
+2. ✅ L2 merged (#171) with danger timer, 7 particles and 4 sounds. ✅ L3 merged (#176). ✅ Ice golem (#178) and 4 sounds (#179). ✅ Pongpat has five Lake effects (#41).
 3. ☐ What LOC counts for the individual bonus (Editor tools, tests)?
 4. ☐ Do AI-generated base models that we rigged and animated count as "artwork made by us"?
 5. ✅ Real skills picked and built (#158): Steady Paws, Eagle Eye.

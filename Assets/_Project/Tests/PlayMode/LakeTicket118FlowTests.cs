@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using Project3DGP.Core.Gauges;
+using Project3DGP.Game.Cameras;
 using Project3DGP.Game.Controls;
 using Project3DGP.Game.Danger;
 using Project3DGP.Game.Levels.Lake;
@@ -215,7 +216,7 @@ namespace Project3DGP.Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator SavedLake_DangerSpreadsHighlightsDropsOnCameraAndReloadsOnRetry()
+        public IEnumerator SavedLake_DangerSpreadsPlungesThroughIceAndReloadsOnRetry()
         {
             yield return StartLake();
             var manager = InScene<LevelManager>(_lake).Single();
@@ -247,26 +248,49 @@ namespace Project3DGP.Game.Tests
             Assert.That(patches.All(c => c.sharedMaterial.dynamicFriction == 0f), Is.True);
             Assert.That(deck.enabled, Is.True);
 
+            var plunge = InScene<LakeBreakthrough>(_lake).Single();
+            Assert.That(plunge.gameObject.activeSelf, Is.False);
+            var slab = plunge.transform.Find("Slab_00");
+            var startAngle = slab.localRotation;
+            var mask = camera.cullingMask;
+            var feet = manager.Avatar.transform.position;
+            var hud = InScene<HudView>(_lake).Single().GetComponentInParent<Canvas>();
+            manager.CameraRig.SetView(CameraView.FirstPerson);
             // The time-up sequence runs on the realtime clock, independently of captureDeltaTime.
             GodKeys.TimeUp();
             yield return new WaitForSecondsRealtime(0.2f);
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Failed));
             Assert.That(deck.enabled, Is.False);
             Assert.That(deck.transform.position, Is.EqualTo(home));
-            var offset = home - camera.transform.position;
-            Assert.That(Vector3.Angle(camera.transform.forward, offset), Is.LessThan(1f));
-            Assert.That(Physics.Raycast(camera.transform.position, offset.normalized, offset.magnitude,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.False, "The deck is obscured.");
+            Assert.That(plunge.gameObject.activeInHierarchy, Is.True);
+            Assert.That(plunge.transform.position, Is.EqualTo(feet));
+            Assert.That(hud.enabled, Is.False);
+            Assert.That(camera.cullingMask, Is.EqualTo(1 << plunge.gameObject.layer));
+            var offset = feet + Vector3.up * 0.6f - camera.transform.position;
+            Assert.That(Vector3.Angle(camera.transform.forward, offset), Is.LessThan(2f));
+            Assert.That(manager.Avatar.GetComponentsInChildren<Renderer>().Any(r =>
+                r.gameObject.layer == plunge.gameObject.layer && r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly), Is.True);
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.That(deck.transform.position.y, Is.InRange(home.y - 1.95f, home.y - 0.05f));
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.That(deck.transform.position, Is.EqualTo(home + Vector3.down * 2f));
+            Assert.That(Quaternion.Angle(slab.localRotation, startAngle), Is.GreaterThan(30f));
+            yield return new WaitForSecondsRealtime(0.25f);
+            Assert.That(manager.Avatar.transform.position.y, Is.LessThan(feet.y - 0.9f));
+            Assert.That(plunge.GetComponentInChildren<ParticleSystem>().particleCount, Is.Positive);
+            Assert.That(InScene<LevelMenus>(_lake).Single().IsTimeUpOpen, Is.False);
+            yield return new WaitForSecondsRealtime(1.65f);
+            Assert.That(InScene<LevelMenus>(_lake).Single().IsTimeUpOpen, Is.True);
+            Assert.That(manager.Avatar.transform.position.y, Is.LessThan(feet.y - 2f));
 
             var previousLake = _lake;
             manager.Retry();
             yield return Until(() => _lake != previousLake && _lake.isLoaded, 8f, "Retry did not reload L3.");
             yield return null;
             Assert.That(InScene<LakeIceDanger>(_lake).Single().State, Is.EqualTo(DangerState.Normal));
+            Assert.That(InScene<LakeBreakthrough>(_lake).Single().gameObject.activeSelf, Is.False);
+            Assert.That(InScene<Camera>(_lake).Single(c => c.CompareTag("MainCamera")).cullingMask, Is.EqualTo(mask));
+            Assert.That(InScene<HudView>(_lake).Single().GetComponentInParent<Canvas>().enabled, Is.True);
             Assert.That(InScene<LevelManager>(_lake).Single().Danger.RemainingSeconds, Is.InRange(179f, 180f));
             var reset = InScene<Collider>(_lake).Single(c => c.name == "CollapsingDeck");
             Assert.That(reset.enabled, Is.True);
@@ -290,6 +314,7 @@ namespace Project3DGP.Game.Tests
             manager.Ball.transform.position = start + Vector3.up * 0.1f;
             manager.DangerManager.Tick(manager.Danger.RemainingSeconds - 5f);
             Assert.That(manager.Danger.State, Is.EqualTo(DangerState.Critical));
+            Assert.That(InScene<LakeBreakthrough>(_lake).Single().gameObject.activeSelf, Is.False);
             manager.DangerManager.ApplyShot(default);
             Assert.That(manager.Danger.RemainingSeconds, Is.Zero);
             var aim = cup.transform.position - start;

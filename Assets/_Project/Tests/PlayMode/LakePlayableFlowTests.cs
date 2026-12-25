@@ -92,6 +92,73 @@ namespace Project3DGP.Game.Tests
             Assert.That(landing.CatchCount, Is.EqualTo(1));
             yield return new WaitForFixedUpdate();
             Assert.That(PlayingNear(hit.point), Is.EqualTo(1));
+            Assert.That(Effect("FX_SnowImpact").particleCount, Is.Positive);
+            Assert.That(Effect("FX_IceSkid").particleCount, Is.Zero);
+        }
+
+        ParticleSystem Effect(string name) => InScene<ParticleSystem>().Single(p => p.name == name);
+
+        [UnityTest]
+        public IEnumerator SavedLake_SkidRequiresFastGroundContactAndFadesAfterRest()
+        {
+            var ball = InScene<LevelManager>().Single().Ball;
+            var body = ball.GetComponent<Rigidbody>();
+            var skid = Effect("FX_IceSkid");
+            var radius = ball.GetComponent<SphereCollider>().bounds.extents.y;
+            PlaceRestingBall(body, new Vector3(0f, radius, 3f));
+            ball.Hit(new Vector3(4f, 3f, 0f));
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.That(skid.particleCount, Is.Zero, "A lofted shot must leave the ice cleanly.");
+            var deadline = Time.time + 1.5f;
+            while (skid.particleCount == 0 && Time.time < deadline) yield return null;
+            Assert.That(skid.particleCount, Is.Positive, "The landing should turn into a skid.");
+            var streaks = new ParticleSystem.Particle[skid.main.maxParticles];
+            var count = skid.GetParticles(streaks);
+            Assert.That(streaks.Take(count).All(p => p.position.y < 0.1f && p.velocity.x < 0f), Is.True);
+            ball.ResetToLastValid();
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(skid.particleCount, Is.Zero);
+            PlaceRestingBall(body, new Vector3(0f, radius, 3f));
+            ball.Hit(Vector3.forward * 0.4f);
+            yield return new WaitForFixedUpdate();
+            Assert.That(skid.particleCount, Is.Zero, "Slow rolling should not spray ice.");
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_ChipsTrackOpeningVerticesAndResetWithDanger()
+        {
+            var danger = InScene<LevelManager>().Single().DangerManager;
+            var ice = InScene<LakeIceDanger>().Single();
+            var tee = InScene<LineRenderer>().Single(line => line.name == "Tee_Spine");
+            var chips = Effect("FX_CrackChips");
+            Assert.That(chips.particleCount, Is.Zero);
+            danger.Begin();
+            danger.Tick(10.05f); // Sample the first vertex before the tip advances to the next one.
+            ice.Tick(0.02f);
+            var origin = tee.transform.TransformPoint(tee.GetPosition(0));
+            Assert.That(Vector3.Distance(chips.transform.position, origin), Is.LessThan(0.01f));
+            var count = chips.particleCount;
+            Assert.That(count, Is.Positive);
+            danger.Pause();
+            ice.Tick(1f);
+            Assert.That(chips.particleCount, Is.EqualTo(count));
+            Time.timeScale = 0f;
+            yield return null;
+            yield return null;
+            Assert.That(chips.particleCount, Is.EqualTo(count));
+            Time.timeScale = 1f;
+            danger.Resume();
+            danger.Tick(3f);
+            ice.Tick(1f);
+            Assert.That(Vector3.Distance(chips.transform.position, origin), Is.GreaterThan(0.8f));
+            danger.ResetDanger();
+            ice.Tick(0.02f);
+            Assert.That(chips.particleCount, Is.Zero);
+            danger.Begin();
+            danger.Tick(11f);
+            ice.Tick(0.02f);
+            Assert.That(chips.particleCount, Is.Positive);
         }
 
         int PlayingNear(Vector3 position) => InScene<GameplaySounds>().Single().GetComponentsInChildren<AudioSource>()

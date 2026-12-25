@@ -89,8 +89,10 @@ namespace Project3DGP.EditorTools
                 Run("Level/Lake: Apply Granite Textures");
                 Run("Level/Lake: Add Player Ice Physics");
                 Run("Level/Lake: Add Ball Snow Landing");
+                Run("Level/Lake: Add Ice Particles");
                 Run("Level/Lake: Add Snow and Ice Wind");
                 Run("Level/Add HUD and Menus");
+                Run("Level/Lake: Add Time-Out Plunge");
                 Run("Level/Lake: Set Up Audio");
                 if (LakeCourseRouteChecks.Expansion(scene) != null) LakeCourseExpansionIntegration.Apply(scene);
                 completed = true;

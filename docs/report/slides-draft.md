@@ -46,14 +46,14 @@
 |---|---|---|---|
 | 15 | L2 Windy Desert | **[PLACEHOLDER video + 2 images + layout]** (capture from the merged scene) | Wind on the flying ball, tumbleweeds, hot plate → key → gate, sand golem, banner bonus, sandstorm, cup |
 | 16 | Sound effects | Video from `SC_Sounds` + gameplay clips + table | Every sound with its trigger: list below ("Slide 16") |
-| 17 | Particle systems | Video from `SC_Particles` | Required as video: list below ("Slide 17") |
+| 17 | Particle systems | Video from `SC_Particles` and the Frozen Lake reel | Required as video: list below ("Slide 17") |
 | 18 | Technique: camera rig / explore mode / environment zones | **[PLACEHOLDER]** clip from L2 | Camera views (V), walk to the ball, zones via `IEnvironmentTarget`, golem FSM, danger-driven sandstorm |
 
 **Block C: Pongpat (~4–5 min)**
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
-| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away, cup unlocks) → two doglegs with snow traps → cup → Ending; ice walking, spreading cracks, slippery patches, collapsing walkway. Layout: `docs/images/lake-expanded-course-plan.svg` |
+| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away, cup unlocks) → two doglegs with snow traps → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
 | 20 | Techniques overview (≥ 3) | One screenshot each | Shot model, danger timer + level flow, explore camera, environment zones, ice walking + growing fractures |
 | 21 | One technique with source code | Code snippet + GIF | ☐ pick one (e.g. `ShotController`) |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |
@@ -65,7 +65,7 @@
 
 ## Slide 16 and 17 lists: sounds and particles (copy to the slides)
 
-Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. L2 items are from Bahadir's merged level (#171, ☐ Bahadir: check the wording); L3 particles are from #176 (☐ Pongpat: check the wording); L3 sounds are from #179.
+Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. L2 items are from Bahadir's merged level (#171, ☐ Bahadir: check the wording); L3 particles are from #176 and #41; L3 sounds are from #179.
 
 **Sound Effects**
 - Club swing: shot with the standard club
@@ -112,10 +112,13 @@ Record these four cues in L3. Keep the switch and golem in view for the last two
 - Key shine: glitter around the floating key
 - Key burst: the hamster collects the key
 - Button sparks: ball hits the banner's bonus button
-- Snowfall: soft flakes over the whole lake (Frozen Lake)
-- Ice gusts: low icy wind every 12 seconds (Frozen Lake)
-- Snow puff: ball lands on snow and stops (Frozen Lake)
-- **[L3]** ☐ needs 2 more (#41)
+- **Frozen Lake** — Snowfall drifts across the course.
+- **Frozen Lake** — Low ice gusts sweep across the surface.
+- **Frozen Lake** — The moving ball leaves twin skid marks on ice.
+- **Frozen Lake** — Snow sprays up once as the ball stops.
+- **Frozen Lake** — Blue and white chips break away as each fissure opens.
+
+Use the 16-second `Frozen-Lake.mp4` capture from L3 for slide 17. The five shots start at 0, 3, 6, 9 and 12 seconds in the order above. Gusts and snow impact play at one-third speed and the skid at half speed. The footage uses close-up cameras and the saved level’s emitters.
 
 ## Recording scenes (Magic > Showcase, `Assets/_Project/Scenes/Showcase/`, not in the build)
 
