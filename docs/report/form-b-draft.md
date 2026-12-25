@@ -40,7 +40,7 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 |---|---|---|---|---|
 | L1 Sunny Garden | Henry | Built: 539 GameObjects + 903 prefab instances, textured, lit, FX, sounds, cat NPC | Sir Grumblepaws (cat) | ✅ |
 | L2 Windy Desert | Bahadir | Built (#171): 532 GameObjects + 360 prefab instances, Kenney models, wind, key + gate, golem, danger timer + sandstorm, FX, sounds, explore mode | **Sand golem** (Tripo3D + Mixamo, patrols and kicks the ball), replaces the planned scarabs. L2 also reuses the L1 cat as the time-up threat | ✅ |
-| L3 Frozen Lake | Pongpat | Built (#176, #178, #179, #41): 663 GameObjects + 38 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, switch → golem turns → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
+| L3 Frozen Lake | Pongpat | Built (#176, #178, #179, #41, #35): 664 GameObjects + 39 prefab instances, ~80 × 110 m course with two doglegs, textured ice / snow / granite, rescue switch → golem turns → east switch → cup → exit, danger timer + ice escalation, weather, sounds + music, explore mode, `LevelManager`. Full playthrough and Windows check pending | **Ice golem** (Tripo3D + Mixamo, own model): guards the switch, chases and kicks the ball, turns away when the switch is hit. ⚠️ Same creature type and kick as L2 | ✅ |
 
 ## 2. Core items (6 pts each for above average)
 
@@ -56,9 +56,9 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 | 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; a few plain-colour pieces left (cup, flag, bank marker, tower window) | **4–5** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
-| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels), Ice golem (7) ✅ and Rescue puzzle (4) ✅ in L3; Shot (2) ❌. See `fsm-draft.md` | **6** (7 FSMs) | ☐ |
+| 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels), Ice golem (7) ✅ and Rescue puzzle (5) ✅ in L3; Shot (2) ❌. See `fsm-draft.md` | **6** (7 FSMs) | ☐ |
 | 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown. Ice golem (L3): patrol, notice, chase, kick, turn away when the switch is hit, 8 s distraction | **6** | ☐ |
-| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. L3: slippery ice walking (slide and slow braking), snow catches the ball, rescue switch (lever) turns the golem away and unlocks the cup, Critical ice patches lose their grip, ice breaks beneath the hamster at time up | **6** | ☐ |
+| 11 | Environment interaction | ≥ 5 different ways | L1: pond / out of bounds (ball returns), splash trap (bonus + level up), XP seed pickups, cup (goal order), gate portal (opens, walk-through). L2: wind on the flying ball, hot plate launches the hamster, key pickup opens the gate, rolling tumbleweeds, banner button bonus, ball sinks into the cup. L3: slippery ice walking (slide and slow braking), snow catches the ball, paired switches turn the golem away then unlock the cup, Critical ice patches lose their grip, ice breaks beneath the hamster at time up | **6** | ☐ |
 | 12 | Game/character control | Mouse + keyboard | Mouse: shoot, orbit, wheel = club. Keyboard: WASD walk, Shift sprint, Space jump, V camera view, Q leave the shot (all levels), 1/2/3 clubs, Esc pause, R retry, `-`/`=` minimap zoom | **6** | ☐ |
 | 13 | Others: **golf shot system** (game) | — | Accepted in #84 (PO 2026-12-08): cycling power meter + accuracy cone + club profiles (Standard / Sledgehammer / Mysterious: range, accuracy, swing style) + unlockable shot skills (`ShotController.cs`, `ClubProfile`) | ☐ | ☐ |
 | 14 | Others: **quality deliverable: Scrum process + automated tests** (group) | — | Scrum: 10 one-week sprints as GitHub milestones (Sprint 0 → Sprint 9 Final Demo), GitHub Project #2 board (Todo / In Progress / Done), 97 backlog issues (79 closed), 81 merged pull requests (☐ not all were reviewed, e.g. #176, #178, #179; word this carefully), 20 ADRs, 97 prompt logs; humans as Product Owner, AI agents as Scrum Master (`docs/scrum/process.md`). Tests: 62 test files with 278 Unity Test Framework tests (177 `[Test]`, 101 `[UnityTest]`; Edit and Play mode) for the shot model, danger timer, level flow, session/XP, save/load, the L2 key/door/wind/sandstorm, the L3 course/ice/snow/golem/audio and the mini-exercises (`Assets/_Project/Tests/`). Gap: sprint records only for Sprints 0–1 (`docs/scrum/sprints/`) | ☐ | ☐ |
@@ -71,9 +71,9 @@ Copy the items, with counts, into Form B:
 - **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick. **(Pongpat, 4):** first ice fracture, snow catch, rescue switch chime, golem resuming patrol. Frozen Lake also plays Ice Cavern Loop.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
-- **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4), ice golem (7), rescue puzzle (4).
+- **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4), ice golem (7), rescue puzzle (5).
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem):** patrol, detect, chase, kick, cooldown. **(ice golem):** patrol, notice, chase, kick, turn away, stay distracted.
-- **Environment interaction (5 in L1, +6 in L2, +5 in L3):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup; L3: slippery ice walking, snow catches the ball, rescue switch unlocks the cup, Critical ice patches, time-out plunge.
+- **Environment interaction (5 in L1, +6 in L2, +5 in L3):** pond, splash trap, XP seeds, cup, gate portal; L2: wind on the ball, hot-plate launch, key → gate, rolling tumbleweeds, banner bonus button, ball sinks into the cup; L3: slippery ice walking, snow catches the ball, chained switches unlock the cup, Critical ice patches, time-out plunge.
 - **Control:** mouse + keyboard.
 - **Others (game):** golf shot system: power meter, accuracy cone, 3 club profiles, shot skills.
 - **Others (group):** quality deliverable: Scrum process (10 weekly sprints, project board, 97 issues, 81 merged PRs, 20 ADRs) + 278 automated tests (Edit and Play mode).
@@ -88,7 +88,7 @@ Copy the items, with counts, into Form B:
 | Particles ≥ 5 | ✅ 6 | ✅ 7 | ✅ 5 (#41) |
 | Sounds ≥ 4 | ✅ | ✅ 4 | ✅ 4 (#73) |
 | Monster (different per level) | ✅ cat | ✅ sand golem | ✅ ice golem (#26) ⚠️ also a golem that kicks the ball |
-| FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ✅ ice golem (7) + rescue puzzle (4) + danger timer (4) + level flow (4) |
+| FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ✅ ice golem (7) + rescue puzzle (5) + danger timer (4) + level flow (4) |
 | NPC skills | 5 (cat) | ✅ 5 (golem) | ✅ 6 (ice golem) |
 | Lighting ≥ 3 / level | ✅ | ✅ 3 (sun, key light, flickering hot-plate light) | ❌ 1 (sun; the second light only lights the UI character stage ☐ Pongpat) |
 | `LevelManager` in the scene | ✅ (#174) | ✅ | ✅ (#176) |
@@ -144,7 +144,7 @@ The two basins share the same weather effects. Only the chips count toward the t
 | — | Fanfare (reused) | L2 | The ball sinks into the cup (`DesertHoleFinish`) | Bahadir |
 | 23 | Ice fracture | L3 | First fissure starts spreading near the tee | Pongpat |
 | 24 | Snow catch | L3 | Snow arrests a landing or roll-in | Pongpat |
-| 25 | Rescue chime | L3 | First hit on the rescue switch | Pongpat |
+| 25 | Rescue chime | L3 | First accepted hit on each lever | Pongpat |
 | 26 | Patrol restart | L3 | The golem resumes patrol after eight seconds of distraction | Pongpat |
 | M5 | Ice Cavern Loop (Sirkoto51) | L3 | Scene start | Pongpat |
 

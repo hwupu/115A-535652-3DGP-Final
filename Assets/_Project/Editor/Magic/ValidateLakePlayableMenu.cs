@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Project3DGP.Core.Cameras;
 using Project3DGP.Core.Movement;
 using Project3DGP.Game.Cameras;
 using Project3DGP.Game.Effects;
@@ -29,7 +30,7 @@ namespace Project3DGP.EditorTools
             if (problems.Count > 0)
                 Debug.LogWarning("[Magic] Lake playable level: " + problems.Count + " issue(s). No scene data changed.\n- " + string.Join("\n- ", problems));
             else
-                MagicMenuUtil.Log("Lake playable level: structural checks OK. Test the complete bank/switch/cup/exit route, " +
+                MagicMenuUtil.Log("Lake playable level: structural checks OK. Test the bank, both switches, cup and exit, " +
                                   "pause, failed ice collapse and Retry before accepting the level.");
         }
 
@@ -89,9 +90,10 @@ namespace Project3DGP.EditorTools
                     if (!goal.isActiveAndEnabled)
                         problems.Add("Inactive goal " + goal.name + " would prevent completion.");
                 }
-                if (goals.Length < 2 || cups != 1)
-                    problems.Add("Lake needs the rescue-switch goal and exactly one final Cup in LevelGoals.");
+                if (goals.Length != 4 || cups != 1)
+                    problems.Add("Lake needs two levers, the golem turn and one final Cup in LevelGoals.");
             }
+            CheckSwitches(scene, rescue, cup, problems);
 
             var exits = LakePlayableSetupMenu.InScene<LevelExit>(scene);
             if (cup != null && exits.Count == 1)
@@ -109,6 +111,30 @@ namespace Project3DGP.EditorTools
                     problems.Add("Enable " + path + " in Build Settings so Retry/Ending can load.");
             }
             return problems;
+        }
+
+        static void CheckSwitches(Scene scene, BallHitTarget rescue, Cup cup, List<string> problems)
+        {
+            var puzzle = Unique<LakeRescuePuzzle>(scene, problems);
+            var guardian = Unique<LakeIceGolem>(scene, problems);
+            var east = LevelSkeleton.Find(scene, LakeEastSwitchMenu.SwitchPath)?.GetComponent<BallHitTarget>();
+            if (east == null || puzzle == null || rescue == null || puzzle.gameObject != rescue.gameObject)
+            {
+                problems.Add("Check RescueSwitch and run Magic > Level > Lake: Add East Switch.");
+                return;
+            }
+            var data = new SerializedObject(puzzle);
+            if (data.FindProperty("eastSwitch").objectReferenceValue != east ||
+                data.FindProperty("cup").objectReferenceValue != cup || guardian == null ||
+                new SerializedObject(guardian).FindProperty("puzzle").objectReferenceValue != puzzle)
+                problems.Add("Check the ice golem, RescueSwitch, EastSwitch and Cup links.");
+            CheckReferences(puzzle, scene, new[] { "hints" }, problems);
+            if (east.GetComponentInChildren<MinimapIcon>(true) == null ||
+                !LakeCourseRouteChecks.Supported(scene, east.transform.position, 0.5f))
+                problems.Add("EastSwitch needs a minimap marker and supported ice.");
+            foreach (var lever in new[] { rescue, east })
+                if (!lever.TryGetComponent<Collider>(out var collider) || !collider.enabled)
+                    problems.Add(lever.name + " needs an enabled ball collider.");
         }
 
         static void CheckLandscapeRoutes(Scene scene, BallHitTarget rescue, Cup cup, LevelExit exit, List<string> problems)

@@ -34,7 +34,8 @@ namespace Project3DGP.Game.Tests
         GameSession _session;
         GameObject _guard;
         GolfInput _input;
-        InputActionAsset _originalActions, _testActions;
+        InputActionAsset _originalActions, _testActions, _uiActions;
+        UnityEngine.InputSystem.Utilities.ReadOnlyArray<InputDevice>? _previousDevices;
         bool _gameplay;
         float _capture, _scale;
         Random.State _random;
@@ -60,6 +61,12 @@ namespace Project3DGP.Game.Tests
             _originalActions = (InputActionAsset)new SerializedObject(_input).FindProperty("actions").objectReferenceValue;
             _testActions = InputActionAsset.FromJson(_originalActions.ToJson());
             _input.SetActions(_testActions);
+            // The scene EventSystems reuse the package UI asset. Rebind it too so a previous
+            // scene's native device indices never enter the isolated InputTestFixture.
+            _uiActions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/PlayerInput/DefaultInputActions.inputactions");
+            _previousDevices = _uiActions.devices;
+            _uiActions.devices = new InputDevice[] { _keyboard, _mouse };
             Time.timeScale = 1f;
             Time.captureDeltaTime = Time.fixedDeltaTime;
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -82,6 +89,7 @@ namespace Project3DGP.Game.Tests
             }
             if (_session != null) Object.Destroy(_session.gameObject);
             if (_guard != null) Object.Destroy(_guard);
+            _uiActions.devices = _previousDevices;
             _input.SetActions(_originalActions);
             Object.Destroy(_testActions);
             yield return null;
@@ -115,7 +123,7 @@ namespace Project3DGP.Game.Tests
             Assert.That(GameSession.Instance, Is.SameAs(_session));
             var results = _session.Data.RunResults;
             Assert.That(results.Select(r => r.LevelId), Is.EqualTo(new[] { GameScenes.FirstLevel, "L2_Desert", "L3_Lake" }));
-            Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 3, 3, 2 }));
+            Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 3, 3, 3 }));
         }
 
         IEnumerator StartLevel(string name)
@@ -210,8 +218,19 @@ namespace Project3DGP.Game.Tests
             Assert.That(banked, Is.True, "The ball must hit the bank before the lever.");
             Assert.That(puzzle.State, Is.EqualTo(RescueState.Turning));
             Assert.That(_cup.Accepting, Is.False);
-            yield return Until(() => _cup.Accepting, 2f, "The guardian's turn did not release the cup.");
+            var east = Objects<BallHitTarget>().Single(t => t.name == "EastSwitch");
+            Assert.That(east.Accepting, Is.False);
+            yield return Until(() => east.Accepting, 2f, "The guardian's turn did not arm the east lever.");
             Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
+            Assert.That(puzzle.State, Is.EqualTo(RescueState.EastSwitchReady));
+            Assert.That(_cup.Accepting, Is.False);
+            yield return WaitForRest();
+
+            // Use a Standard shot through the east dogleg opening, from the south side of its wall.
+            PlaceBall(new Vector3(12f, 0.1f, 50f));
+            Shoot(YawTo(east.transform.position), 0.5f);
+            yield return Until(() => east.IsMet, 5f, "The shot through the east gap missed the second lever.");
+            Assert.That(_cup.Accepting, Is.True);
             Assert.That(puzzle.State, Is.EqualTo(RescueState.CupUnlocked));
             yield return WaitForRest();
         }

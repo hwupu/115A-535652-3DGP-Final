@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using Project3DGP.Core.Cameras;
+using Project3DGP.Core.UI;
 using Project3DGP.Game.Effects;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
@@ -165,7 +167,29 @@ namespace Project3DGP.Game.Tests
             .Count(voice => voice.isPlaying && Vector3.Distance(voice.transform.position, position) < 0.1f);
 
         [UnityTest]
-        public IEnumerator SavedLake_StartsWithMenusAndExplore_AndRescueThenCupOpensTheExit()
+        public IEnumerator SavedLake_EarlyEastHitCannotSkipTheBankPuzzle()
+        {
+            var manager = InScene<LevelManager>().Single();
+            var east = InScene<BallHitTarget>().Single(t => t.name == "EastSwitch");
+            var touched = false;
+            manager.Ball.Collided += hit => touched |= hit.collider.gameObject == east.gameObject;
+            yield return RollInto(manager.Ball, east);
+            Assert.That(touched, Is.True, "Verify an actual collision before checking rejection.");
+            Assert.That(east.IsMet || east.Accepting, Is.False);
+            Assert.That(manager.Goals.MetCount, Is.Zero);
+            Assert.That(InScene<Cup>().Single().Accepting, Is.False);
+        }
+
+        static IEnumerator RollInto(GolfBall ball, BallHitTarget target)
+        {
+            PlaceRestingBall(ball.GetComponent<Rigidbody>(), target.transform.position + new Vector3(0f, 0.1f, -1f));
+            ball.Hit(Vector3.forward * 3f);
+            var deadline = Time.time + 0.6f;
+            while (!target.IsMet && Time.time < deadline) yield return new WaitForFixedUpdate();
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_StartsWithMenusAndExplore_AndBothSwitchesThenCupOpenTheExit()
         {
             var manager = InScene<LevelManager>().Single();
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Playing));
@@ -176,35 +200,42 @@ namespace Project3DGP.Game.Tests
             Assert.That(manager.Ball.IsAtRest, Is.True);
             Assert.That(InScene<GolferAvatarTestWiring>(), Is.Empty, "Only the real level flow should run.");
             var rescue = InScene<BallHitTarget>().Single(t => t.name == "RescueSwitch");
+            var east = InScene<BallHitTarget>().Single(t => t.name == "EastSwitch");
+            var marker = east.GetComponentInChildren<MinimapIcon>(true);
+            var hints = InScene<DialogBar>().Single();
             var cup = InScene<Cup>().Single();
-            Assert.That(cup.Accepting, Is.False, "The rescue switch must precede the final cup.");
+            Assert.That(east.Accepting || marker.gameObject.activeSelf || cup.Accepting, Is.False);
 
             var golem = InScene<LakeIceGolem>().Single();
             var puzzle = rescue.GetComponent<LakeRescuePuzzle>();
             yield return new WaitForSeconds(1f); // The idle guardian is now facing the lever.
-            // Roll the real Rigidbody into the lever and let the existing BallHitTarget report contact.
-            var start = rescue.transform.position + new Vector3(0f, 0.1f, -1f);
-            manager.Ball.GetComponent<Rigidbody>().position = start;
-            manager.Ball.transform.position = start;
-            manager.Ball.Hit(Vector3.forward * 3f);
-            var deadline = Time.time + 1f;
-            while (!rescue.IsMet && Time.time < deadline) yield return null;
+            yield return RollInto(manager.Ball, rescue);
+            Assert.That(east.Accepting, Is.False);
             Assert.That(puzzle.State, Is.EqualTo(RescueState.Turning));
             Assert.That(PlayingNear(rescue.transform.position), Is.EqualTo(2), "Lever chime plus the shared goal sound.");
             Assert.That(cup.Accepting, Is.False);
             yield return null;
             Assert.That(golem.State, Is.EqualTo(IceGolemState.TurningAway));
             var turnDeadline = Time.time + 1.5f;
-            while (!cup.Accepting && Time.time < turnDeadline) yield return null;
+            while (!east.Accepting && Time.time < turnDeadline) yield return null;
             Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
             Assert.That(Vector3.Dot(golem.transform.forward, golem.transform.position - rescue.transform.position), Is.Positive);
-            Assert.That(cup.Accepting, Is.True);
+            Assert.That(puzzle.State, Is.EqualTo(RescueState.EastSwitchReady));
+            Assert.That(cup.Accepting, Is.False);
+            Assert.That(marker.gameObject.activeSelf, Is.True);
+            Assert.That(hints.CurrentText, Does.Contain("east"));
             yield return new WaitForSeconds(7.5f);
             Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
             var patrolDeadline = Time.time + 1f;
             while (golem.State == IceGolemState.Distracted && Time.time < patrolDeadline) yield return null;
             Assert.That(golem.State, Is.Not.EqualTo(IceGolemState.Distracted));
             Assert.That(PlayingNear(golem.transform.position), Is.EqualTo(1), "The end of the distraction signals patrol.");
+            Assert.That(east.Accepting, Is.True, "East lever remains available after the distraction.");
+            Assert.That(cup.Accepting, Is.False);
+            yield return RollInto(manager.Ball, east);
+            Assert.That(PlayingNear(east.transform.position), Is.EqualTo(2));
+            Assert.That(marker.gameObject.activeSelf, Is.False);
+            Assert.That(hints.CurrentText, Does.Contain("Cup unlocked"));
             Assert.That(cup.Accepting, Is.True);
             cup.ForceMet();
             Assert.That(puzzle.State, Is.EqualTo(RescueState.Rescued));

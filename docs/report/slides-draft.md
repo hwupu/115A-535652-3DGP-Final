@@ -53,7 +53,7 @@
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
-| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away, cup unlocks) → two doglegs with snow traps → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
+| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away) → two doglegs with snow traps → east switch → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
 | 20 | Techniques overview (≥ 3) | One screenshot each | Shot model, danger timer + level flow, explore camera, environment zones, ice walking + growing fractures |
 | 21 | One technique with source code | Code snippet + GIF | ☐ pick one (e.g. `ShotController`) |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |
@@ -93,7 +93,7 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - Win fanfare: ball sinks into the desert cup
 - **Frozen Lake** — Ice cracks as the first fissure spreads by the tee.
 - **Frozen Lake** — Snow crunches when it stops the ball.
-- **Frozen Lake** — The rescue switch chimes on the first hit.
+- **Frozen Lake** — Each switch chimes on its first accepted hit.
 - **Frozen Lake** — The golem clicks back into patrol after eight seconds of distraction.
 
 Record these four cues in L3. Keep the switch and golem in view for the last two. The notice and kick also play in L3 and count once under L2.
