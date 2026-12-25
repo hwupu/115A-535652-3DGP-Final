@@ -62,6 +62,7 @@ namespace Project3DGP.Game.Tests
                 Part("Gameplay/Exit/Gate/Visual/PillarRight", _stone),
                 Part("Gameplay/Exit/Gate/Visual/Beam", _stone),
                 Part("Gameplay/Goal/RescueSwitch/Visual/Base", _stone),
+                Part("Gameplay/Goal/EastSwitch/Visual/Base", _stone),
             };
             var excluded = new[]
             {

@@ -54,6 +54,26 @@ namespace Project3DGP.Game.Tests
         }
 
         [Test]
+        public void SavedLake_HasMappedCourseAndRegionalLights_DetectsMissingLeverStateTexture()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/L3_Lake.unity");
+            try
+            {
+                var type = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(a => a.GetType("Project3DGP.EditorTools.ValidateLakeArtPassMenu")).First(t => t != null);
+                var check = type.GetMethod("Check", BindingFlags.Static | BindingFlags.NonPublic);
+                List<string> Audit() => (List<string>)check.Invoke(null, new object[] { scene });
+                Assert.That(Audit(), Is.Empty);
+
+                var gameplay = scene.GetRootGameObjects().Single(r => r.name == "Gameplay");
+                var knob = gameplay.transform.Find("Goal/EastSwitch/Visual/Handle/KnobMet").GetComponent<MeshRenderer>();
+                knob.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Placeholder/GoalMet.mat");
+                Assert.That(Audit(), Has.Some.Contains("KnobMet"));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void SavedLake_HasCompleteWiringWalkableLandscapeAndClearGoalExitRoutes()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/L3_Lake.unity");

@@ -28,7 +28,7 @@
 | 1 | Title | `docs/images/cover-no-title.jpeg` + `title.png` | Hole in One for Her Heart · Group 4 · course |
 | 2 | Team | 3 member photos ❗ | Names, student IDs, level owned. Henry introduces everyone. |
 | 3 | Teaser video | **[PLACEHOLDER]** 1–3 min | All three levels are ready to record |
-| 4 | Representative images | `l1-garden-tee`, `l1-garden-portal`, **[L2 screenshot to capture]**, **[L3]** | 2×2 grid with captions |
+| 4 | Representative images | `l1-garden-tee`, `l1-garden-portal`, **[L2 screenshot to capture]**, [L3 tee](img/lake-tee.jpg) | 2×2 grid with captions |
 | 5 | Story 1: Ordinary World | **NEW A** + `eiv34` | Peaceful kingdom, spring tournament, princess taken |
 | 6 | Story 2: The Hero | `cm5zj` | Young inventor, magical ball, home-made clubs, no violence |
 | 7 | Story 3: The Journey | `q97n0` (or **NEW C**) | Garden → Desert → Frozen Lake |
@@ -53,7 +53,7 @@
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
-| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away) → two doglegs with snow traps → east switch → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
+| 19 | L3 Frozen Lake | **[PLACEHOLDER video]**, [tower and golem](img/lake-rescue.jpg), [east shimmer](img/lake-east.jpg), [open gate](img/lake-finish.jpg), [layout](../images/lake-expanded-course-plan.svg) | 391 active environment meshes. Twilight sky, fog, shadows and bloom. Bank shot past the ice golem → rescue switch (golem turns away) → two doglegs with snow traps → east switch → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
 | 20 | Techniques overview (≥ 3) | One screenshot each | Shot model, danger timer + level flow, explore camera, environment zones, ice walking + growing fractures |
 | 21 | One technique with source code | Code snippet + GIF | ☐ pick one (e.g. `ShotController`) |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |

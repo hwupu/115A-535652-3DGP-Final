@@ -37,11 +37,14 @@ namespace Project3DGP.EditorTools
             }
         }
 
-        internal static int Apply(Scene scene, Material granite)
+        internal static int Apply(Scene scene, Material granite) =>
+            ApplyTo(CollectTargets(scene, granite), granite);
+
+        internal static int ApplyTo(IEnumerable<MeshRenderer> targets, Material granite)
         {
             var changed = 0;
             if (granite == null) return changed;
-            foreach (var renderer in CollectTargets(scene, granite))
+            foreach (var renderer in targets)
             {
                 if (renderer.sharedMaterials.Length != 1)
                 {
@@ -72,7 +75,7 @@ namespace Project3DGP.EditorTools
             var result = new List<MeshRenderer>();
             AddExact(scene, LakeGreyboxMenu.BoundaryPath + "/DirectShotBlocker", texturedGranite, result);
             AddExact(scene, LakeGreyboxMenu.PropsPath + "/RescueTower/Body", texturedGranite, result);
-            foreach (var path in new[] { "Gameplay/Exit", LakeGreyboxMenu.SwitchPath })
+            foreach (var path in new[] { "Gameplay/Exit", LakeGreyboxMenu.SwitchPath, LakeEastSwitchMenu.SwitchPath })
             {
                 var group = LevelSkeleton.Find(scene, path);
                 if (group == null) continue;
