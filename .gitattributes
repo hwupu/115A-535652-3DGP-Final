@@ -69,3 +69,5 @@
 # Assets/Scenes/**/LightingData.asset filter=lfs diff=lfs merge=lfs -text
 # Terrain data is always saved binary by Unity (Magic > Level > Create Level Terrain names it <Scene>_TerrainData.asset).
 *TerrainData.asset filter=lfs diff=lfs merge=lfs -text
+# Unity writes the Lake patrol bake as binary even with Force Text enabled.
+Assets/_Project/Scenes/L3_Lake/IceGolemNavMesh.asset filter=lfs diff=lfs merge=lfs -text

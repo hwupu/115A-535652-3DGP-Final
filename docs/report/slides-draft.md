@@ -1,9 +1,9 @@
 # Slides: DRAFT content plan (#54)
 
-> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
+> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176; 2026-12-26: ice golem #178 and L3 sounds #179), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
 > Rules and speaker split: `form-a-draft.md`. Rubric: `docs/references/course/rubric-form-a-presentation.md`.
 > Goal: **every slide has an image or video** (+5 bonus for at most 5 slides without; −20 if more than half have none). One font family, fixed sizes (−20 otherwise).
-> **[PLACEHOLDER]** = material still to capture or build; L3 can be captured now (#176); its sounds are still missing.
+> **[PLACEHOLDER]** = material still to capture or build; L3 is ready to capture, with golem and sounds.
 
 ## Story art we have (Gemini, `docs/art/`, slide crops in `docs/images/slide1-4.png`)
 
@@ -17,7 +17,7 @@
 | `Gemini_Generated_Image_wsmgwhwsmgwhwsmg` | Hero and princess on a green, the cat holds a blank sign, confetti (prompt E) | 27 |
 | `Gemini_Generated_Image_oq29lpoq29lpoq29` | Snowy golf celebration: hero, princess, the cat and cheering hamsters | spare (e.g. 25 or 26) |
 
-`q97n0` shows a sand golem and an ice golem. L2 now really has a **sand golem**, so the desert part fits; L3 has **no guardian** yet (placeholder only, #26), so the ice golem shows something the game does not have. Keep it as mood art or regenerate it (prompt C). In `uv80j` the cat has no armour or scarf.
+`q97n0` shows a sand golem and an ice golem. L2 now really has a **sand golem**, so the desert part fits; L3 now has an **ice golem** too (#178), so the picture matches the game and prompt C is no longer needed. In `uv80j` the cat has no armour or scarf.
 
 ## Slides
 
@@ -27,7 +27,7 @@
 |---|---|---|---|
 | 1 | Title | `docs/images/cover-no-title.jpeg` + `title.png` | Hole in One for Her Heart · Group 4 · course |
 | 2 | Team | 3 member photos ❗ | Names, student IDs, level owned. Henry introduces everyone. |
-| 3 | Teaser video | **[PLACEHOLDER]** 1–3 min | All three levels are ready to record; L3 is silent until #73 |
+| 3 | Teaser video | **[PLACEHOLDER]** 1–3 min | All three levels are ready to record |
 | 4 | Representative images | `l1-garden-tee`, `l1-garden-portal`, **[L2 screenshot to capture]**, **[L3]** | 2×2 grid with captions |
 | 5 | Story 1: Ordinary World | **NEW A** + `eiv34` | Peaceful kingdom, spring tournament, princess taken |
 | 6 | Story 2: The Hero | `cm5zj` | Young inventor, magical ball, home-made clubs, no violence |
@@ -53,7 +53,7 @@
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
-| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot → rescue switch → two doglegs with snow traps → cup → Ending; ice walking, spreading cracks, slippery patches, collapsing walkway. Layout: `docs/images/lake-expanded-course-plan.svg` |
+| 19 | L3 Frozen Lake | **[PLACEHOLDER video + 2 images + layout]** | Bank shot past the ice golem → rescue switch (golem turns away, cup unlocks) → two doglegs with snow traps → cup → Ending; ice walking, spreading cracks, slippery patches, collapsing walkway. Layout: `docs/images/lake-expanded-course-plan.svg` |
 | 20 | Techniques overview (≥ 3) | One screenshot each | Shot model, danger timer + level flow, explore camera, environment zones, ice walking + growing fractures |
 | 21 | One technique with source code | Code snippet + GIF | ☐ pick one (e.g. `ShotController`) |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |
@@ -65,7 +65,7 @@
 
 ## Slide 16 and 17 lists: sounds and particles (copy to the slides)
 
-Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. L2 items are from Bahadir's merged level (#171, ☐ Bahadir: check the wording); L3 particles are from #176 (☐ Pongpat: check the wording); L3 sounds are still to be made (#73).
+Rubric: play each sound and show its trigger (clip or image); particles must be shown as video clips. Each member needs ≥ 4 sounds and ≥ 5 particles. L2 items are from Bahadir's merged level (#171, ☐ Bahadir: check the wording); L3 particles are from #176 (☐ Pongpat: check the wording); L3 sounds are from #179.
 
 **Sound Effects**
 - Club swing: shot with the standard club
@@ -85,13 +85,18 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - Pond splash: ball falls into the pond
 - UI click / back / slider: menu buttons and volume
 - Club select: switch club (1/2/3 or mouse wheel)
-- Music: menu, Sunny Garden, Windy Desert, ending + fanfare
+- Music: menu, Sunny Garden, Windy Desert, Frozen Lake, ending + fanfare
 - Storm wind: blowing near the wind zones (Windy Desert)
 - Gate opening: key collected, the arena gate sinks
 - Golem "huh": the golem notices the resting ball
 - Golem kick: the golem kicks the ball away
 - Win fanfare: ball sinks into the desert cup
-- **[L3]** ☐ none yet, needs ≥ 4 (#73)
+- **Frozen Lake** — Ice cracks as the first fissure spreads by the tee.
+- **Frozen Lake** — Snow crunches when it stops the ball.
+- **Frozen Lake** — The rescue switch chimes on the first hit.
+- **Frozen Lake** — The golem clicks back into patrol after eight seconds of distraction.
+
+Record these four cues in L3. Keep the switch and golem in view for the last two. The notice and kick also play in L3 and count once under L2.
 
 **Particle Systems**
 - Impact sparks: every shot
@@ -130,7 +135,7 @@ Attach `cm5zj` (hero) and `eiv34` (princess + cat) as reference images. Paste th
 
 - **A. Ordinary World (slide 5):** A sunny spring golf tournament on the palace lawn of a small hamster kingdom, a fairy-tale castle with red-roofed towers and flags in the background. Hamster spectators cheer from a wooden stand. The princess waves happily from the front row while the young hamster inventor proudly holds up his strange home-made club. Bunting, flowers, a golf flag on the green. Peaceful, joyful mood.
 - **B. Crossing the Threshold (slide 10):** In a flower garden, the hamster inventor watches his glowing rainbow golf ball fly into a swirling magical portal framed by a mossy stone arch. Through the portal you can see golden sand dunes. Behind him, Sir Grumblepaws sleeps under a tree. Sense of wonder and a new adventure beginning.
-- **C. The Journey, corrected guardians (slide 7, optional; L2 is now a sand golem, adjust the desert part):** A panoramic storybook map that flows from left to right: a green flower garden golf course with a sleeping cat, then a windy golden desert with stone arches, swirling sand gusts and small cute beetle-like scarab guardians patrolling, then a frozen blue lake with ice shelves, snowy pines, a small tower and a brass clockwork cat robot guarding a switch. A tiny hamster with a golf bag walks the winding path, golf flags along the way.
+- **C. The Journey, corrected guardians (slide 7, **no longer needed**: `q97n0` already shows the sand golem and the ice golem):** A panoramic storybook map that flows from left to right: a green flower garden golf course with a sleeping cat, then a windy golden desert with stone arches, swirling sand gusts and small cute beetle-like scarab guardians patrolling, then a frozen blue lake with ice shelves, snowy pines, a small tower and a brass clockwork cat robot guarding a switch. A tiny hamster with a golf bag walks the winding path, golf flags along the way.
 - **D. Return with the Elixir (slide 26):** At the frozen lake at sunset, the princess runs out of the opened tower into the hamster hero's arms, while Sir Grumblepaws sits sheepishly holding a tiny golf club. Warm golden light on snow; a happy, reconciled mood.
 - **E. Thank you / Q&A (slide 27):** The hamster hero and the princess bow together on a golf green with a flag, Sir Grumblepaws behind them giving a reluctant smile and holding a blank wooden sign. Confetti, celebratory mood, space at the top for a title.
 

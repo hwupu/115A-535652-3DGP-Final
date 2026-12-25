@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Project3DGP.Core.Movement;
 using Project3DGP.Game.Cameras;
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Golf;
@@ -43,6 +44,7 @@ namespace Project3DGP.EditorTools
             Unique<GameSession>(scene, problems);
             Unique<HudView>(scene, problems);
             Unique<LevelMenus>(scene, problems);
+            CheckAudio(scene, problems);
             var ice = Unique<LakeIceDanger>(scene, problems);
             if (ice != null)
                 problems.AddRange(ValidateLakeIceDangerMenu.Check(scene));
@@ -171,6 +173,34 @@ namespace Project3DGP.EditorTools
                         }
                     }
                 }
+            }
+        }
+
+        static void CheckAudio(Scene scene, List<string> problems)
+        {
+            var music = Unique<MusicPlayer>(scene, problems);
+            if (music != null) CheckReferences(music, scene, new[] { "music" }, problems);
+            foreach (var canvas in LakePlayableSetupMenu.InScene<Canvas>(scene))
+                if (canvas.isRootCanvas && canvas.GetComponent<UiSounds>() == null)
+                    problems.Add(canvas.name + " needs UiSounds.");
+
+            var manager = Unique<GameplaySounds>(scene, problems);
+            if (manager == null) return;
+            CheckReferences(manager, scene, new[] { "shot", "ball", "avatar", "sounds" }, problems);
+            var voices = new SerializedObject(manager).FindProperty("voices");
+            var pool = new HashSet<AudioSource>();
+            for (var i = 0; i < voices.arraySize; i++)
+                if (voices.GetArrayElementAtIndex(i).objectReferenceValue is AudioSource voice &&
+                    voice.isActiveAndEnabled && voice.transform.IsChildOf(manager.transform))
+                    pool.Add(voice);
+            if (pool.Count == 0 || pool.Count != voices.arraySize)
+                problems.Add("GameplaySounds needs distinct, active child voices.");
+            if (manager.Sounds == null) return;
+            foreach (var (key, _) in LakeAudioMenu.Cues)
+            {
+                var cue = manager.Sounds.Extra(key);
+                if (cue == null || cue.IsEmpty || cue.Volume <= 0f || System.Array.Exists(cue.Clips, clip => clip == null))
+                    problems.Add("Missing or silent Lake cue: " + key + ". Check Sounds_L3_Lake.");
             }
         }
 

@@ -1,14 +1,17 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Golf;
+using Project3DGP.Game.Levels.Lake;
 using Project3DGP.Game.Player;
 using Project3DGP.Game.Scoring;
 using Project3DGP.Game.Session;
 using Project3DGP.Game.UI;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -33,8 +36,8 @@ namespace Project3DGP.Game.Tests
             yield return null;
         }
 
-        [UnityTest]
-        public IEnumerator SavedLake_StartsWithMenusAndExplore_AndRescueThenCupOpensTheExit()
+        [UnitySetUp]
+        public IEnumerator OpenLake()
         {
             _previous = SceneManager.GetActiveScene();
             var previousSession = GameSession.Instance;
@@ -52,7 +55,51 @@ namespace Project3DGP.Game.Tests
             yield return null; // Let the scene's Start methods bind the authored flow and UI.
             if (GameSession.Instance != previousSession)
                 _ownedSession = GameSession.Instance;
+        }
 
+        [UnityTest]
+        public IEnumerator SavedLake_FirstFissureAndSoftSnowCatchUseTheSharedVoicesOnce()
+        {
+            var music = InScene<MusicPlayer>().Single();
+            Assert.That(music.Current.name, Is.EqualTo("bgm_l3_ice_cavern_loop_368574"));
+            Assert.That(music.GetComponent<AudioSource>().loop, Is.True);
+            var sounds = InScene<GameplaySounds>().Single();
+            var keys = new[] { LakeSounds.Fracture, LakeSounds.SnowCatch, LakeSounds.RescueChime, LakeSounds.PatrolResume };
+            foreach (var key in keys)
+                Assert.That(sounds.Sounds.Extras.Single(e => e.Name == key).Cue.Clips.Single().name, Is.EqualTo(key));
+
+            var manager = InScene<LevelManager>().Single();
+            var tee = InScene<LineRenderer>().Single(line => line.name == "Tee_Spine");
+            Assert.That(tee.enabled, Is.False);
+            manager.DangerManager.Tick(11f);
+            var ice = InScene<LakeIceDanger>().Single();
+            ice.Tick(0.02f);
+            ice.Tick(0.02f);
+            Assert.That(tee.enabled, Is.True);
+            Assert.That(PlayingNear(tee.transform.position), Is.EqualTo(1));
+
+            // Drop just above the surface so the shared high-speed bounce cannot satisfy this check.
+            var snow = InScene<Collider>().Single(c => c.name == "SnowTrap_01");
+            var ray = new Ray(snow.bounds.center + Vector3.up * 2f, Vector3.down);
+            Assert.That(snow.Raycast(ray, out var hit, 4f), Is.True);
+            var ball = manager.Ball;
+            var radius = ball.GetComponent<SphereCollider>().bounds.extents.y;
+            PlaceRestingBall(ball.GetComponent<Rigidbody>(), hit.point + Vector3.up * (radius + 0.04f));
+            ball.Hit(Vector3.down * 0.2f);
+            var landing = InScene<LakeBallSnow>().Single();
+            var deadline = Time.time + 1f;
+            while (landing.CatchCount == 0 && Time.time < deadline) yield return null;
+            Assert.That(landing.CatchCount, Is.EqualTo(1));
+            yield return new WaitForFixedUpdate();
+            Assert.That(PlayingNear(hit.point), Is.EqualTo(1));
+        }
+
+        int PlayingNear(Vector3 position) => InScene<GameplaySounds>().Single().GetComponentsInChildren<AudioSource>()
+            .Count(voice => voice.isPlaying && Vector3.Distance(voice.transform.position, position) < 0.1f);
+
+        [UnityTest]
+        public IEnumerator SavedLake_StartsWithMenusAndExplore_AndRescueThenCupOpensTheExit()
+        {
             var manager = InScene<LevelManager>().Single();
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Playing));
             Assert.That(manager.Danger.IsRunning, Is.True);
@@ -65,9 +112,35 @@ namespace Project3DGP.Game.Tests
             var cup = InScene<Cup>().Single();
             Assert.That(cup.Accepting, Is.False, "The rescue switch must precede the final cup.");
 
-            rescue.ForceMet(); // Deterministic goal delivery; the natural ricochet is checked in the human demo.
+            var golem = InScene<LakeIceGolem>().Single();
+            var puzzle = rescue.GetComponent<LakeRescuePuzzle>();
+            yield return new WaitForSeconds(1f); // The idle guardian is now facing the lever.
+            // Roll the real Rigidbody into the lever and let the existing BallHitTarget report contact.
+            var start = rescue.transform.position + new Vector3(0f, 0.1f, -1f);
+            manager.Ball.GetComponent<Rigidbody>().position = start;
+            manager.Ball.transform.position = start;
+            manager.Ball.Hit(Vector3.forward * 3f);
+            var deadline = Time.time + 1f;
+            while (!rescue.IsMet && Time.time < deadline) yield return null;
+            Assert.That(puzzle.State, Is.EqualTo(RescueState.Turning));
+            Assert.That(PlayingNear(rescue.transform.position), Is.EqualTo(2), "Lever chime plus the shared goal sound.");
+            Assert.That(cup.Accepting, Is.False);
+            yield return null;
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.TurningAway));
+            var turnDeadline = Time.time + 1.5f;
+            while (!cup.Accepting && Time.time < turnDeadline) yield return null;
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
+            Assert.That(Vector3.Dot(golem.transform.forward, golem.transform.position - rescue.transform.position), Is.Positive);
+            Assert.That(cup.Accepting, Is.True);
+            yield return new WaitForSeconds(7.5f);
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
+            var patrolDeadline = Time.time + 1f;
+            while (golem.State == IceGolemState.Distracted && Time.time < patrolDeadline) yield return null;
+            Assert.That(golem.State, Is.Not.EqualTo(IceGolemState.Distracted));
+            Assert.That(PlayingNear(golem.transform.position), Is.EqualTo(1), "The end of the distraction signals patrol.");
             Assert.That(cup.Accepting, Is.True);
             cup.ForceMet();
+            Assert.That(puzzle.State, Is.EqualTo(RescueState.Rescued));
 
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Completed));
             Assert.That(manager.Exit.IsOpen, Is.True);
@@ -77,6 +150,145 @@ namespace Project3DGP.Game.Tests
             // Keep this fixture in its loaded scene; the separate manual playthrough follows the walk into Ending.
             manager.Avatar.TeleportTo(manager.Ball.Position, 0f);
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_IceGolemPatrolsFartherThanDesertAndReturnsWithoutChasingTheTee()
+        {
+            var golem = InScene<LakeIceGolem>().Single();
+            var start = golem.transform.position;
+            var deadline = Time.time + 32f;
+            Time.timeScale = 3f;
+            for (var leg = 0; leg < 2; leg++)
+            {
+                while (golem.State == IceGolemState.Idle && Time.time < deadline) yield return null;
+                Assert.That(golem.State, Is.EqualTo(IceGolemState.Patrol));
+                while (golem.State == IceGolemState.Patrol && Time.time < deadline) yield return null;
+                Assert.That(golem.State, Is.EqualTo(IceGolemState.Idle), "The ball on the tee must stay safe.");
+                var west = start.x - golem.transform.position.x;
+                TestContext.WriteLine($"Patrol stop {leg + 1} at {golem.transform.position}, {west:F2} m west of the switch end.");
+                if (leg == 0)
+                    Assert.That(west, Is.EqualTo(26f).Within(0.5f), "Reach the west stop past the snow shelves.");
+                else
+                    Assert.That(Vector3.Distance(start, golem.transform.position), Is.LessThan(0.5f));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_IceGolemNoticesRestingBallBeyondDesertRange()
+        {
+            var golem = InScene<LakeIceGolem>().Single();
+            var agent = golem.GetComponent<NavMeshAgent>();
+            var ball = InScene<LevelManager>().Single().Ball.GetComponent<Rigidbody>();
+            var origin = golem.transform.position;
+            // Approach diagonally across the bank while the guardian is still at its first waypoint.
+            void PlaceBall(float distance)
+            {
+                var position = origin + new Vector3(-1f, 0f, -1f).normalized * distance + Vector3.up * 0.1f;
+                var path = new NavMeshPath();
+                Assert.That(agent.CalculatePath(position, path) && path.status == NavMeshPathStatus.PathComplete,
+                    Is.True, "Both test positions must be reachable so only distance determines detection.");
+                PlaceRestingBall(ball, position);
+            }
+
+            PlaceBall(12.25f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Idle));
+            PlaceBall(11.75f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Chase));
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_IceGolemCanChaseAgainFourSecondsAfterImpact()
+        {
+            var golem = InScene<LakeIceGolem>().Single();
+            var ball = InScene<LevelManager>().Single().Ball;
+            var body = ball.GetComponent<Rigidbody>();
+            var target = golem.transform.position + new Vector3(-1.1f, 0.1f, 0f);
+            PlaceRestingBall(body, target);
+            var deadline = Time.time + 2f;
+            while (ball.IsAtRest && Time.time < deadline) yield return null;
+            Assert.That(ball.IsAtRest, Is.False, "Expected the first kick.");
+            var impact = Time.time;
+
+            // Put the resting ball back in reach so travel time cannot mask a short cooldown.
+            ball.ResetToLastValid();
+            PlaceRestingBall(body, target);
+            while (golem.State != IceGolemState.Chase && Time.time < impact + 5f) yield return null;
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Chase));
+            var chaseDelay = Time.time - impact;
+            Assert.That(chaseDelay, Is.InRange(3.999f, 4f + Time.deltaTime + 0.001f));
+            while (ball.IsAtRest && Time.time < impact + 6f) yield return null;
+            Assert.That(ball.IsAtRest, Is.False, "Expected another kick before the Desert cooldown expires.");
+            TestContext.WriteLine($"After impact, chase resumed at {chaseDelay:F2} s and the next kick landed at {Time.time - impact:F2} s.");
+        }
+
+        [UnityTest]
+        public IEnumerator SavedLake_PatrolChasesAndKicksRestingBallWithoutSpendingAStroke()
+        {
+            var level = InScene<LevelManager>().Single();
+            var golem = InScene<LakeIceGolem>().Single();
+            var start = golem.transform.position;
+            yield return new WaitForSeconds(4f);
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Patrol));
+            Assert.That(Vector3.Distance(start, golem.transform.position), Is.GreaterThan(0.2f));
+            var agent = golem.GetComponent<NavMeshAgent>();
+            var patrolSpeed = agent.velocity.magnitude;
+            Assert.That(patrolSpeed, Is.EqualTo(2.6f).Within(0.1f));
+            var animator = golem.GetComponentInChildren<Animator>();
+            Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), Is.True);
+            var sounds = golem.GetComponentsInChildren<AudioSource>();
+            var notice = sounds.Single(s => s.clip != null && s.clip.name == "sfx_golem_huh_812300");
+            var kick = sounds.Single(s => s.clip != null && s.clip.name == "sfx_golem_kick_19081");
+            foreach (var source in new[] { notice, kick })
+            {
+                Assert.That(source.playOnAwake || source.loop || source.isPlaying, Is.False);
+                Assert.That(source.spatialBlend, Is.EqualTo(1f));
+                Assert.That(source.rolloffMode, Is.EqualTo(AudioRolloffMode.Linear));
+                Assert.That(source.minDistance, Is.EqualTo(15f));
+                Assert.That(source.maxDistance, Is.EqualTo(60f));
+            }
+            // Leave enough room for the chase to reach full speed before the kick.
+            var rest = golem.transform.position + new Vector3(-3f, 0.1f, -2f);
+            var ball = level.Ball;
+            PlaceRestingBall(ball.GetComponent<Rigidbody>(), rest);
+            var launches = 0;
+            var launchSpeed = 0f;
+            ball.Launched += () =>
+            {
+                launches++;
+                launchSpeed = ball.Velocity.magnitude; // Sample before damping or a collision changes the speed.
+            };
+            var deadline = Time.time + 4f;
+            while (golem.State != IceGolemState.Chase && Time.time < deadline) yield return null;
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Chase));
+            Assert.That(notice.isPlaying, Is.True, "Notice should play as the chase begins.");
+            var chaseSpeed = 0f;
+            while (launches == 0 && Time.time < deadline)
+            {
+                if (golem.State == IceGolemState.Chase)
+                    chaseSpeed = Mathf.Max(chaseSpeed, agent.velocity.magnitude);
+                Assert.That(kick.isPlaying, Is.False, "The kick must be silent until impact.");
+                yield return null;
+            }
+            Assert.That(launches, Is.EqualTo(1));
+            TestContext.WriteLine($"Ice golem speeds (m/s) — patrol {patrolSpeed:F2}, chase {chaseSpeed:F2}, kick {launchSpeed:F2}");
+            Assert.That(chaseSpeed, Is.EqualTo(2.6f).Within(0.1f));
+            Assert.That(launchSpeed, Is.InRange(20.999f, 25.001f));
+            Assert.That(kick.isPlaying, Is.True, "Impact should play on the launch frame.");
+            Assert.That(golem.State, Is.EqualTo(IceGolemState.Recover));
+            Assert.That(ball.IsAtRest, Is.False);
+            Assert.That(level.Strokes.Strokes, Is.Zero);
+            Assert.That(level.Danger.RemainingSeconds, Is.GreaterThan(170f));
+        }
+
+        static void PlaceRestingBall(Rigidbody body, Vector3 position)
+        {
+            // The golem plans once. Interpolating a test teleport can send it to a point midway from the tee.
+            body.interpolation = RigidbodyInterpolation.None;
+            body.position = position;
+            body.transform.position = position;
         }
 
         T[] InScene<T>() where T : Component => _lake.GetRootGameObjects()

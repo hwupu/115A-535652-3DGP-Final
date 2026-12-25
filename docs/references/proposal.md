@@ -73,13 +73,13 @@ Environment: sand dunes, canyon walls, ancient stone arches and moving sand. Pri
 
 ## **Level 3 \- Frozen Lake: The Last Ricochet (Pongpat)**
 
-Environment: frozen lake, ice shelves, snowy trees and a small tower where the princess is held. Primary challenge: low-friction ice, reflective walls, and a clockwork cat guardian that guards a rescue switch. Player objective: use a bank shot to reach the switch, safely distract the guardian, then complete the final hole to free the princess. Unique mechanic: slippery terrain, deliberate ricochets and a timed multi-trigger puzzle; it is not simply a windy version of Level 2\. Over the time escalation: on “warning” visible cracks spread across the ice; on “critical” phase selected surface regions become slippery or hazardous but the final shot remains possible. If the status bar is filled fully, the rescue route collapses and the player retries. Programming focus: physics materials, danger-driven ice states, puzzle state manager, guardian behavior, ending sequence and save/level completion.
+Environment: frozen lake, ice shelves, snowy trees and a small tower where the princess is held. Primary challenge: low-friction ice, reflective walls, and an ice golem guarding a rescue switch. Player objective: use a bank shot to reach the switch, turn the ice golem away for eight seconds, then complete the permanently unlocked final hole to free the princess. Unique mechanic: slippery terrain, deliberate ricochets and a timed multi-trigger puzzle. Over the time escalation: on “warning” visible cracks spread across the ice; on “critical” phase selected surface regions become slippery or hazardous but the final shot remains possible. If the status bar is filled fully, the rescue route collapses and the player retries. Programming focus: physics materials, danger-driven ice states, puzzle state manager, guardian behavior, ending sequence and save/level completion.
 
 | Criterion | Sunny Garden | Windy Desert | Frozen Lake |
 | :---- | :---- | :---- | :---- |
 | Distinct world | Grass / tree / pond | Dunes / canyon / ruins | Ice / snow / tower |
-| Primary obstacle | Sleeping cat / alert | Patrolling scarabs / gusts | Clockwork guardian / ice |
-| New gameplay | Noise \+ water-splash trap | Wind correction \+ moving target | Ricochet \+ chained switches |
+| Primary obstacle | Sleeping cat / alert | Patrolling scarabs / gusts | Ice golem / ice |
+| New gameplay | Noise \+ water-splash trap | Wind correction \+ moving target | Ricochet \+ timed guardian distraction |
 | Overtime Warning / Critical | Cat suspicious / searching | Storm rises / strong gusts | Ice cracks / danger zones |
 | Owner | Henry | Bahadir | Pongpat |
 
@@ -89,7 +89,7 @@ Level independence: the shared golf/score/camera interfaces are agreed by Week 8
 
 * Particles: ball impact sparks, celebratory confetti, garden water splash, desert sand gusts, icy skid or snow puffs, and final rescue sparkle \[5\].  
 * Audio: distinct club swing and ball collision sounds; perfect-shot cue; wind, bird and winter ambience; comic enemy reactions; success, failure and princess encouragement \[6\].  
-* Animation: hamster idle/aim/swing, cat sleep/awake/react, scarab patrol, clockwork guardian turn, and trap or gate movement using hierarchical rigging/animation.  
+* Animation: hamster idle/aim/swing, cat sleep/awake/react, scarab patrol, ice golem patrol, kick and turn, and trap or gate movement using hierarchical rigging/animation.
 * Cameras/UI: smooth aim-to-ball-follow transitions, camera shake on heavy impact, timeout progress bar, Warning/Critical icon, power/timing bar, wind compass, noise gauge and tutorial prompts.  
 * Danger-state effects: cat twitch/wake/search animation; sandstorm particles and stronger wind loops; progressive ice crack decals and cracking sounds; explicit last-shot cue and retry feedback.  
 * Visual accessibility: readable HUD contrast, independent audio volume settings if schedule allows, and non-color-only feedback on hazards.

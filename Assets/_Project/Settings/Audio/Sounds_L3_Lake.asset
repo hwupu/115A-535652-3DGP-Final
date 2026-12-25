@@ -152,3 +152,27 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 8c168792d8f7449c2a164a68d055ac6b, type: 3}
       Volume: 0.9
       PitchJitter: 0.06
+  - Name: LakeFracture
+    Cue:
+      Clips:
+      - {fileID: 8300000, guid: 9fd21f3c0dc9c470aace98841be176d5, type: 3}
+      Volume: 1
+      PitchJitter: 0.06
+  - Name: SnowCatch
+    Cue:
+      Clips:
+      - {fileID: 8300000, guid: 8176edaf31a68458a97e580f0a9bfa2f, type: 3}
+      Volume: 0.75
+      PitchJitter: 0.06
+  - Name: RescueChime
+    Cue:
+      Clips:
+      - {fileID: 8300000, guid: 6c4ba2350b66a4ef28144ac306a91310, type: 3}
+      Volume: 0.8
+      PitchJitter: 0.06
+  - Name: PatrolResume
+    Cue:
+      Clips:
+      - {fileID: 8300000, guid: 3bd826a4b29ba4661a49f9ba1a4b1661, type: 3}
+      Volume: 1
+      PitchJitter: 0.06

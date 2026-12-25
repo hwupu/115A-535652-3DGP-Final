@@ -1,6 +1,6 @@
 # Sound list (event → sound)
 
-All sounds come from **Kenney Impact Sounds** (CC0), committed in `Assets/ThirdParty/Kenney/ImpactSounds`. Each group has 5 variants (`_000`–`_004`), and one is picked at random with a small pitch change. *Magic > Game > Add Sounds* creates the sets and wires them into the open scene. To change a sound, drag other clips into the SoundSet asset or component in the Inspector; no code changes.
+Shared gameplay effects and most UI sounds come from **Kenney Impact Sounds** (CC0), committed in `Assets/ThirdParty/Kenney/ImpactSounds`. Each group has 5 variants (`_000`–`_004`), and one is picked at random with a small pitch change. *Magic > Game > Add Sounds* creates the sets and wires them into the open scene. To change a sound, drag other clips into the SoundSet asset or component in the Inspector; no code changes.
 
 Use this list in the report and slides (Form B: ≥ 4 sound effects per member).
 
@@ -30,27 +30,41 @@ The bounce volume follows the impact speed, so rolling onto the next ground bloc
 | L1 | `CatSuspicious` | impactPlank_medium | cat turns Suspicious (`GardenCat.StateChanged`) | `GardenSounds` (Henry) |
 | L1 | `CatWake` | impactMining | cat wakes up (`GardenCat.WokeUp`) | `GardenSounds` (Henry) |
 | L1 | `PondSplash` | impactSoft_heavy | ball enters the pond (`BallTriggerEffect` on the pond) | Add Sounds (Henry) |
-| L2 | `ScarabHit` | impactPunch_medium | scarab hits the ball / hamster | Bahadir (#42) |
-| L2 | `SandLanding` | impactSoft_heavy | e.g. ball lands in a sand trap | Bahadir (#42) |
-| L3 | `IceCrack` | impactGlass_heavy | ice cracks | Pongpat (#73) |
-| L3 | `GuardianHit` | impactMetal_medium | guardian hits / blocks | Pongpat (#73) |
-| L3 | `SnowLanding` | impactSoft_medium | ball lands in snow | Pongpat (#73) |
+| L3 | `LakeFracture` | Sharp ice split | First fissure by the tee begins spreading after 10 seconds of danger budget have been spent | `LakeIceDanger.Tick` (Pongpat, #73) |
+| L3 | `SnowCatch` | Muffled impact and powder crunch | A solid snow surface catches a landing or roll-in, once at the contact point | `LakeBallSnow.TryCatch` (Pongpat, #73) |
+| L3 | `RescueChime` | Glass bell | The rescue lever registers the first ball hit, before the golem finishes turning | `BallHitTarget.Reached` in `LakeRescuePuzzle` (Pongpat, #73) |
+| L3 | `PatrolResume` | Mechanical clunk | The golem leaves Distracted after eight seconds and resumes patrol | `LakeIceGolem.Update` (Pongpat, #73) |
 
-To use an extra in L2/L3 level code:
-```csharp
-GameplaySounds.PlayExtra("ScarabHit", transform.position);
-```
-The pack has no wind or ambience loops. Wind (L2) and birds (L1) still need another source (#42).
+**Frozen Lake setup.** Magic > Level > Lake: Set Up Audio runs the shared Add Sounds command for HUD, menus and eight gameplay voices. It adds missing Lake extras and the music player. Each extra uses its own mono WAV named after its key in `Assets/_Project/Audio/`, with slight pitch variation and the session SFX volume. The lever also receives the shared goal cue. The count excludes shared events, music and both reused golem sounds.
+
+For slide 16, record the Lake directly. Wait at the tee for the first fissure, roll onto a snow trap, then hit the rescue lever and keep the golem in frame through the end of its distraction. A shot advances the crack budget, but the reveal waits for play to resume after flight.
+
+**Placeholder entries.** The older `ScarabHit` and `SandLanding` extras in L2 and `IceCrack`, `GuardianHit` and `SnowLanding` in L3 remain in the sound sets for compatibility with the existing showcase. They are unused in gameplay. The Desert's four effects are below.
 
 ## L2 Windy Desert sounds (Bahadir, #42; Freesound, not Kenney)
 | Sound | File (`Assets/ThirdParty/Freesound/`) | Event | Wired by |
 |---|---|---|---|
-| Storm wind (loop) | `sfx_wind_storm_loop_136287.mp3` | always, near each wind zone (3D Audio Source on `WindZone`, `WindZone_Cup`) | scene (Bahadir) |
+| Storm wind (loop) | `sfx_wind_storm_loop_136287.mp3` | always, near each wind zone (3D Audio Source on `WindZone`, `WindZone (1)`) | scene (Bahadir) |
 | Gate opening | `sfx_gate_open_348961.mp3` | the key is collected and the door opens (`DesertDoor.Open`) | `DesertDoor` Open Sound |
 | Golem "huh" | `sfx_golem_huh_812300.mp3` | the golem notices the resting ball (`DesertGolem` enters Chase) | `DesertGolem` Notice Sound |
 | Golem kick | `sfx_golem_kick_19081.mp3` | the golem's foot hits the ball (`DesertGolem.KickBall`) | `DesertGolem` Kick Sound |
+| Fanfare (reused) | `sfx_fanfare_580310.mp3` | ball sinks in the cup | `DesertHoleFinish` |
+
+**Level 2 review for #73.** The gate and golem one-shots use `DesertAudio`, which reads SFX volume. The optional key and banner sound slots are empty. The four dedicated effects are wired.
+
+**Wind volume gap for Bahadir.** In L2, open Settings, leave Master at 100%, and set SFX to zero. In Play Mode both wind sources kept playing at volume 1 with no mute or mixer assignment. The wind should follow the SFX slider. Music muted and returned to 0.22 when its slider went from zero to 100% in both L2 and L3.
+
 Credits: `CREDITS.md` (juskiddink CC BY 4.0, scriotxstudios CC BY 4.0, Sadiquecat CC0, jesges Sampling+ 1.0).
 
+
+## L3 Frozen Lake ice golem (Pongpat, #26)
+
+The ice golem reuses both Freesound clips credited for the Desert golem. Magic > Level > Lake: Set Up Ice Golem adds two 3D Audio Sources under GuardianPlaceholder. They use the current SFX setting, with full volume through 15 m and linear falloff to silence at 60 m.
+
+| Event | Clip | Source |
+|---|---|---|
+| A path to the resting ball succeeds and Chase begins | `sfx_golem_huh_812300.mp3` | Notice |
+| The foot launches the ball, after the wind-up | `sfx_golem_kick_19081.mp3` | Kick |
 
 ## GUI (`UiSounds` on every canvas, Henry)
 | Event | Sound |
@@ -65,7 +79,7 @@ Sounds play at the **SFX volume** from Settings; GUI sounds also play while the 
 ## Music (BGM)
 Picked by Henry (PO) on 2026-11-04. Files are mp3 128 kbps, loudness-matched to about -18 LUFS, so one music volume fits all (except PulseBox, see below).
 
-**Playback:** `Effects/MusicPlayer` (one per scene): plays its track from the start with a 1 s fade-in, loops, plays an optional jingle once at the same moment, keeps playing while paused, and follows the **Music** volume setting live. `Play(clip, …)` switches tracks and `Stop(fade)` fades out, for later use (e.g. the shared audio manager, #42). *Magic > Game > Add Music* adds it to **MainMenu, L1_Garden and Ending** (Henry); L2/L3 owners add a GameObject with an AudioSource + MusicPlayer and drag in their track.
+**Playback:** `Effects/MusicPlayer` (one per scene): plays its track from the start with a 1 s fade-in, loops, plays an optional jingle once at the same moment, keeps playing while paused, and follows the **Music** volume setting live. `Play(clip, …)` switches tracks and `Stop(fade)` fades out, for later use (e.g. the shared audio manager, #42). *Magic > Game > Add Music* adds it to **MainMenu, L1_Garden and Ending** (Henry); L2 has its own player. *Magic > Level > Lake: Set Up Audio* assigns the L3 loop at the same 0.22 volume as L2.
 
 | Scene | Track | File | Loop |
 |---|---|---|---|

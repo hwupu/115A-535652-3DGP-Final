@@ -1,6 +1,6 @@
 # FSM inventory — DRAFT for paper review (#79)
 
-> **Status:** draft, updated 2026-12-24 from `main` (`9c404e8`, L3 merged in #176). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
+> **Status:** draft, updated 2026-12-26 from `main` (`558c720`; L3 ice golem and puzzle merged in #178). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
 > The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
 
 **Course requirements**
@@ -8,7 +8,7 @@
 - Form A (presentation, 5 pts): show **>= 3 FSMs**, explain the overall workflow, explain **one in detail**.
 - Report: FSM diagrams in the evidence section.
 
-**Where we stand:** **5 FSMs** run on `main`. Danger, Player mode and Level flow run in all three levels, the cat in L1 and L2, and the sand golem in L2. Shot has 2 states, and the L3 guardian is not built. The L2 enemy is a **sand golem**, not the proposal's scarabs.
+**Where we stand:** **7 FSMs** run on `main`. Danger, Player mode and Level flow run in all three levels, the cat in L1 and L2, the sand golem in L2, and the ice golem and the rescue puzzle in L3 (#178). Shot has 2 states and is not counted. The golems replace the proposal's scarabs and clockwork guardian.
 
 ## 1. Inventory
 
@@ -20,14 +20,15 @@
 | 4 | Level flow | Henry (interface) / Pongpat (LevelManager, #27) | Intro, Playing, Completed, Failed (4) | `Scripts/Game/Flow/ILevelFlow.cs`, `LevelManager.cs` | ✅ in all three levels | ☐ |
 | 5 | Shot | Henry | Aiming, InFlight (2) | `Scripts/Game/Golf/ShotController.cs`, `ShotInfo.cs` | ❌ too few states | ☐ |
 | 6 | L2 sand golem | Bahadir | Idle, Patrol, Chase, Kick, Recover (5) | `Scripts/Game/Levels/Desert/DesertGolem.cs` | ✅ in L2 | ☐ |
-| 7 | L3 guardian | Pongpat | _TBD_ (#26) | _not built_ (static `GuardianPlaceholder` in the scene) | ❌ | ☐ |
+| 7 | L3 ice golem | Pongpat | Idle, Patrol, Chase, Kick, Recover, TurningAway, Distracted (7) | `Scripts/Game/Levels/Lake/LakeIceGolem.cs` | ✅ in L3 (#178) | ☐ |
+| 8 | L3 rescue puzzle | Pongpat | Guarded, Turning, CupUnlocked, Rescued (4) | `Scripts/Game/Levels/Lake/LakeRescuePuzzle.cs` | ✅ in L3 (#178) | ☐ |
 
 Not counted, since Form B grades the game, not the mini-exercises: the swing animation in Henry's mini-exercise 4.A.1 (`MiniExercises/Henry/4A1_HierarchicalModel/Scripts/SwingAnimator.cs`: Address, Backswing, Downswing, FollowThrough, Return).
 
 **To reach 5 solid FSMs, we need at least one of these:**
 - ✅ L2 merged (#171): Player mode + Golem → 4 running FSMs; Level flow runs in L2.
 - ✅ `LevelManager` added to L1 (#174) → **5**, and to L3 (#176).
-- Guardian/Puzzle (#26) built with **>= 4 states** and an explicit state enum → 6.
+- ✅ Ice golem (7 states) and rescue puzzle (4 states) in L3 (#178) → **7**.
 - Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
 
 **Proposed for the slides (>= 3):** Cat (explained in detail: it is visible on screen and driven by Danger), Danger, Golem (or Player mode). ☐ agree
@@ -151,7 +152,41 @@ stateDiagram-v2
 ```
 
 ☐ Bahadir: check this.
-### 2.7 L3 guardian (Pongpat): not built (#26)
+### 2.7 Frozen Lake ice golem and rescue puzzle (Pongpat, #26)
+
+The ice golem patrols a 26 m route from the bank pocket past the western snow shelves. It notices a reachable resting ball within 12 m, chases at 2.6 m/s and kicks the ball in a random direction at 21–25 m/s. It turns away when the lever flips. The switch interrupts **any** guard state, including a kick before impact.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Guarding
+    state Guarding {
+        [*] --> Idle
+        Idle --> Patrol : after 3 s
+        Patrol --> Idle : waypoint reached
+        Idle --> Chase : resting ball in range
+        Patrol --> Chase : resting ball in range
+        Chase --> Patrol : target lost
+        Chase --> Kick : in reach
+        Kick --> Recover : impact or target lost
+        Recover --> Patrol : after 2 s
+    }
+    Guarding --> TurningAway : rescue switch hit
+    TurningAway --> Distracted : facing away
+    Distracted --> Guarding : after 8 s
+```
+
+Kicks require a resting ball and a walking player at impact. The ice golem can chase again 4 seconds after impact, including the 2 seconds it spends recovering. The cup remains available when patrol resumes. The puzzle reads three latched goals, so repeated switch contacts cannot restart the distraction.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Guarded
+    Guarded --> Turning : ball hits lever
+    Turning --> CupUnlocked : golem finishes turning
+    CupUnlocked --> Rescued : ball enters cup
+    Rescued --> [*] : exit opens
+    Turning --> Guarded : Retry
+    CupUnlocked --> Guarded : Retry
+```
 
 ---
 
@@ -160,5 +195,5 @@ stateDiagram-v2
 1. ☐ Does Danger count as Pongpat's FSM or Henry's? (Henry wrote the interface and enum, Pongpat wrote `DangerManager`.) This matters for the per-member slide split.
 2. ✅ Level flow runs in all three levels.
 3. ☐ Extend Shot to >= 4 states, or leave it?
-4. ☐ Guardian (Pongpat): will it be built by Dec 28? If yes, list its states (>= 4) here. It is not needed for the 5 FSMs, but L3 has no monster without it. ✅ Golem done (merged in #171).
+4. ☐ Verify the L3 turn, eight-second distraction and permanent unlock in the live demo.
 5. ☐ Which FSM gets the detailed explanation in the presentation?
