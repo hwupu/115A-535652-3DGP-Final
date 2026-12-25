@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Golf;
@@ -57,6 +58,46 @@ namespace Project3DGP.Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator SavedLake_FirstFissureAndSoftSnowCatchUseTheSharedVoicesOnce()
+        {
+            var music = InScene<MusicPlayer>().Single();
+            Assert.That(music.Current.name, Is.EqualTo("bgm_l3_ice_cavern_loop_368574"));
+            Assert.That(music.GetComponent<AudioSource>().loop, Is.True);
+            var sounds = InScene<GameplaySounds>().Single();
+            var keys = new[] { LakeSounds.Fracture, LakeSounds.SnowCatch, LakeSounds.RescueChime, LakeSounds.PatrolResume };
+            foreach (var key in keys)
+                Assert.That(sounds.Sounds.Extras.Single(e => e.Name == key).Cue.Clips.Single().name, Is.EqualTo(key));
+
+            var manager = InScene<LevelManager>().Single();
+            var tee = InScene<LineRenderer>().Single(line => line.name == "Tee_Spine");
+            Assert.That(tee.enabled, Is.False);
+            manager.DangerManager.Tick(11f);
+            var ice = InScene<LakeIceDanger>().Single();
+            ice.Tick(0.02f);
+            ice.Tick(0.02f);
+            Assert.That(tee.enabled, Is.True);
+            Assert.That(PlayingNear(tee.transform.position), Is.EqualTo(1));
+
+            // Drop just above the surface so the shared high-speed bounce cannot satisfy this check.
+            var snow = InScene<Collider>().Single(c => c.name == "SnowTrap_01");
+            var ray = new Ray(snow.bounds.center + Vector3.up * 2f, Vector3.down);
+            Assert.That(snow.Raycast(ray, out var hit, 4f), Is.True);
+            var ball = manager.Ball;
+            var radius = ball.GetComponent<SphereCollider>().bounds.extents.y;
+            PlaceRestingBall(ball.GetComponent<Rigidbody>(), hit.point + Vector3.up * (radius + 0.04f));
+            ball.Hit(Vector3.down * 0.2f);
+            var landing = InScene<LakeBallSnow>().Single();
+            var deadline = Time.time + 1f;
+            while (landing.CatchCount == 0 && Time.time < deadline) yield return null;
+            Assert.That(landing.CatchCount, Is.EqualTo(1));
+            yield return new WaitForFixedUpdate();
+            Assert.That(PlayingNear(hit.point), Is.EqualTo(1));
+        }
+
+        int PlayingNear(Vector3 position) => InScene<GameplaySounds>().Single().GetComponentsInChildren<AudioSource>()
+            .Count(voice => voice.isPlaying && Vector3.Distance(voice.transform.position, position) < 0.1f);
+
+        [UnityTest]
         public IEnumerator SavedLake_StartsWithMenusAndExplore_AndRescueThenCupOpensTheExit()
         {
             var manager = InScene<LevelManager>().Single();
@@ -82,6 +123,7 @@ namespace Project3DGP.Game.Tests
             var deadline = Time.time + 1f;
             while (!rescue.IsMet && Time.time < deadline) yield return null;
             Assert.That(puzzle.State, Is.EqualTo(RescueState.Turning));
+            Assert.That(PlayingNear(rescue.transform.position), Is.EqualTo(2), "Lever chime plus the shared goal sound.");
             Assert.That(cup.Accepting, Is.False);
             yield return null;
             Assert.That(golem.State, Is.EqualTo(IceGolemState.TurningAway));
@@ -92,8 +134,10 @@ namespace Project3DGP.Game.Tests
             Assert.That(cup.Accepting, Is.True);
             yield return new WaitForSeconds(7.5f);
             Assert.That(golem.State, Is.EqualTo(IceGolemState.Distracted));
-            yield return new WaitForSeconds(1f);
+            var patrolDeadline = Time.time + 1f;
+            while (golem.State == IceGolemState.Distracted && Time.time < patrolDeadline) yield return null;
             Assert.That(golem.State, Is.Not.EqualTo(IceGolemState.Distracted));
+            Assert.That(PlayingNear(golem.transform.position), Is.EqualTo(1), "The end of the distraction signals patrol.");
             Assert.That(cup.Accepting, Is.True);
             cup.ForceMet();
             Assert.That(puzzle.State, Is.EqualTo(RescueState.Rescued));

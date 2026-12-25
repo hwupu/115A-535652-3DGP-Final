@@ -263,8 +263,18 @@ The Windy Desert is the second course. It is a sandy arena built from Kenney's M
 ## 10. Particle Systems ⚠️
 Snapshot + one-line description for **every** effect. Today there are 13 effects: 6 in L1 (Henry): impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies; 7 in L2 (Bahadir): wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks (L2 also reuses confetti and the cat "Zzz"). The L2 sandstorm is fog + a screen overlay, not a particle system. Table with triggers: `form-b-draft.md` §2.4. L3 has none yet (#41). ☐ **[SNAP]** each one
 
-## 11. Sound Effects ⚠️
-Table: sound, level, **when it is triggered**. Today there are ~18 shared/L1 cues (Henry) + 4 L2 sounds (Bahadir: storm wind loop near the wind zones, gate opening, golem "huh" when it notices the ball, golem kick) + 4 music tracks (menu, L1, L2 desert ambient, ending). L2 also plays the shared cues through `GameplaySounds` and the fanfare when the ball sinks. Table: `form-b-draft.md` §2.5 and `docs/audio/sound-list.md`. L3: none wired yet (#73). ☐
+## 11. Sound Effects
+
+The [sound inventory](form-b-draft.md#25-sound-inventory-for-report-11) and [event list](../audio/sound-list.md) cover shared gameplay, menus, and level effects. All three levels use `GameplaySounds`. Windy Desert adds wind, a gate creak, and two golem sounds. Frozen Lake reuses the notice and kick and adds four effects of its own (#73).
+
+| Frozen Lake effect | Trigger |
+|---|---|
+| Ice fracture | The first visible crack spreads by the tee after the player spends ten seconds of the danger budget. |
+| Snow crunch | A snow trap stops a rolling or falling ball. The sound plays once where the ball sticks. |
+| Rescue chime | The ball trips the rescue switch for the first time in an attempt. |
+| Patrol restart | The golem's eight-second distraction expires and it resumes patrol. |
+
+Pongpat selected the four events. The team used OpenAI Sound and Codex to generate and mix the clips for the game. The background track, Sirkoto51’s *Ice Cavern Loop*, starts with the scene and follows the Music slider.
 
 ## 12. Technical Section (≥ 3 techniques) ✅ draft
 1. **Shot model with club profiles** (Henry): cycling power meter, accuracy cone with randomised yaw, per-club Power/Control/Accuracy ScriptableObjects; Rigidbody impulse and rest detection; last-valid-position reset.
@@ -319,7 +329,7 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 |---|---|
 | Henry | Shared contracts (#6), level skeleton + scene tools (#8, #85, #95), L1 greybox + art pass (#9, #74), input (#13), ball (#14), shot sequence (#15), clubs (#16), golfer avatar (#88), GameSession (#89), ball-hit goals (#22), cat FSM + escalation (#21, #31), HUD (#20, #78), main menu (#30), tutorial (#28), story pages (#51), leveling (#70), FX (#39), L1 sounds (#72), portal (#38), hamster animation (#36), tool/ball models + title (#139), ending animations (#141), god keys (#143), accessibility (#47), mini-exercise scaffolding (#69) |
 | Bahadir | Camera rig + explore mode with procedural walk cycle (#19), explore mode placed in L1 and L2 (#125, L3 open), mini-exercise 4.D.1 environment effects (#62), final build (#53). L2 Windy Desert (#171): level layout and art pass (#10, #75), environment zones in Core + explore mode reacts to them (#45), wind on the airborne ball (#23), tumbleweeds (Sketchfab model), hot plate + key + gate, sand golem model setup and FSM, 4 L2 sounds (#42), 7 L2 particle systems (#40), sandstorm escalation (#32), banner bonus, hole finish, L2 danger config + cat, *Magic > Level > Desert* tools, Edit/Play mode tests; mini-exercises 4.A.2 navigation (#61, code outside this repo), 4.B.1 A* (#63) and 4.B.2 AI characters (#64) |
-| Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). Open: #25, #26, #33, #41, #43, #44, #50, #73, #76 |
+| Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68), Frozen Lake audio (#73). Open: #25, #26, #33, #41, #43, #44, #50, #76 |
 
 ### 16.2 Lines of code per member ✅ (#82)
 From `tools/loc-by-author.sh` at commit `4f9d7e2` (`main`, 2026-12-13, after the L2 merge): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.

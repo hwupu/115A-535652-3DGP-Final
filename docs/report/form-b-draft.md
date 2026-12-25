@@ -13,6 +13,8 @@
 
 ---
 
+> **Audio update, 2026-12-25 (#73).** The sound rows below reflect the current Lake implementation. The Dec 15 snapshot and overall score estimates predate the Lake and golem merges (#176, #178).
+
 ## 0. Headline (2026-12-15)
 
 **L1 Sunny Garden and L2 Windy Desert are built and merged; L3 Frozen Lake is still the empty skeleton** (29 GameObjects, 1 light, no textures, no FX, no sounds, no NPC) after the Dec 14 feature freeze. L2: 532 GameObjects + 360 prefab instances (Kenney Mini Arena, Pirate Kit, Graveyard Kit), explore mode + camera rig, wind zones, tumbleweeds, hot plate + key + gate, sand golem (5-state FSM), banner bonus, running danger timer (250 s) with sandstorm escalation and the cat, 7 own particle effects, 4 own sounds, 3 lights. The hard rule "one level per member, totally different scenes and monsters" costs **−30 per missing level: −30 today (L3)**. Per-member items (particles, sounds) are now met by Henry and Bahadir, not by Pongpat.
@@ -44,7 +46,7 @@
 | 2 | Character leveling | ≥ 5 levels **and** ≥ 5 skills | 5 levels (XP 100/250/450/700); 3 clubs (Lv 1/2/4) + 2 shot skills: Steady Paws (Lv 3, power marker 1.5× slower), Eagle Eye (Lv 5, aim cone half as wide), #158 | **6** (5 levels, 5 skills) | ☐ |
 | 3 | Scene design ≥ 100 objects | ≥ 100 | L1 ✅ (541 + 903 prefab instances). L2 ✅ (532 + 360). L3: 29 skeleton objects | **4** (two of three levels) | ☐ |
 | 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 0 | **4** | ☐ |
-| 5 | Sound effects | ≥ 4 **per member** | Henry ~18 cues + 4 music tracks. Bahadir 4 (storm wind loop, gate opening, golem "huh", golem kick) + the shared cues. Pongpat 0 (no `GameplaySounds` in L3) | **4** | ☐ |
+| 5 | Sound effects | ≥ 4 **per member** | Henry ~18 shared and Garden cues. Bahadir 4 (wind, door, golem notice and kick). Pongpat 4 (ice fracture, snow catch, lever chime and patrol restart). Music excluded. | **6** | ☐ |
 | 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3 white placeholders | **3–4** | ☐ |
 | 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen (6). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
@@ -60,7 +62,7 @@
 Copy the items, with counts, into Form B:
 - **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Steady Paws skill (Lv 3), Mysterious wand (Lv 4), Eagle Eye skill (Lv 5).
 - **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks.
-- **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick.
+- **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick. **(Pongpat, 4)** — first ice fracture, snow catch, rescue switch chime, golem resuming patrol. Frozen Lake also plays Ice Cavern Loop.
 - **Misc (6):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending screen.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
 - **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4).
@@ -78,7 +80,7 @@ Copy the items, with counts, into Form B:
 | Level scene playable | ✅ | ✅ shots, explore mode, danger timer, cup | ❌ #11, #118 |
 | ≥ 100 objects, textured | ✅ | ✅ (#75) | ❌ #76 |
 | Particles ≥ 5 | ✅ 6 | ✅ 7 | ❌ #41 |
-| Sounds ≥ 4 | ✅ | ✅ 4 | ❌ #73 |
+| Sounds ≥ 4 | ✅ | ✅ 4 | ✅ 4 (#73) |
 | Monster (different per level) | ✅ cat | ✅ sand golem | ❌ guardian #26 |
 | FSM ≥ 4 states | ✅ cat | ✅ golem (5) + player mode (4) | ❌ guardian / puzzle |
 | NPC skills | 5 (cat) | ✅ 5 (golem) | ❌ #26 |
@@ -128,9 +130,13 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is already L3's 
 | 21 | Golem "huh" | L2 | The golem notices the resting ball (enters Chase) | Bahadir |
 | 22 | Golem kick | L2 | The golem's foot hits the ball | Bahadir |
 | — | Fanfare (reused) | L2 | The ball sinks into the cup (`DesertHoleFinish`) | Bahadir |
-| — | L3 ice crack, guardian hit, snow landing (#73) | L3 | | Pongpat ❌ |
+| 23 | Ice fracture | L3 | First fissure starts spreading near the tee | Pongpat |
+| 24 | Snow catch | L3 | Snow arrests a landing or roll-in | Pongpat |
+| 25 | Rescue chime | L3 | First hit on the rescue switch | Pongpat |
+| 26 | Patrol restart | L3 | The golem resumes patrol after eight seconds of distraction | Pongpat |
+| M5 | Ice Cavern Loop (Sirkoto51) | L3 | Scene start | Pongpat |
 
-\* shared cues, wired in L1 and L2 (`GameplaySounds`); not in L3 yet. All clips are third-party (Kenney, Freesound, FMA), listed in `CREDITS.md`.
+\* All three levels use `GameplaySounds`. L3 reuses 21 and 22 without counting them again. Effects 23–26 were generated with OpenAI Sound and edited for this game. See `CREDITS.md` for sources.
 
 ## 3. Individual bonus (LOC written by one member)
 

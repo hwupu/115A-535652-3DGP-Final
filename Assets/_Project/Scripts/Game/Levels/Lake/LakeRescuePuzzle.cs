@@ -1,3 +1,4 @@
+using Project3DGP.Game.Effects;
 using Project3DGP.Game.Golf;
 using Project3DGP.Game.Scoring;
 using UnityEngine;
@@ -15,6 +16,20 @@ namespace Project3DGP.Game.Levels.Lake
     {
         [SerializeField] Cup cup;
         BallHitTarget _lever;
+
+        void OnEnable()
+        {
+            _lever = GetComponent<BallHitTarget>();
+            _lever.Reached += OnSwitchHit;
+        }
+
+        void OnDisable()
+        {
+            if (_lever != null) _lever.Reached -= OnSwitchHit;
+        }
+
+        // The lever latches before this puzzle's own Reached event (the end of the turn).
+        void OnSwitchHit(LevelGoal lever) => GameplaySounds.PlayExtra(LakeSounds.RescueChime, lever.transform.position);
 
         // Read the existing goal latches so even a reset partway through the turn takes effect immediately.
         public RescueState State
