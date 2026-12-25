@@ -1,6 +1,6 @@
 # Final report: DRAFT for paper review (#83)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`558c720`). All three levels are merged, including the L3 ice golem (#178) and sounds (#179). Print it, mark it up, and put corrections back in #83.
+> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`). All three levels, the princess rescue in the Ending (#183) and the score formula (#184) are merged. Print it, mark it up, and put corrections back in #83.
 > The real report is written in the **instructor's Word template** and submitted as a PDF. This draft collects the content in the template's order and flags what is still missing.
 > Legend: ✅ content ready · ⚠️ partial / needs numbers or snapshots · ❌ missing · **[SNAP]** = screenshot to capture · **☐** = review box.
 > Requirements: `docs/references/course/report-template.md`. Sibling drafts: `form-a-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
@@ -26,7 +26,7 @@
 | 4 | Game Control | 2% | | ✅ |
 | 5 | Game Play | 5% | | ✅ draft |
 | 6 | System Configuration | 2% | | ✅ |
-| 7 | System Architecture | 5% | **≥ 15 components**, diagram | ✅ draft (26) |
+| 7 | System Architecture | 5% | **≥ 15 components**, diagram | ✅ draft (27) |
 | 8 | Component Description | 8% | | ✅ draft |
 | 9 | Game Levels | 8% | **≥ 200 words + ≥ 4 snapshots per level** | L1 ✅ text · L2 ⚠️ AI draft from the merged scene, Bahadir confirms · L3 has four snapshots and draft text for Pongpat to review |
 | 10 | Particle Systems | 5% | snapshots + description of **all** | 18 listed. L3 snapshots included, L1 and L2 pending. |
@@ -242,7 +242,8 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 | 24 | `LakeIceDanger` + `LakeCrackSpread`, `LakeBreakthrough`, `LakeBallSnow`, `LakePlayerIceMotion` + `CharacterSurfaceMotion` (Core) | Pongpat | L3: growing fractures, slippery patches and a time-out plunge (#33, #41); snow stops the ball with a puff; the hamster slides on ice |
 | 24b | `LakeIceGolem` + `LakeRescuePuzzle` | Pongpat | L3 guardian NPC, 7-state FSM: patrols a 26 m route on the NavMesh, chases a resting ball within 12 m, kicks it, turns away for 8 s when the switch is hit. The turn arms a second switch beyond the east opening. Hitting it opens the cup (#26, #35, ADR-0021) |
 | 25 | `GodKeys` | Henry + Pongpat (F6 via LevelManager) | Demo cheats F1–F7 |
-| 26 | Magic Editor tools | all | Repeatable scene setup from the menu (ADR-0011), e.g. *Add Level Systems* (Pongpat), *Set Up Desert Golem* and *Magic > Level > Desert* (Bahadir), showcase scenes (Henry) |
+| 26 | `EndingRescue` + `EndingCredits` | Pongpat | 7.8-second skippable rescue before the run totals: the ball opens the tower, the cat chases it and the princess escapes; scrollable credits read from `CREDITS.md` (#50, ADR-0023) |
+| 27 | Magic Editor tools | all | Repeatable scene setup from the menu (ADR-0011), e.g. *Add Level Systems* (Pongpat), *Set Up Desert Golem* and *Magic > Level > Desert* (Bahadir), showcase scenes (Henry) |
 
 ## 9. Game Levels (≥ 200 words + ≥ 4 snapshots per level)
 
@@ -324,13 +325,13 @@ Pongpat selected the four events. The team used OpenAI Sound and Codex to genera
 Copy from `fsm-draft.md` (table + diagrams).
 
 ## 14. GitHub: development history of each member ⚠️
-Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 94 non-merge commits and 81 merged PRs on `main` (2026-12-26).
+Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 100 non-merge commits and 87 merged PRs on `main` (`080dba6`, 2026-12-26).
 
 | Member | GitHub | Commits on `main` | Merged PRs | ☐ |
 |---|---|---|---|---|
-| Henry | @hwupu | 78 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 65 | ☐ |
+| Henry | @hwupu | 79 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 66 | ☐ |
 | Bahadir | @bahadir-koksal | 3 (the L2 work arrived as one squash merge, #171) | 3 | ☐ |
-| Pongpat | @empongpat | 13 (most of the L3 work arrived as one squash merge, #176) | 13 | ☐ |
+| Pongpat | @empongpat | 18 (most of the L3 work arrived as one squash merge, #176) | 18 | ☐ |
 
 Commits without merge commits; merged PRs by author.
 
@@ -365,12 +366,12 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). L3 Frozen Lake (#176): expanded course (#118), ice danger escalation (#33), ice walking, snow catches, landscape, ice/snow/granite textures, weather, *Magic > Level > Lake* tools with Edit/Play mode tests; ice golem + rescue puzzle (#26, #178); 4 L3 sounds and level audio (#73, #179), five Lake particle effects and the time-out plunge (#41), twilight lighting, textured props and four report captures (#76), skippable rescue and credits in Ending (#50), level scoring (#43). Not finished: save & load (#44), balance (#46) |
 
 ### 16.2 Lines of code per member ✅ (#82)
-From `tools/loc-by-author.sh` at commit `558c720` (`main`, 2026-12-25): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
+From `tools/loc-by-author.sh` at commit `080dba6` (`main`, 2026-12-26): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
 
 | Member | Game | Core | Editor tools | Mini-exercises | Tests | **Code lines (all)** |
 |---|---|---|---|---|---|---|
 | Henry | 4,869 | 929 | 8,974 | 759 | 1,913 | **17,444** (21,741) |
-| Pongpat | 1,409 | 417 | 7,734 | 1,015 | 8,419 | **18,994** (20,984) |
+| Pongpat | 1,801 | 417 | 8,892 | 1,015 | 9,009 | **21,134** (23,309) |
 | Bahadir | 1,129 | 465 | 703 | 971 | 168 | **3,436** (4,453) |
 
 ☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 5,798 · Pongpat 1,826 · Bahadir 1,594.
@@ -397,7 +398,7 @@ From `tools/loc-by-author.sh` at commit `558c720` (`main`, 2026-12-25): `git bla
 | 6 FX, anim, sound | Nov 30 | L1 FX/SFX, portal, hamster animation | ⚠️ |
 | 7 Integration & QA | Dec 7 | Art passes, HUD additions, misc menus | ⚠️ LevelManager merged (#166), shot skills, showcase scenes; L3 not merged yet |
 | 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | ⚠️ L2 merged Dec 13 (#171) with explore mode in L1 and L2; L3 missed the freeze; mini-exercises: all 4 for every member |
-| 9 Final | Dec 28 | Presentation, report, video | L3 merged Dec 24 (#176), its golem and sounds Dec 25 (#178, #179) ☐ complete at submission |
+| 9 Final | Dec 28 | Presentation, report, video | L3 merged Dec 24 (#176), its golem and sounds Dec 25 (#178, #179); last particles, second switch, twilight art pass, rescue and scoring Dec 26 (#180–#184) ☐ complete at submission |
 
 ☐ Add a burn-up or issues-closed-per-week chart **[SNAP]** (GitHub Insights).
 
@@ -414,7 +415,7 @@ Ideas: accessibility work (HUD contrast, non-colour-only hazards, volume; #47); 
 
 ## 20. Discussion, Limitation, and Future Work ✅ draft
 - **Discussion:** the hidden time budget made a turn-based sport feel tense; the cat FSM makes the danger visible without extra UI.
-- **Limitations:** ☐ update at submission. As of 2026-12-26: save/load is not connected to the game, so Continue stays disabled (#44); L3 still needs a full playthrough for balance; no packaged build yet; the minimap icon is stretched under non-uniformly scaled, rotated parents (L2 works around it).
+- **Limitations:** ☐ update at submission. As of 2026-12-26: save/load is not connected to the game, so Continue stays disabled (#44); no full playthrough by hand is recorded yet, and the time budgets still need balancing (#46); no packaged build yet; the minimap icon is stretched under non-uniformly scaled, rotated parents (L2 works around it).
 - **Future work:** more levels and clubs, a pitch angle for shots, multiplayer, more NPC skills, a level editor.
 
 ## 21. Conclusion ✅ draft

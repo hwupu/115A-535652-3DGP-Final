@@ -1,6 +1,6 @@
 # Form A (presentation and slides): DRAFT plan for paper review (#54)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`558c720`; all three levels merged, L3 golem and sounds included). Print it, mark it up, and put decisions back in #54.
+> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`; all three levels, the Ending rescue and scoring merged). Print it, mark it up, and put decisions back in #54.
 > The TAs fill in Form A itself. We hand it in on paper with the group ID, names and student IDs. This draft is our **plan to score full marks on it**: slide list, speakers, evidence to capture, and the live-demo script.
 > Rubric: `docs/references/course/rubric-form-a-presentation.md`. Sibling drafts: `final-report-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
 
@@ -53,7 +53,7 @@ Each missing item costs **−5**. Status: ✅ material exists · ⚠️ partial 
 | 6 | System architecture diagram (≥ 10 components) | 5 | Diagram from report §7 (≥ 15 components) | Henry | ✅ draft | ☐ |
 | 7 | Game levels (10 pts): **per level** ~30 s video, design explanation, **≥ 2 images**, layout, **subgoal** | 10 | **L1**: subgoal = splash trap (bonus) → cup → garden portal. **L2**: subgoal = banner button (bonus, level up); wind on the flying ball, hot plate → key → gate, sand golem kicks resting balls, sandstorm as time runs out, cup ☐ Bahadir: confirm the subgoal and goal order. **L3**: subgoal = bank shot to the rescue switch (the ice golem turns away), two doglegs with snow traps, east lever to unlock the cup, cracks and slippery patches as time runs out, cup, exit to the Ending. | each owner | L1 ✅ · L2 ✅ · L3 has [four snapshots](final-report-draft.md#93-level-3-frozen-lake-pongpat) and the [layout](../images/lake-expanded-course-plan.svg). The level video is pending. | ☐ |
 | 8 | Sound effects | 5 | **Play** the sounds and show the trigger event (clip or image). List in report §11. | each owner | ✅ all levels ready; clips to record | ☐ |
-| 9 | Particle systems | 5 | **Video clips required** | each owner | L1 and L2 ready. L3 has five clips and a 16-second reel (#41). | ☐ |
+| 9 | Particle systems | 5 | **Video clips required** | each owner | L1 and L2 ready. L3 has five clips and a 16-second reel (#41) ☐ not in the repo: Pongpat shares the files. | ☐ |
 | 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Candidates: (a) shot model: aim cone + cycling power meter + club profiles (Henry, `ShotController.cs`); (b) cat FSM driven by the danger timer (Henry, `CatAlertMachine.cs`); (c) explore-mode camera rig (Bahadir, `CameraRig.cs`, `PlayerModeController.cs`, in all levels); (d) danger timer with shot-cost jumps (Pongpat, `DangerManager.cs`) and level flow (`LevelManager.cs`); (e) environment zones through `IEnvironmentTarget`, the golem FSM and the danger-driven sandstorm (Bahadir, `DesertSandstorm.cs`); (f) growing ice fractures and ice walking (Pongpat, `LakeCrackSpread.cs`, `CharacterSurfaceMotion.cs`); A* stays in mini-exercise 4.B.1. ☐ pick the one shown in code | all | ⚠️ | ☐ |
 | 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | See `fsm-draft.md`. Proposed: Cat (in detail), Danger, Golem (or Player mode) | Pongpat? ☐ | ✅ draft | ☐ |
 | 12 | Workload distribution (10 pts) | 10 | Work items per member + **LOC per member** (#82) + contribution % | Pongpat? ☐ | ✅ #82 numbers in report §16.2 (re-run before the talk) | ☐ |
@@ -84,11 +84,11 @@ God keys (#143, `Scripts/Game/Flow/GodKeys.cs`, Editor and development builds on
 | F7 | Mark the level finished and load the Ending |
 
 Draft script (narrate while playing; ~5 min):
-1. Main menu: settings, character selection, load (misc items). ☐
+1. Main menu: story intro, settings (misc items). There is no character selection, and *Continue* stays disabled until save/load exists (#44). ☐
 2. **L1 Sunny Garden** (Henry): walk to the ball, aim + power, one real shot (sound + impact particles), F2/F3 to show the cat states, F5 for the trap splash + level up + unlocked club, F5 for the hole in one → portal. ☐
 3. **L2 Windy Desert** (Bahadir): walk in explore mode and switch camera views (V), a lofted shot through the wind, hot-plate jump to the key → gate opens, hit the banner button, let the golem kick a resting ball, F2/F3 for the sandstorm, sink the cup (ball sinks, confetti, fanfare). ☐ Bahadir: check that F5 also works in L2
 4. **L3 Frozen Lake** (Pongpat): show the snowfall and gusts, walk and slide on the ice, roll a shot to show the skid, let the ice golem kick a resting ball, bank shot to the rescue switch (chime, golem turns away), hit the east lever to open the cup, land one ball on snow (puff, ball stops), F2/F3 for the cracks, flying chips and slippery patches, F5 for the hole in one → exit. Use F6 on a second run to show the ice breaking under the hamster and the splash before Retry. ☐ Pongpat: rehearse; check F5 in L3
-5. Ending: princess rescue. ☐
+5. Ending: princess rescue (7.8 s; do **not** press Space or Esc, they skip it), then the scores per level and the total, then *Credits*. ☐
 6. Show one time-up (F6) for the defeat animation and the retry dialog. ☐
 7. Checklist pass: every Form B item ticked in `form-b-draft.md` must have been **seen** during the demo. ☐
 
@@ -100,7 +100,7 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 |---|---|
 | Henry | `Golf/ShotController.cs`, `Golf/GolfBall.cs`, `Levels/Garden/CatAlertMachine.cs` + `GardenCat.cs`, `UI/HudView.cs`, `Session/GameSession` (XP + unlocks), `Flow/GodKeys.cs` |
 | Bahadir | `Cameras/CameraRig.cs`, `Explore/PlayerModeController.cs`, `Core/Environment/*` (zones, `IEnvironmentTarget`, `DriftRespawner`), `Levels/Desert/DesertGolem.cs`, `DesertKey.cs`, `DesertDoor.cs`, `DesertSandstorm.cs`, `DesertHoleFinish.cs`, 4.B.1 `AStarPathfinder.cs` |
-| Pongpat | `Danger/DangerManager.cs`, `Flow/LevelManager.cs`, `Scoring/*` (cup, strokes), save/load, `Levels/Lake/LakeIceGolem.cs`, `LakeRescuePuzzle.cs`, `LakeIceDanger.cs`, `LakeCrackSpread.cs`, `LakeBallSnow.cs`, `Core/Movement/CharacterSurfaceMotion.cs` |
+| Pongpat | `Danger/DangerManager.cs`, `Flow/LevelManager.cs`, `Scoring/*` (cup, strokes), save/load, `Levels/Lake/LakeIceGolem.cs`, `LakeRescuePuzzle.cs`, `LakeIceDanger.cs`, `LakeCrackSpread.cs`, `LakeBallSnow.cs`, `LakeBreakthrough.cs`, `EndingRescue.cs`, `Core/Movement/CharacterSurfaceMotion.cs` |
 
 ## 5. Open questions (mark on paper)
 
