@@ -4,6 +4,7 @@ Third-party content used in this project. Keep in sync with `docs/assets.md` (th
 
 | Asset | Author / Publisher | Source | License |
 |-------|--------------------|--------|---------|
+| Frozen Lake rescue and credits (#50) | Pongpat (@empongpat) + Codex | Unity scene choreography, gate and credits panel | Original project work. Reused characters, golf ball, scenery, effects, sound and UI retain their listed licenses. |
 | Frozen Lake north challenge course, weather extension and course-plan SVG | Pongpat (@empongpat) + Codex | Original Magic-authored layout and source-derived diagram; existing registered Lake meshes/textures/particle material reused | Original project work; existing reused licenses unchanged |
 | README cover image | Henry (@hwupu), generated with Google Gemini | AI-generated | Own use |
 | Character reference art (docs only) | Google Gemini (AI-generated) | AI-generated | AI-generated, own use |

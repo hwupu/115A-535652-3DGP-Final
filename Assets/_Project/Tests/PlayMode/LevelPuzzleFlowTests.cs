@@ -119,11 +119,19 @@ namespace Project3DGP.Game.Tests
             yield return FinishHole();
 
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(GameScenes.Ending));
-            Assert.That(Find<EndingView>().isActiveAndEnabled, Is.True);
+            var rescue = Find<EndingRescue>();
+            var view = SceneManager.GetActiveScene().GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<EndingView>(true)).Single();
+            Assert.That(view.isActiveAndEnabled, Is.False, "The rescue should play before the totals.");
+            rescue.Tick(8f);
+            yield return null;
+            Assert.That(view.isActiveAndEnabled, Is.True);
             Assert.That(GameSession.Instance, Is.SameAs(_session));
             var results = _session.Data.RunResults;
             Assert.That(results.Select(r => r.LevelId), Is.EqualTo(new[] { GameScenes.FirstLevel, "L2_Desert", "L3_Lake" }));
             Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 3, 3, 3 }));
+            Assert.That(view.transform.Find("Summary").GetComponent<UnityEngine.UI.Text>().text,
+                Is.EqualTo(EndingView.Format(results)));
         }
 
         IEnumerator StartLevel(string name)

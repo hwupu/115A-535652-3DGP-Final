@@ -398,7 +398,16 @@ namespace Project3DGP.Game.Tests
             Assert.That(closest, Is.LessThan(0.2f), "The avatar must really reach the gate target before the scene changes.");
             Assert.That(_endingLoaded, Is.True, "The real LevelManager.LoadNext callback must load Ending for L3.");
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(GameScenes.Ending));
-            Assert.That(InScene<EndingView>(_ending), Has.Length.EqualTo(1));
+            var view = InScene<EndingView>(_ending).Single();
+            var rescue = InScene<EndingRescue>(_ending).Single();
+            Assert.That(rescue.isActiveAndEnabled, Is.True);
+            Assert.That(view.gameObject.activeSelf, Is.False);
+            rescue.GetComponentInChildren<UnityEngine.UI.Button>().onClick.Invoke(); // Skip
+            yield return null;
+            Assert.That(rescue.gameObject.activeSelf, Is.False);
+            Assert.That(view.isActiveAndEnabled, Is.True);
+            Assert.That(view.transform.Find("Summary").GetComponent<UnityEngine.UI.Text>().text,
+                Is.EqualTo(EndingView.Format(GameSession.Instance.Data.RunResults)));
             Assert.That(GameSession.Instance.Data.RunResults.Any(result => result.LevelId == "L3_Lake" && result.Strokes == 2), Is.True);
             LogAssert.NoUnexpectedReceived();
         }

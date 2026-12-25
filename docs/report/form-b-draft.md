@@ -17,12 +17,11 @@
 
 **All three levels are built and merged.** L3 Frozen Lake (#176) launched with ice / snow / granite textures, a rescue switch → cup → exit goal chain, a running danger timer (180 s) with spreading cracks, slippery patches and a collapsing walkway, explore mode + camera rig, `LevelManager`, HUD and three initial particle effects.
 
-Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 sounds + music** (#179). The ball skid and fracture chips (#41) bring L3 to five distinct effects.
+Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 sounds + music** (#179). The ball skid and fracture chips (#41) bring L3 to five distinct effects. The Ending now plays the rescue before the totals and offers scrollable credits (#50).
 
 **What is still missing (all Pongpat's issues):**
 1. **Score is always 0** (#43): `ScoreKeeper.BuildResult` returns `score: 0`, so the Ending shows "0 points" on every line. Not a Form B item, but everyone sees it in the demo.
 2. **Save/load** (#44): no save component on `GameSession`, so *Continue* and *Save* are disabled. Item 7 has 6 misc items without it.
-3. **Rescue sequence** in the Ending (#50): today a victory pose with the princess and the totals.
 
 Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "totally different" monsters. In the demo, show what only the ice golem does: it guards the switch and turns away when the switch is hit.
 
