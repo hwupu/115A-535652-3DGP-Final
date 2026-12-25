@@ -108,4 +108,4 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 2. ☐ Speaker split and order (§1).
 3. ☐ Who records and edits the teaser (1–3 min) and the long E3 video (3–5 min)?
 4. ☐ Which technique is explained with source code (§2 #10)?
-5. ✅ L2 merged and finishable. ✅ L3 merged (#176). ☐ Someone must finish L3 by hand, tee to Ending, before the rehearsal: Pongpat lists the full playthrough and the Windows check as pending. ✅ Five L3 particle effects captured (#41). ☐ The Ending shows "0 points" until the score formula is in (#43).
+5. ✅ L2 merged and finishable. ✅ L3 merged (#176). ☐ Someone must finish L3 by hand, tee to Ending, before the rehearsal: Pongpat lists the full playthrough and the Windows check as pending. ✅ Five L3 particle effects captured (#41). ✅ Ending shows the level scores and run total (#43). Use the cup or F5 for a scored finish. F7 skips scoring for the unfinished hole.

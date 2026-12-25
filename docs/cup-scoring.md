@@ -1,4 +1,4 @@
-# Cup and strokes (#18)
+# Cup, strokes and scoring (#18, #43)
 
 The approved [goal and score contract](architecture.md#46-goal-and-score--pongpat) uses
 `LevelGoal.Reached` for one goal and `LevelGoals.AllMet` for the whole hole. These are the ticket's
@@ -16,8 +16,9 @@ Use `ResetGoals` for a whole-hole retry rather than resetting individual goals i
 
 `ScoreKeeper` implements the read-only `IStrokeCounter` contract. Each call to `CountStroke(ShotInfo)`
 adds one stroke and raises `StrokesChanged`; `ResetScore` publishes zero. `BuildResult` snapshots the
-component's own scene name, stroke count and supplied remaining seconds. The numeric `Score` is zero
-until the formula in #43 is implemented. Separate level instances have independent counts.
+component's own scene name, stroke count and supplied remaining seconds. Each completed level earns
+10,000 points minus 300 per stroke plus one per whole second left, with a minimum of zero.
+Separate level instances have independent counts.
 
 ## In Unity
 
@@ -41,7 +42,7 @@ until the formula in #43 is implemented. Separate level instances have independe
    at the intended hole, and one `ScoreKeeper` under Systems. L1 has only the cup for now. Keep any authored
    Lake switch or Desert goals in the goal group. Rerun the tool and verify no duplicates or moved objects.
 4. In **Window > General > Test Runner > PlayMode**, run `ScoringTests`. The tests exercise real ball-trigger
-   contacts, repeated entry, child colliders, goal ordering/retry and independent results for the three level
+   contacts, repeated entry, child colliders, goal ordering/retry, score boundaries and independent results for the three level
    names. To try ball contact in a greybox with empty player slots, first run **Magic > Level > Add Ball, Shot
    and Avatar**. A closed cup ignores a passing ball; return to it after every other goal is met.
    The EditMode `LevelScoringSetupTests` also verifies setup/reruns/Undo on disposable previews of all
@@ -65,7 +66,7 @@ goals.AllMet += OnAllGoalsMet;
 
 On completion, pause danger before a later ball-rest notification, disable shooting, build the result
 with `score.BuildResult(danger.RemainingSeconds)`, record it in `GameSession`, publish `LevelCompleted`,
-and open the exit. Retry resets both score and goals (or reloads the scene). These actions, automatic
-walking and scene transitions belong to #27. The current `AvatarWiring_TEMP` still returns null for
-`ILevelFlow.Strokes`, so placing the new components alone does not display strokes in the production HUD
-or open the exit. The #18 tests explicitly wire the public scoring APIs to verify that handoff.
+and open the exit. Retry reloads the scene with fresh goals and strokes. The hamster walks through
+the gate after L1 and L2. After L3, Ending displays each score and the sum for the run.
+Use a real finish or F5 to check scoring. The F7 development shortcut can insert a zero-point
+entry for an unfinished level because it bypasses `BuildResult`.

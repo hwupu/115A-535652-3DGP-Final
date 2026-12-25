@@ -130,8 +130,11 @@ namespace Project3DGP.Game.Tests
             var results = _session.Data.RunResults;
             Assert.That(results.Select(r => r.LevelId), Is.EqualTo(new[] { GameScenes.FirstLevel, "L2_Desert", "L3_Lake" }));
             Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 3, 3, 3 }));
-            Assert.That(view.transform.Find("Summary").GetComponent<UnityEngine.UI.Text>().text,
-                Is.EqualTo(EndingView.Format(results)));
+            foreach (var result in results)
+                Assert.That(result.Score, Is.EqualTo(9_100 + Mathf.FloorToInt(result.RemainingSeconds)), result.LevelId);
+            var summary = view.transform.Find("Summary").GetComponent<UnityEngine.UI.Text>().text;
+            Assert.That(summary, Is.EqualTo(EndingView.Format(results)));
+            StringAssert.EndsWith($"{results.Sum(r => r.Score)} points", summary);
         }
 
         IEnumerator StartLevel(string name)

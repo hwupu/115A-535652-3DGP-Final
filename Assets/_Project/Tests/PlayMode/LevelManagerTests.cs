@@ -293,7 +293,9 @@ namespace Project3DGP.Game.Tests
             Assert.That(failures, Is.Zero);
             Assert.That(result.Strokes, Is.EqualTo(1));
             Assert.That(result.RemainingSeconds, Is.Zero);
+            Assert.That(result.Score, Is.EqualTo(9_700));
             Assert.That(_session.Data.RunResults.Count, Is.EqualTo(1));
+            Assert.That(_session.Data.RunResults[0].Score, Is.EqualTo(result.Score));
             Assert.That(_session.Xp, Is.EqualTo(100));
             Assert.That(_exit.IsOpen && _avatar.IsWalking, Is.True);
             Assert.That(_danger.IsRunning || _shot.InputEnabled || _input.GameplayEnabled, Is.False);
