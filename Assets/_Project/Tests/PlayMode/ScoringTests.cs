@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Project3DGP.Game.Tests
 {
-    /// <summary>Ticket #18: real cup trigger contacts, cup-last goals, retry and the HUD stroke contract.</summary>
+    /// <summary>Real cup triggers, cup-last goals, retry, HUD strokes and level scores (#18, #43).</summary>
     public class ScoringTests
     {
         readonly List<GameObject> _objects = new();
@@ -355,9 +355,37 @@ namespace Project3DGP.Game.Tests
             Assert.That(completions, Is.EqualTo(1));
             Assert.That(completedResult.Value.Strokes, Is.EqualTo(1));
             Assert.That(completedResult.Value.RemainingSeconds, Is.EqualTo(37.5f));
+            Assert.That(completedResult.Value.Score, Is.EqualTo(9_737));
             Assert.That(completedResult.Value.LevelId, Is.EqualTo(score.gameObject.scene.name));
             score.CountStroke(default);
             Assert.That(completedResult.Value.Strokes, Is.EqualTo(1), "a result remains a snapshot of completion");
+        }
+
+        [Test]
+        public void Score_OneFewerStrokeBeatsEvenTheLongestTimeBonus()
+        {
+            var score = Track(new GameObject("Score")).AddComponent<ScoreKeeper>();
+            score.CountStroke(default);
+            var fewerStrokes = score.BuildResult(0f);
+            score.CountStroke(default);
+            var faster = score.BuildResult(250f);
+
+            Assert.That(fewerStrokes.Score, Is.GreaterThan(faster.Score));
+        }
+
+        [TestCase(3, 37.99f, 9_137)]
+        [TestCase(3, 38f, 9_138)]
+        [TestCase(34, 201f, 1)]
+        [TestCase(34, 0f, 0)]
+        public void Score_CountsWholeSecondsThenClampsTotal(int strokes, float seconds, int expected)
+        {
+            var score = Track(new GameObject("Score")).AddComponent<ScoreKeeper>();
+            for (int i = 0; i < strokes; i++)
+                score.CountStroke(default);
+
+            var result = score.BuildResult(seconds);
+            Assert.That(result.Score, Is.EqualTo(expected));
+            Assert.That(result.RemainingSeconds, Is.EqualTo(seconds));
         }
 
         [Test]

@@ -62,4 +62,4 @@ are never used as reference sources. Contracts remain in [architecture §4.7](ar
 After the human reports setup/testing done, inspect the generated scene/prefab/meta diffs and
 `~/Library/Logs/Unity/Editor.log` for compile/runtime errors before committing. Include the prompt log
 and registered prefab assets in the linked #124/#27 PR, and tell Henry and Bahadir about their shared
-framework additions. The score formula remains #43.
+framework additions. See [architecture §4.6](architecture.md#46-goal-and-score--pongpat) for scoring.

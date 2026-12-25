@@ -249,7 +249,7 @@ public readonly struct LevelResult
     public readonly string LevelId;          // "L1_Garden"
     public readonly int Strokes;
     public readonly float RemainingSeconds;
-    public readonly int Score;               // formula in #43
+    public readonly int Score;               // points for this completed level
 }
 
 public class ScoreKeeper : MonoBehaviour, IStrokeCounter    // IStrokeCounter = Strokes + StrokesChanged (HUD)
@@ -264,6 +264,15 @@ public class ScoreKeeper : MonoBehaviour, IStrokeCounter    // IStrokeCounter = 
 ```
 
 Implementation (#22): the `LevelGoal` base is in `Scoring/LevelGoal.cs`, written by Henry so `BallHitTarget` could use it. Pongpat owns it from here and builds `Cup` and `LevelGoals` on it. Subclasses call `MarkMet()`, which is ignored if the goal is already met or `Accepting` is false. They can override `OnMet`/`OnGoalReset` to show the change. `BallHitTarget` (`Golf/`) is met when the `GolfBall` touches its collider (solid or trigger), and it can show/hide objects and flip a part. Placeholder prefabs: `Prefabs/Course/BranchTarget` and `Prefabs/Course/Lever`. You can try both in *Magic > Game > Open Shot Test Area*. Level 1 has **only the cup for now** (PO, 2026-10-28).
+
+**Scoring (#43).** When the last goal is met, `ScoreKeeper.BuildResult` awards
+`max(0, 10000 − 300 × Strokes + floor(RemainingSeconds))` points. The timer has already charged
+the winning shot. Three strokes with 37.9 seconds left earn 9,137 points. A winning shot at zero
+seconds still earns the completion points less the stroke cost.
+
+The longest current timer is 250 seconds, so saving one stroke always beats the entire time bonus
+on the same course. The result keeps the exact time for tie breaks (§4.9). Ending sums the three
+individual scores after L3. XP follows its own rules.
 
 ### 4.7 Level flow — Pongpat
 ```csharp
@@ -492,6 +501,8 @@ sequenceDiagram
 
 - **L3 rescue switch and ice golem** (Pongpat, 2026-12-25, [ADR-0020](decisions/0020-lake-ice-golem.md)). The lever's BallHitTarget and LakeRescuePuzzle are separate prerequisites under LevelGoals. On contact the golem turns away, completing the second prerequisite, then remains distracted for eight seconds. Under [ADR-0021](decisions/0021-lake-chained-switches.md) (#35, Pongpat, 2026-12-26), the completed turn arms EastSwitch. It ignores earlier hits and remains available after patrol resumes. A ball hit on EastSwitch unlocks the cup until Retry. As in L2, a golem may call GolfBall.Hit on a resting ball while the player is walking. Only player shots raise ShotTaken and incur stroke and shot-time costs. This exception to the caller rule in §4.1 needs Henry's review.
 - **Ending rescue** (Pongpat, 2026-12-26, [ADR-0023](decisions/0023-ending-rescue.md)). After the winning shot and exit walk, Sir Grumblepaws chases the ball, the princess escapes and the cat rolls it back. The run totals follow the sequence. Credits reads the root register, packaged in StreamingAssets for desktop builds.
+
+- **Level scoring** (Pongpat, 2026-12-26, [ADR-0024](decisions/0024-level-scoring.md)). Fewer strokes take priority on every current course. Each whole second left earns one bonus point (§4.6).
 
 ## 7. Open questions
 - Real name and look of the Mysterious tool.
