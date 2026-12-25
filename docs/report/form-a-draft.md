@@ -53,7 +53,7 @@ Each missing item costs **−5**. Status: ✅ material exists · ⚠️ partial 
 | 6 | System architecture diagram (≥ 10 components) | 5 | Diagram from report §7 (≥ 15 components) | Henry | ✅ draft | ☐ |
 | 7 | Game levels (10 pts): **per level** ~30 s video, design explanation, **≥ 2 images**, layout, **subgoal** | 10 | **L1**: subgoal = splash trap (bonus) → cup → garden portal. **L2**: subgoal = banner button (bonus, level up); wind on the flying ball, hot plate → key → gate, sand golem kicks resting balls, sandstorm as time runs out, cup ☐ Bahadir: confirm the subgoal and goal order. **L3**: subgoal = bank shot to the rescue switch (the ice golem turns away, the cup unlocks), then two doglegs with snow traps, cracks and slippery patches as time runs out, cup, exit to the Ending. | each owner | L1 ✅ · L2 ✅ · L3 ✅ (videos + images to capture; layout image: `docs/images/lake-expanded-course-plan.svg`) | ☐ |
 | 8 | Sound effects | 5 | **Play** the sounds and show the trigger event (clip or image). List in report §11. | each owner | ✅ all levels ready; clips to record | ☐ |
-| 9 | Particle systems | 5 | **Video clips required** (not stills). | each owner | ⚠️ L1 + L2 ready, L3 has 3 of 5 (#41) | ☐ |
+| 9 | Particle systems | 5 | **Video clips required** | each owner | L1 and L2 ready. L3 has five clips and a 16-second reel (#41). | ☐ |
 | 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Candidates: (a) shot model: aim cone + cycling power meter + club profiles (Henry, `ShotController.cs`); (b) cat FSM driven by the danger timer (Henry, `CatAlertMachine.cs`); (c) explore-mode camera rig (Bahadir, `CameraRig.cs`, `PlayerModeController.cs`, in all levels); (d) danger timer with shot-cost jumps (Pongpat, `DangerManager.cs`) and level flow (`LevelManager.cs`); (e) environment zones through `IEnvironmentTarget`, the golem FSM and the danger-driven sandstorm (Bahadir, `DesertSandstorm.cs`); (f) growing ice fractures and ice walking (Pongpat, `LakeCrackSpread.cs`, `CharacterSurfaceMotion.cs`); A* stays in mini-exercise 4.B.1. ☐ pick the one shown in code | all | ⚠️ | ☐ |
 | 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | See `fsm-draft.md`. Proposed: Cat (in detail), Danger, Golem (or Player mode) | Pongpat? ☐ | ✅ draft | ☐ |
 | 12 | Workload distribution (10 pts) | 10 | Work items per member + **LOC per member** (#82) + contribution % | Pongpat? ☐ | ✅ #82 numbers in report §16.2 (re-run before the talk) | ☐ |
@@ -80,14 +80,14 @@ God keys (#143, `Scripts/Game/Flow/GodKeys.cs`, Editor and development builds on
 | F1 | Show / hide the god-keys helper line at the top left (#163) |
 | F2 / F3 | Jump the danger timer to Warning / Critical (cat twitches / searches) |
 | F5 | 1st press: hit the bonus target (L1 splash trap → level up). Next press: scripted hole in one, all goals met, portal opens |
-| F6 | Time up: fail scene (cat wakes) + time-up dialog |
+| F6 | Time up. The cat wakes in L1 and L2. In L3 the ice breaks under the hamster before Retry appears. |
 | F7 | Mark the level finished and load the Ending |
 
 Draft script (narrate while playing; ~5 min):
 1. Main menu: settings, character selection, load (misc items). ☐
 2. **L1 Sunny Garden** (Henry): walk to the ball, aim + power, one real shot (sound + impact particles), F2/F3 to show the cat states, F5 for the trap splash + level up + unlocked club, F5 for the hole in one → portal. ☐
 3. **L2 Windy Desert** (Bahadir): walk in explore mode and switch camera views (V), a lofted shot through the wind, hot-plate jump to the key → gate opens, hit the banner button, let the golem kick a resting ball, F2/F3 for the sandstorm, sink the cup (ball sinks, confetti, fanfare). ☐ Bahadir: check that F5 also works in L2
-4. **L3 Frozen Lake** (Pongpat): walk and slide on the ice, let the ice golem kick a resting ball, bank shot to the rescue switch (chime, golem turns away), land one ball on snow (puff, ball stops), F2/F3 for the cracks and the slippery patches, F5 for the hole in one → exit. F6 on a second run shows the walkway collapse. ☐ Pongpat: rehearse; check F5 in L3
+4. **L3 Frozen Lake** (Pongpat): show the snowfall and gusts, walk and slide on the ice, roll a shot to show the skid, let the ice golem kick a resting ball, bank shot to the rescue switch (chime, golem turns away), land one ball on snow (puff, ball stops), F2/F3 for the cracks, flying chips and slippery patches, F5 for the hole in one → exit. Use F6 on a second run to show the ice breaking under the hamster and the splash before Retry. ☐ Pongpat: rehearse; check F5 in L3
 5. Ending: princess rescue. ☐
 6. Show one time-up (F6) for the defeat animation and the retry dialog. ☐
 7. Checklist pass: every Form B item ticked in `form-b-draft.md` must have been **seen** during the demo. ☐
@@ -108,4 +108,4 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 2. ☐ Speaker split and order (§1).
 3. ☐ Who records and edits the teaser (1–3 min) and the long E3 video (3–5 min)?
 4. ☐ Which technique is explained with source code (§2 #10)?
-5. ✅ L2 merged and finishable. ✅ L3 merged (#176). ☐ Someone must finish L3 by hand, tee to Ending, before the rehearsal: Pongpat lists the full playthrough and the Windows check as pending. ☐ L3 still needs 2 more particle effects (#41). ☐ The Ending shows "0 points" until the score formula is in (#43).
+5. ✅ L2 merged and finishable. ✅ L3 merged (#176). ☐ Someone must finish L3 by hand, tee to Ending, before the rehearsal: Pongpat lists the full playthrough and the Windows check as pending. ✅ Five L3 particle effects captured (#41). ☐ The Ending shows "0 points" until the score formula is in (#43).

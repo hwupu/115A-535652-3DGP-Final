@@ -17,6 +17,10 @@ namespace Project3DGP.Game.Levels.Lake
         [SerializeField] LakeSnowLandingConfig config;
         [SerializeField] Collider[] snowSurfaces = Array.Empty<Collider>();
         [SerializeField] ParticleSystem impactPuff;
+        [Header("Ice skid")]
+        [SerializeField] Collider[] iceSurfaces = Array.Empty<Collider>();
+        [SerializeField] ParticleSystem skidTrail;
+        [Min(0.1f), SerializeField] float minimumSkidSpeed = 1.2f;
 
         readonly RaycastHit[] _hits = new RaycastHit[32];
         Rigidbody _body;
@@ -51,6 +55,8 @@ namespace Project3DGP.Game.Levels.Lake
             CatchCount = 0;
             if (impactPuff != null)
                 impactPuff.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (skidTrail != null)
+                skidTrail.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         void OnLaunched()
@@ -95,8 +101,36 @@ namespace Project3DGP.Game.Levels.Lake
                 _caughtSurface = null;
             }
             // Handles persistent contacts after a shot/state change, even without a new CollisionEnter.
-            if (supported)
-                TryCatch(hit.collider, hit.point, hit.normal, _body.linearVelocity);
+            if (supported && !TryCatch(hit.collider, hit.point, hit.normal, _body.linearVelocity))
+                Skid(hit);
+        }
+
+        // Reuse the nearest support so a higher snow bank or stone blocks the ice underneath it.
+        void Skid(RaycastHit hit)
+        {
+            if (skidTrail == null || !skidTrail.gameObject.activeInHierarchy ||
+                Array.IndexOf(iceSurfaces, hit.collider) < 0) return;
+            var velocity = _body.linearVelocity;
+            if (Mathf.Abs(Vector3.Dot(velocity, hit.normal)) > 0.2f) return;
+            var tangent = Vector3.ProjectOnPlane(velocity, hit.normal);
+            var speed = tangent.magnitude;
+            if (speed < minimumSkidSpeed) return;
+
+            // Short paired streaks fan out from the contact. Sample locally so resets never draw a bridge.
+            var back = -tangent.normalized;
+            var side = Vector3.Cross(hit.normal, back);
+            var point = hit.point + hit.normal * 0.025f;
+            var drift = back * Mathf.Clamp(speed * 0.12f, 0.4f, 2f);
+            if (!skidTrail.isPlaying) skidTrail.Play(false);
+            for (var sign = -1; sign <= 1; sign += 2)
+            {
+                var offset = side * sign;
+                skidTrail.Emit(new ParticleSystem.EmitParams
+                {
+                    position = point + offset * 0.035f,
+                    velocity = drift + offset * 0.18f
+                }, 1);
+            }
         }
 
         bool TryCatch(Collider surface, Vector3 point, Vector3 normal, Vector3 incoming)

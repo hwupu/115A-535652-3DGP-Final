@@ -10,7 +10,7 @@ namespace Project3DGP.Game.Levels.Lake
     /// rescue-route sections. The timer owns failure; LevelManager owns Retry (reload the authored scene).
     /// No scene objects or materials are created at runtime.
     /// </summary>
-    [DefaultExecutionOrder(200)] // Frame the failed deck after the normal gameplay camera's LateUpdate.
+    [DefaultExecutionOrder(200)] // Frame the fall after the normal gameplay camera's LateUpdate.
     [DisallowMultipleComponent]
     public sealed class LakeIceDanger : MonoBehaviour
     {
@@ -19,6 +19,7 @@ namespace Project3DGP.Game.Levels.Lake
         [SerializeField] Renderer[] crackSegments = Array.Empty<Renderer>();
         [Tooltip("Main fissures ordered spatially from the tee toward the cup.")]
         [SerializeField] LineRenderer[] earlyCracks = Array.Empty<LineRenderer>();
+        [SerializeField] ParticleSystem crackChips;
         const float HairlineStartSeconds = 10f;
         [Min(0f), Tooltip("Seconds to animate a full-budget jump. Smaller jumps take proportionally less time.")]
         [SerializeField] float crackSpreadSeconds = 3f;
@@ -27,8 +28,9 @@ namespace Project3DGP.Game.Levels.Lake
         [SerializeField] PhysicsMaterial criticalSurface;
         [Tooltip("Non-colliding outlines on the slippery patches, hidden until Critical.")]
         [SerializeField] Renderer[] criticalOutlines = Array.Empty<Renderer>();
-        [Tooltip("Main camera for the deck close-up during the time-up delay.")]
+        [Tooltip("Main camera for the time-up close-up.")]
         [SerializeField] Camera collapseCamera;
+        [SerializeField] LakeBreakthrough breakthrough;
         [Tooltip("Authored rescue-route sections to drop at Failed. Never assign the cup, switch or main Ground.")]
         [SerializeField] Transform[] rescueRouteSections = Array.Empty<Transform>();
         [SerializeField] Vector3 collapseOffset = new(0f, -2f, 0f);
@@ -45,7 +47,6 @@ namespace Project3DGP.Game.Levels.Lake
         bool _captured;
         bool _showCollapse;
         float _collapseTime;
-        Vector3 _deckFocus;
         Pose _previousView;
 
         public DangerState State { get; private set; }
@@ -102,9 +103,13 @@ namespace Project3DGP.Game.Levels.Lake
                 return;
             if (_showCollapse && collapseCamera != null)
                 collapseCamera.transform.SetPositionAndRotation(_previousView.position, _previousView.rotation);
+            if (_showCollapse && breakthrough != null)
+                breakthrough.gameObject.SetActive(false);
             _showCollapse = false;
             _progress = 0f;
             _spread.Restore();
+            if (crackChips != null)
+                crackChips.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             for (var i = 0; i < criticalOutlines.Length; i++)
                 if (criticalOutlines[i] != null)
                     criticalOutlines[i].enabled = _outlineVisibility[i];
@@ -148,27 +153,26 @@ namespace Project3DGP.Game.Levels.Lake
                 if (surface != null)
                     surface.enabled = false;
 
-            if (collapseCamera == null || rescueRouteSections.Length == 0 || rescueRouteSections[0] == null)
+            if (collapseCamera == null || breakthrough == null)
             {
                 DropDeck(1f);
                 return;
             }
             _previousView = new Pose(collapseCamera.transform.position, collapseCamera.transform.rotation);
-            _deckFocus = rescueRouteSections[0].position;
             _collapseTime = 0f;
             _showCollapse = true;
+            breakthrough.Begin(collapseCamera);
         }
 
         void LateUpdate()
         {
             if (!_showCollapse) return;
-            // Match LevelMenus' realtime delay. Establish the intact bridge before it falls out of frame.
+            // Match LevelMenus' realtime delay, even if gameplay time is stopped.
             _collapseTime += Time.unscaledDeltaTime;
             var fall = Mathf.Clamp01((_collapseTime - 0.4f) / 0.7f);
             DropDeck(fall * fall);
-            if (collapseCamera == null) return;
-            var offset = new Vector3(3.1f, 2.4f, -2.1f);
-            collapseCamera.transform.SetPositionAndRotation(_deckFocus + offset, Quaternion.LookRotation(-offset));
+            if (collapseCamera != null && breakthrough != null && breakthrough.isActiveAndEnabled)
+                breakthrough.Frame(_collapseTime);
         }
 
         void DropDeck(float fraction)
@@ -195,7 +199,7 @@ namespace Project3DGP.Game.Levels.Lake
                 var starting = _progress == 0f;
                 _progress = crackSpreadSeconds > 0f
                     ? Mathf.MoveTowards(_progress, target, seconds / crackSpreadSeconds) : target;
-                _spread.Draw(_progress);
+                _spread.Draw(_progress, crackChips);
                 // Sound the first visible fissure, not every growing tip or shot-cost jump.
                 if (starting && earlyCracks.Length > 0 && earlyCracks[0] != null && earlyCracks[0].enabled)
                     GameplaySounds.PlayExtra(LakeSounds.Fracture, earlyCracks[0].transform.position);

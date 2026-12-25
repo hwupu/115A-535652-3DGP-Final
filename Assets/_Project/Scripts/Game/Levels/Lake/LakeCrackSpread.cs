@@ -15,6 +15,8 @@ namespace Project3DGP.Game.Levels.Lake
         {
             public LineRenderer line;
             public float start, end, shown = -1f;
+            public float[] distances;
+            public int nextChip;
             public MaterialPropertyBlock original;
         }
 
@@ -75,7 +77,7 @@ namespace Project3DGP.Game.Levels.Lake
                 for (var i = 1; i < points.Length; i++)
                     junctions[Joint(points[i])] = Mathf.Lerp(start, end, distances[i] / length);
 
-                var stroke = new Stroke { line = line, start = start, end = end };
+                var stroke = new Stroke { line = line, start = start, end = end, distances = distances };
                 if (line.HasPropertyBlock())
                 {
                     stroke.original = new MaterialPropertyBlock();
@@ -91,7 +93,7 @@ namespace Project3DGP.Game.Levels.Lake
             }
         }
 
-        public void Draw(float progress)
+        public void Draw(float progress, ParticleSystem chips)
         {
             foreach (var stroke in _strokes)
             {
@@ -105,9 +107,30 @@ namespace Project3DGP.Game.Levels.Lake
                     line.GetPropertyBlock(_block);
                     _block.SetFloat(Reveal, amount);
                     line.SetPropertyBlock(_block);
+                    ScatterChips(stroke, amount, chips);
                 }
                 stroke.shown = amount;
             }
+        }
+
+        // Follow the shader's distance-based reveal, including branches with off-centre pivots.
+        // On a timer jump, skip past old vertices rather than replaying every missed burst.
+        static void ScatterChips(Stroke stroke, float amount, ParticleSystem chips)
+        {
+            if (chips == null || !chips.gameObject.activeInHierarchy) return;
+            var distances = stroke.distances;
+            var tip = amount * distances[distances.Length - 1];
+            if (stroke.nextChip >= distances.Length || distances[stroke.nextChip] > tip) return;
+            var index = stroke.nextChip;
+            while (index + 1 < distances.Length && distances[index + 1] <= tip) index++;
+            var line = stroke.line;
+            var point = line.GetPosition(index);
+            chips.transform.position = line.useWorldSpace ? point : line.transform.TransformPoint(point);
+            if (!chips.isPlaying) chips.Play(false);
+            chips.Emit(index == 0 ? 14 : 6);
+            stroke.nextChip = index + 1;
+            while (stroke.nextChip < distances.Length && distances[stroke.nextChip] < tip + 0.85f)
+                stroke.nextChip++;
         }
 
         public void Restore()
@@ -116,6 +139,7 @@ namespace Project3DGP.Game.Levels.Lake
             {
                 if (stroke.line != null && stroke.shown >= 0f) stroke.line.SetPropertyBlock(stroke.original);
                 stroke.shown = -1f;
+                stroke.nextChip = 0;
             }
         }
     }

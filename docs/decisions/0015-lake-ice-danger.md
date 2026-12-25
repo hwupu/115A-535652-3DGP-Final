@@ -36,3 +36,9 @@ L3 reads the sampled time spent and time to Warning through internal properties 
 The PO requested gradual, realistic cracking and approved blue fissures with uneven frosted edges spreading from the tee toward the cup. This supersedes the simultaneous 12-line reveal and three-second Warning burst. The ten-second lead-in, timer thresholds, marked friction changes, safe lane, deck and Retry rules remain.
 
 The Magic tools author irregular local paths in the Editor, keeping branch junctions intact. LakeCrackSpread measures their lengths and junctions once per activation. The lake's northward course determines the arrival order. The URP Fracture shader exposes only the length already reached, with a tapered tip and stationary frost. Time costs advance the target, and the display catches up after landing. Pause and completion freeze the effect. No gameplay collider, timer threshold or public contract changes.
+
+## Amendment — time-out plunge (2026-12-26)
+
+Pongpat selected a close-up of the hamster breaking through the ice. This replaces the bridge camera shot. The existing bridge still drops on Failed. The original three-second time-up delay, last-shot protection and Retry remain in force.
+
+The Lake Magic tool authors an inactive ice patch with eleven hinged slabs, a fixed rim, dark water and a splash. Only on Failed does the camera isolate the patch and the real golfer on the Water layer. The patch aligns with the golfer's position and facing, so walls, raised snow and the bridge cannot obscure the fall. The presentation animates the golfer below the water without cutting holes in gameplay colliders. The stage restores the HUD, golfer, renderer layers, shadows and camera settings on disable. This is local to L3 and keeps the shared camera, avatar, timer and level flow contracts unchanged.
