@@ -9,7 +9,8 @@ namespace Project3DGP.EditorTools
     /// <summary>
     /// Shared helpers for the recording scenes (Magic > Showcase, #54): Scenes/Showcase/SC_*.unity, made for the slide
     /// videos and NOT in Build Settings. Each tool creates its scene if missing (or opens it), adds its setup only if
-    /// the scene doesn't have it yet, and saves the scene. Nothing existing is reset or deleted (ADR-0011).
+    /// the scene doesn't have it yet, and saves the scene. A scene that was built before is only rebuilt after the human
+    /// agrees in a dialog (ConfirmRebuild); nothing else is reset or deleted (ADR-0011).
     /// </summary>
     internal static class ShowcaseScenes
     {
@@ -57,6 +58,29 @@ namespace Project3DGP.EditorTools
                 if (root.name == name)
                     return root;
             return null;
+        }
+
+        /// <summary>
+        /// True if the scene has none of these root objects yet, or the human agrees to replace them (then they are gone).
+        /// Other objects in the scene stay.
+        /// </summary>
+        public static bool ConfirmRebuild(Scene scene, string sceneName, params string[] rootNames)
+        {
+            var old = System.Array.FindAll(System.Array.ConvertAll(rootNames, name => FindRoot(scene, name)), root => root != null);
+            if (old.Length == 0)
+                return true;
+            var list = string.Join(", ", System.Array.ConvertAll(old, root => root.name));
+            if (!EditorUtility.DisplayDialog($"Rebuild {sceneName}?",
+                    $"{sceneName} is already built. Replace {list} with the current version?\n\n" +
+                    "Changes made by hand inside these objects are lost; other objects stay.", "Replace", "Cancel"))
+            {
+                MagicMenuUtil.Log($"Cancelled: {sceneName} left as it is.");
+                return false;
+            }
+            foreach (var root in old)
+                Object.DestroyImmediate(root);
+            MagicMenuUtil.Log($"Removed the old {list} from {sceneName}.");
+            return true;
         }
 
         /// <summary>A grass plane of size x size metres, centred at <paramref name="center"/>.</summary>

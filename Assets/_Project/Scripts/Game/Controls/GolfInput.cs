@@ -68,7 +68,12 @@ namespace Project3DGP.Game.Controls
         public event Action ExitShot;
 
         /// <summary>WASD as x = right/left, y = forward/back, each -1..1 (walking, free-fly camera).</summary>
-        public Vector2 Move => _gameplayEnabled && _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
+        public Vector2 Move => !_gameplayEnabled ? Vector2.zero : ScriptedMove ?? (_move != null ? _move.ReadValue<Vector2>() : Vector2.zero);
+
+        /// <summary>
+        /// Recording scene SC_Autoplay only (AutoplayShowcase): walks instead of the WASD keys while set. Null = the keys.
+        /// </summary>
+        internal Vector2? ScriptedMove { get; set; }
 
         /// <summary>Space = +1 (up), Left Ctrl = -1 (down); free-fly camera only.</summary>
         public float FlyVertical => _gameplayEnabled && _flyVertical != null ? _flyVertical.ReadValue<float>() : 0f;
@@ -119,6 +124,7 @@ namespace Project3DGP.Game.Controls
         {
             _users = 0;
             _gameplayEnabled = true;
+            ScriptedMove = null;
         }
 
         void OnDisable() => Unbind();

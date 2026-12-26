@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|
 | 1 | 1 | Title + members + game logo | Henry | `docs/images/cover-no-title.jpeg` + `title.png` | ✔️ |
 | 2 | 2 | Representative images (≥ 4) | Henry | `l1-garden-tee`, L2 screenshot, [L3 tee](img/lake-tee.jpg), Ending rescue | 🎬 L2, Ending |
-| 3 | 3 | Demo movie (1–3 min) | Henry | Teaser (#160) | 🎬 |
+| 3 | 3 | Demo movie (1–3 min) | Henry | Teaser (#160): record `SC_Autoplay` (about 2:17) | 🎬 |
 | 4 | 4 | Content | Henry | Text (small key art in the corner) | ✔️ |
 | 5 | 5 | Game design overview | Henry | Main menu screenshot | ✔️ |
 | 6 | 6 | Game features | Henry | 3 short clips, one per level | ✔️ 🎬 refresh |
@@ -40,7 +40,7 @@
 | 16 | 11 | Level 3 Frozen Lake | Pongpat | ~30 s video, [golem](img/lake-rescue.jpg), [gate](img/lake-finish.jpg), [layout](../images/lake-expanded-course-plan.svg) | 🎬 |
 | **17–19** | 12 | **Particle systems** (one slide per level) | each owner | 18 clips from the updated `SC_Particles` | 🆕 🎬 |
 | **20–21** | 13 | **Sound effects** (shared + L1, then L2 + L3) | Bahadir | Clips from the updated `SC_Sounds` | 🆕 🎬 |
-| **22** | (13) | **Character animation** (not in the template; still part of Game Design) | Henry | Clips from a new `SC_Animations` | 🆕 🎬 |
+| **22** | (13) | **Character animation** (not in the template; still part of Game Design) | Henry | Clips from `SC_Animations` | 🆕 🎬 |
 | 23 | 14 | System architecture (≥ 15 components) | Henry | [`architecture-slide.png`](img/architecture-slide.png) | ✔️ use the newest export |
 | 24 | 15 | Technical section: overview | Henry | 4 thumbnails, one per technique | 🆕 |
 | **25–27** | 16 | **Technique 1: finite state machines**, one per member | each owner | Diagram + code + clip | 🆕 🎬 |
@@ -268,10 +268,11 @@ float tip = _Reveal - i.uv.x;                                         // shader:
 
 | Material | For slide | What to change first |
 |---|---|---|
-| `SC_Particles` | 17–19 | Has only the 6 L1 effects. Add stations for the 7 L2 and 5 L3 effects. |
-| `SC_Sounds` | 20–21 | Still lists old planned names (ScarabHit, SandLanding, IceCrack, GuardianHit, SnowLanding). Add the 4 L2 and 7 L3 sounds and the L2 / L3 music. |
-| `SC_Animations` (new) | 22 | One station per character; keys to step through its clips, plus a tour. |
-| `SC_Shots` | 28 | No change needed. |
+| `SC_Autoplay` | 3 | Ready. Plays the trailer by itself: main menu → L1 → L2 → L3 → Ending. |
+| `SC_Particles` | 17–19 | Ready: all 18 effects, most eye-catching first. |
+| `SC_Sounds` | 20–21 | Ready: all 40 sounds with what triggers them, most interesting first, music last. |
+| `SC_Animations` | 22 | Ready: 30 clips of 5 characters. `Flinch` is not used by the game (its caption says so): leave it out. |
+| `SC_Shots` | 28 | Ready (unchanged). |
 | L1, L2, L3 with god keys | 12, 14–16, 25–27, 29, 30 | F2 / F3 / F6 for the danger states. |
 | Ending | 2, 37 | Record without pressing Space or Esc (they skip the rescue). |
 | GitHub | 31, 32 | Contributors chart, project board. |
@@ -340,10 +341,14 @@ Use the 16-second `Frozen-Lake.mp4` capture from L3 as a backup for slide 19 (�
 | Scene | For slide | Keys (Play mode) |
 |---|---|---|
 | `SC_Shots` | 28 | **P** auto demo (every club), 1-3 + click manual shot, R ball to tee, F camera hamster/ball, right-drag orbit, **H** hide text |
+| `SC_Autoplay` | 3 | Starts by itself. **0** from the menu, **1 / 2 / 3** from that level, **4** Ending, **U** HUD on/off, **H** hide text |
 | `SC_Particles` | 17–19 | Left/Right effect, Space replay, **P** tour, **H** hide text |
 | `SC_Sounds` | 20–21 | Up/Down, Space play, **P** play all, **H** hide text |
+| `SC_Animations` | 22 | Left/Right clip, Space replay, **P** tour, **H** hide text |
 
 Record with OBS (or the Unity Recorder) at 1920×1080 in the Game view. Hide the text (H) for clean takes, or keep it as captions.
+
+`SC_Autoplay` plays the real level scenes, but the shots are scripted and the switches and the trap are triggered when the ball lands. The golem's kick is random, so takes differ a little: record two or three and keep the best. The L2 and L3 effects in `SC_Particles` are copies: build the scene again after changing them in the level.
 
 ## Gemini prompts for new illustrations
 

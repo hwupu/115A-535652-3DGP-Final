@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Project3DGP.Game.Effects;
 using Project3DGP.Game.Golf;
 using Project3DGP.Game.Levels.Garden;
+using Project3DGP.Game.Levels.Lake;
 using Project3DGP.Game.Player;
 using UnityEngine;
 
@@ -14,10 +15,45 @@ namespace Project3DGP.Game.Showcase
     {
         None, SwingClub, SwingHammer, SwingTap, BallLand, BallHitHard, OutOfBounds, Footsteps, Goal, GateOpen, XpSeed,
         LevelUp, TimeUp, PondSplash, CatSuspicious, CatWake,
+        // L2 and L3: acted out by a PropAct on the desert and lake sets. Append only (saved in the scene as numbers).
+        GolemNotice, GolemKick, DesertGate, StormWind, DesertWin, IceFracture, SnowCatch, SwitchChime, PatrolResume,
+        IceSteps, SnowSteps, LakeWin, SandSteps, SandLand, IceLand,
     }
 
     /// <summary>
-    /// A small garden set for the sound recording scene (#54; Form A: show the event that triggers each sound). Acts out
+    /// An event on the desert or lake set of the sound stage. In order, each step only if its field is set: the
+    /// hamster stands at AvatarAt (and walks to WalkTo), the ball starts at BallFrom and flies to BallTo, the character
+    /// plays Trigger; after SoundDelay the sound plays, together with the effect, the moving prop, the cracks and the
+    /// ball's way out (BallAfter).
+    /// </summary>
+    [Serializable]
+    public class PropAct
+    {
+        public SoundAction Action;
+        public Transform AvatarAt, WalkTo;
+        public Transform BallFrom, BallTo, BallAfter;
+        public float Apex = 1.5f;
+        public Animator Animator;
+        [Tooltip("Animator trigger, or empty.")]
+        public string Trigger = "";
+        [Tooltip("Animator Speed while the prop moves (the golem's walk).")]
+        public float WalkSpeed;
+        public float SoundDelay;
+        public ParticleSystem Effect;
+        [Tooltip("Particles to emit; 0 = play the effect.")]
+        public int EmitCount;
+        public Transform Mover;
+        [Tooltip("World space.")]
+        public Vector3 MoveBy;
+        public Vector3 TurnBy;
+        public float MoveSeconds = 1f;
+        public Renderer[] Cracks = Array.Empty<Renderer>();
+        public float HoldSeconds = 1.5f;
+    }
+
+    /// <summary>
+    /// The sets for the sound recording scene (a garden; a desert and a lake corner for the L2 / L3 sounds, see PropAct)
+    ///  (#54; Form A: show the event that triggers each sound). Acts out
     /// one event at a time and plays the sound at the moment it happens in the game: the hamster swings the club
     /// (sound at the impact), the ball lands, hits the wall, splashes into the pond, drops into the cup, collects a seed;
     /// the hamster walks (a footstep every few steps), cheers, gets scared; the cat twitches or wakes; the gate's portal
@@ -66,6 +102,9 @@ namespace Project3DGP.Game.Showcase
         [SerializeField] ParticleSystem splash;
         [SerializeField] ParticleSystem confetti;
 
+        [Header("Desert and lake sets")]
+        [SerializeField] List<PropAct> acts = new();
+
         const float SwingImpactDelay = 0.4f;   // as GodKeys: the club meets the ball
 
         Vector3 _tee, _stand;   // the ball on the tee; where the hamster stands to hit it
@@ -75,6 +114,11 @@ namespace Project3DGP.Game.Showcase
         Coroutine _running;
         Vector3 _cameraVelocity;
         SoundAction _action;
+        PropAct _act;                       // the running or last act, to undo it
+        Vector3 _moverPosition;
+        Quaternion _moverRotation;
+
+        const float CutDistance = 12f;      // further apart than this: cut instead of gliding
 
         public bool IsBusy => _running != null;
 
@@ -115,6 +159,7 @@ namespace Project3DGP.Game.Showcase
             _running = null;
             ResetStage();
             _action = action;
+            CutToView();
             if (action == SoundAction.None)
             {
                 playSound?.Invoke();
@@ -126,6 +171,13 @@ namespace Project3DGP.Game.Showcase
         IEnumerator Run(SoundAction action, Action playSound, float stepDistance)
         {
             yield return new WaitForSeconds(0.5f);   // let the camera arrive
+            var act = acts.Find(a => a.Action == action);
+            if (act != null)
+            {
+                yield return Act(act, playSound, stepDistance);
+                _running = null;
+                yield break;
+            }
             switch (action)
             {
                 case SoundAction.SwingClub: yield return Swing(SwingStyle.Club, playSound); break;
@@ -216,6 +268,78 @@ namespace Project3DGP.Game.Showcase
             _running = null;
         }
 
+        IEnumerator Act(PropAct act, Action playSound, float stepDistance)
+        {
+            _act = act;
+            if (act.Mover != null)
+            {
+                _moverPosition = act.Mover.position;
+                _moverRotation = act.Mover.rotation;
+            }
+            if (act.AvatarAt != null)
+                avatar.TeleportTo(act.AvatarAt.position, act.AvatarAt.eulerAngles.y);
+            if (act.BallFrom != null)
+            {
+                ball.FlyTo(act.BallFrom.position, 0f, 0.05f, 0f);
+                yield return Wait(0.3f);
+            }
+            if (act.WalkTo != null)
+            {
+                yield return Walk(act.WalkTo.position, playSound, stepDistance);
+                yield return Wait(0.5f);
+                yield break;
+            }
+            if (act.BallTo != null)
+                yield return Fly(act.BallTo.position, 1f, act.Apex);
+            if (act.Animator != null && act.Trigger.Length > 0)
+                act.Animator.SetTrigger(act.Trigger);
+            if (act.SoundDelay > 0f)
+                yield return Wait(act.SoundDelay);
+
+            playSound();
+            if (act.Effect != null)
+            {
+                if (act.EmitCount == 0) act.Effect.Clear(true);
+                act.Effect.Play(true);
+                if (act.EmitCount > 0) act.Effect.Emit(act.EmitCount);
+            }
+            if (act.BallAfter != null)
+                ball.FlyTo(act.BallAfter.position, 0f, 0.9f, 2f);
+            if (act.Animator != null && act.WalkSpeed > 0f)
+                act.Animator.SetFloat("Speed", act.WalkSpeed);
+            var spread = act.Cracks.Length > 0 ? new LakeCrackSpread(act.Cracks, Array.Empty<LineRenderer>()) : null;
+            if (act.Mover != null || spread != null)
+                for (var t = 0f; t < act.MoveSeconds; t += Time.deltaTime)
+                {
+                    var k = t / act.MoveSeconds;
+                    if (act.Mover != null)
+                        act.Mover.SetPositionAndRotation(_moverPosition + act.MoveBy * Mathf.SmoothStep(0f, 1f, k),
+                            _moverRotation * Quaternion.Euler(act.TurnBy * Mathf.SmoothStep(0f, 1f, k)));
+                    spread?.Draw(0.1f + 0.35f * k, null);
+                    yield return null;
+                }
+            if (act.Animator != null && act.WalkSpeed > 0f)
+                act.Animator.SetFloat("Speed", 0f);
+            yield return Wait(act.HoldSeconds);
+        }
+
+        // Puts the last act's props back.
+        void UndoAct()
+        {
+            if (_act == null)
+                return;
+            if (_act.Mover != null)
+                _act.Mover.SetPositionAndRotation(_moverPosition, _moverRotation);
+            if (_act.Animator != null)
+            {
+                _act.Animator.Rebind();
+                _act.Animator.Update(0f);
+            }
+            foreach (var crack in _act.Cracks)
+                if (crack != null) crack.enabled = false;
+            _act = null;
+        }
+
         IEnumerator Swing(SwingStyle style, Action playSound)
         {
             var club = Array.Find(clubs, c => c != null && c.Swing == style);
@@ -300,6 +424,7 @@ namespace Project3DGP.Game.Showcase
         // Back to the start: ball on the tee, hamster at the ball (pose cleared), cat asleep, gate closed, seed back.
         void ResetStage()
         {
+            UndoAct();
             ReturnBall();
             if (_avatarPosed && _avatarAnimator != null)
             {
@@ -340,11 +465,20 @@ namespace Project3DGP.Game.Showcase
             cameraTransform.rotation = Quaternion.Slerp(cameraTransform.rotation, look, 1f - Mathf.Exp(-8f * Time.deltaTime));
         }
 
+        void CutToView()
+        {
+            var view = CurrentView();
+            if (cameraTransform != null && view != null && view.Focus != null &&
+                Vector3.Distance(cameraTransform.position, view.Focus.position + view.Offset) > CutDistance)
+                SnapCamera();
+        }
+
         void SnapCamera()
         {
             var view = CurrentView();
             if (cameraTransform == null || view == null || view.Focus == null)
                 return;
+            _cameraVelocity = Vector3.zero;
             cameraTransform.position = view.Focus.position + view.Offset;
             cameraTransform.rotation = Quaternion.LookRotation(view.Focus.position - cameraTransform.position);
         }
