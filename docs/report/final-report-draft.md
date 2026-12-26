@@ -1,6 +1,6 @@
 # Final report: DRAFT for paper review (#83)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`). All three levels, the princess rescue in the Ending (#183) and the score formula (#184) are merged. Print it, mark it up, and put corrections back in #83.
+> **Status:** draft, updated 2026-12-26 from `main` (`63133ea`). All three levels, the Ending rescue (#183), scoring (#184), save/load (#186) and the L3 timer and finish (#187) are merged. Print it, mark it up, and put corrections back in #83.
 > The real report is written in the **instructor's Word template** and submitted as a PDF. This draft collects the content in the template's order and flags what is still missing.
 > Legend: ✅ content ready · ⚠️ partial / needs numbers or snapshots · ❌ missing · **[SNAP]** = screenshot to capture · **☐** = review box.
 > Requirements: `docs/references/course/report-template.md`. Sibling drafts: `form-a-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
@@ -231,7 +231,7 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 | 13 | `LevelManager` (`ILevelFlow`) | Pongpat (#27, #124) | Level phases, pause, retry, main menu; prefab + *Magic > Add Level Systems* + Edit/Play mode tests (merged in #166). Running in all three levels |
 | 14 | `LevelExit` | Henry | Gate / portal that opens when all goals are met |
 | 15 | `GameSession` | Henry | Cross-scene data: XP, level, unlocked clubs, results, settings |
-| 16 | Save & load (`ISaveStore`) | Pongpat | Pause → Save writes the session and current attempt to JSON. Continue resumes the player, shot, timer, puzzles and hazards on all three courses (#44) |
+| 16 | Save & load (`ISaveStore`, `JsonSaveStore`, `LevelSnapshot`) | Pongpat | Pause → Save writes the session and current attempt to JSON. Continue resumes the player, shot, timer, puzzles and hazards on all three courses (#44) |
 | 17 | HUD + menus (`HudView`, `LevelMenus`, main menu, story pages) | Henry | Danger bar, stage icon, power meter, strokes, XP bar, minimap, club picker, dialogs |
 | 18 | Effects (`ShotImpactEffect`, `BallTriggerEffect`, `GameplaySounds`, `MusicPlayer`) | Henry + owners | Particles, SFX and music |
 | 19 | `GardenCat` + `CatAlertMachine` | Henry | L1 cat FSM, poses/animations, search walk |
@@ -239,7 +239,7 @@ How it works (one shot): `GolfInput` → `ShotController` reads the club (`ClubP
 | 21 | `DesertKey` + `DesertDoor` | Bahadir | Spinning key reached with a hot-plate jump, collected by the hamster; the arena gate sinks into the ground and frees the path |
 | 22 | `DesertGolem` | Bahadir | L2 hazard NPC, 5-state FSM: Idle, Patrol (A ↔ B on the NavMesh), Chase (resting ball within 8 m, "huh" sound), Kick (`GolfBall.Hit`, no stroke or time cost), Recover (15 s) |
 | 23 | `DesertSandstorm` + `SandstormTextures`, `DesertBannerBonus`, `DesertHoleFinish`, `DesertAudio` | Bahadir | L2 danger escalation (fog + generated noise/vignette overlay per danger stage, #32); banner button bonus (hamster to level 2); ball sinks into the cup with a fanfare; desert one-shot sounds |
-| 24 | `LakeIceDanger` + `LakeCrackSpread`, `LakeBreakthrough`, `LakeBallSnow`, `LakePlayerIceMotion` + `CharacterSurfaceMotion` (Core) | Pongpat | L3: growing fractures, slippery patches and a time-out plunge (#33, #41); snow stops the ball with a puff; the hamster slides on ice |
+| 24 | `LakeIceDanger` + `LakeCrackSpread`, `LakeBreakthrough`, `LakeBallSnow`, `LakeFootsteps`, `LakeHoleFinish`, `LakePlayerIceMotion` + `CharacterSurfaceMotion` (Core) | Pongpat | L3: growing fractures, slippery patches and a time-out plunge (#33, #41); snow stops the ball with a puff; the hamster slides on ice; separate ice and snow footsteps; ball drop, confetti and chime at the cup (#46) |
 | 24b | `LakeIceGolem` + `LakeRescuePuzzle` | Pongpat | L3 guardian NPC, 7-state FSM: patrols a 26 m route on the NavMesh, chases a resting ball within 12 m, kicks it, turns away for 8 s when the switch is hit. The turn arms a second switch beyond the east opening. Hitting it opens the cup (#26, #35, ADR-0021) |
 | 25 | `GodKeys` | Henry + Pongpat (F6 via LevelManager) | Demo cheats F1–F7 |
 | 26 | `EndingRescue` + `EndingCredits` | Pongpat | 7.8-second skippable rescue before the run totals: the ball opens the tower, the cat chases it and the princess escapes; scrollable credits read from `CREDITS.md` (#50, ADR-0023) |
@@ -305,8 +305,10 @@ The [sound inventory](form-b-draft.md#25-sound-inventory-for-report-11) and [eve
 | Snow crunch | A snow trap stops a rolling or falling ball. The sound plays once where the ball sticks. |
 | Rescue chime | Each switch chimes on its first accepted hit. |
 | Patrol restart | The golem's eight-second distraction expires and it resumes patrol. |
+| Ice and snow footsteps | The hamster walks on ice (light taps) or on snow (soft crunches); silent in the air. |
+| Victory chime | The ball drops into the last cup. |
 
-Pongpat selected the four events. The team used OpenAI Sound and Codex to generate and mix the clips for the game. The background track, Sirkoto51’s *Ice Cavern Loop*, starts with the scene and follows the Music slider.
+Pongpat selected the events. The team used OpenAI Sound and Codex to generate and mix the clips for the game. The background track, Sirkoto51’s *Ice Cavern Loop*, starts with the scene and follows the Music slider.
 
 ## 12. Technical Section (≥ 3 techniques) ✅ draft
 1. **Shot model with club profiles** (Henry): cycling power meter, accuracy cone with randomised yaw, per-club Power/Control/Accuracy ScriptableObjects; Rigidbody impulse and rest detection; last-valid-position reset.
@@ -325,13 +327,13 @@ Pongpat selected the four events. The team used OpenAI Sound and Codex to genera
 Copy from `fsm-draft.md` (table + diagrams).
 
 ## 14. GitHub: development history of each member ⚠️
-Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 100 non-merge commits and 87 merged PRs on `main` (`080dba6`, 2026-12-26).
+Repo https://github.com/hwupu/115A-535652-3DGP-Final, first commit 2026-10-12, 103 non-merge commits and 90 merged PRs on `main` (`63133ea`, 2026-12-26).
 
 | Member | GitHub | Commits on `main` | Merged PRs | ☐ |
 |---|---|---|---|---|
-| Henry | @hwupu | 79 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 66 | ☐ |
+| Henry | @hwupu | 80 (two git names: "Henry Wu", "Pu-Hsuan Wu") | 67 | ☐ |
 | Bahadir | @bahadir-koksal | 3 (the L2 work arrived as one squash merge, #171) | 3 | ☐ |
-| Pongpat | @empongpat | 18 (most of the L3 work arrived as one squash merge, #176) | 18 | ☐ |
+| Pongpat | @empongpat | 20 (most of the L3 work arrived as one squash merge, #176) | 20 | ☐ |
 
 Commits without merge commits; merged PRs by author.
 
@@ -366,13 +368,13 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). L3 Frozen Lake (#176): expanded course (#118), ice danger escalation (#33), ice walking, snow catches, landscape, ice/snow/granite textures, weather, *Magic > Level > Lake* tools with Edit/Play mode tests; ice golem + rescue puzzle (#26, #178); 4 L3 sounds and level audio (#73, #179), five Lake particle effects and the time-out plunge (#41), twilight lighting, textured props and four report captures (#76), skippable rescue and credits in Ending (#50), level scoring (#43), manual save and Continue (#44). Frozen Lake timer and finish (#46), human clears pending |
 
 ### 16.2 Lines of code per member ✅ (#82)
-From `tools/loc-by-author.sh` at commit `080dba6` (`main`, 2026-12-26): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
+From `tools/loc-by-author.sh` at commit `63133ea` (`main`, 2026-12-26): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
 
 | Member | Game | Core | Editor tools | Mini-exercises | Tests | **Code lines (all)** |
 |---|---|---|---|---|---|---|
-| Henry | 4,869 | 929 | 8,974 | 759 | 1,913 | **17,444** (21,741) |
-| Pongpat | 1,801 | 417 | 8,892 | 1,015 | 9,009 | **21,134** (23,309) |
-| Bahadir | 1,129 | 465 | 703 | 971 | 168 | **3,436** (4,453) |
+| Henry | 4,857 | 929 | 8,973 | 759 | 1,913 | **17,431** (21,725) |
+| Pongpat | 2,589 | 527 | 9,040 | 1,015 | 9,552 | **22,723** (25,075) |
+| Bahadir | 1,125 | 465 | 703 | 971 | 168 | **3,432** (4,449) |
 
 ☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 5,798 · Pongpat 1,826 · Bahadir 1,594.
 
@@ -398,7 +400,7 @@ From `tools/loc-by-author.sh` at commit `080dba6` (`main`, 2026-12-26): `git bla
 | 6 FX, anim, sound | Nov 30 | L1 FX/SFX, portal, hamster animation | ⚠️ |
 | 7 Integration & QA | Dec 7 | Art passes, HUD additions, misc menus | ⚠️ LevelManager merged (#166), shot skills, showcase scenes; L3 not merged yet |
 | 8 **DEMO 2** | **Dec 14** | Feature freeze + mini-exercises 3–4 | ⚠️ L2 merged Dec 13 (#171) with explore mode in L1 and L2; L3 missed the freeze; mini-exercises: all 4 for every member |
-| 9 Final | Dec 28 | Presentation, report, video | L3 merged Dec 24 (#176), its golem and sounds Dec 25 (#178, #179); last particles, second switch, twilight art pass, rescue and scoring Dec 26 (#180–#184) ☐ complete at submission |
+| 9 Final | Dec 28 | Presentation, report, video | L3 merged Dec 24 (#176), its golem and sounds Dec 25 (#178, #179); last particles, second switch, twilight art pass, rescue, scoring, save/load and L3 balance Dec 26 (#180–#187) ☐ complete at submission |
 
 ☐ Add a burn-up or issues-closed-per-week chart **[SNAP]** (GitHub Insights).
 
