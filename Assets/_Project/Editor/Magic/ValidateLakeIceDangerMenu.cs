@@ -62,7 +62,7 @@ namespace Project3DGP.EditorTools
                     !Finite(config.WarningBelowSeconds) || !Finite(config.CriticalBelowSeconds) ||
                     config.CriticalBelowSeconds < 0f || config.CriticalBelowSeconds > config.WarningBelowSeconds ||
                     config.WarningBelowSeconds > config.StartSeconds)
-                    problems.Add("DangerConfig is missing or invalid. Approved initial L3 seconds: 180 / 10 / 60 / 20.");
+                    problems.Add("DangerConfig is missing or invalid. Approved initial L3 seconds: 216 / 10 / 60 / 20.");
             }
             var managers = FindAll<LevelManager>(scene);
             if (managers.Count != 1 || !managers[0].isActiveAndEnabled || managers[0].DangerManager != danger)

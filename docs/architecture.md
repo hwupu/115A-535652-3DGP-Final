@@ -491,6 +491,7 @@ sequenceDiagram
 ```
 
 ## 6. Decided (PO, 2026-10-26)
+- **Frozen Lake balance and finish** (Pongpat, 2026-12-26, [ADR-0027](decisions/0027-lake-balance.md)). L3 starts at 216 seconds. Its avatar implements the optional `IFootstepSelector.SelectFootstep()` via `LakeFootsteps`. The shared sound player uses the returned cue, skips a null cue, and retains the level's default footstep when the selector is absent. Henry's review is pending. The cup celebrates on `LevelCompleted`.
 - Shot cost is set **per level** (`DangerConfig.ShotCostSeconds`), not per club. The timer is in seconds; start time per level is set by hand by difficulty.
 - The level fails only on timeout. Out of bounds / invalid area never fails; the ball returns to the nearest valid position.
 - The timer pauses while the ball is in flight.

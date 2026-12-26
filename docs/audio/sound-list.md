@@ -15,7 +15,7 @@ Each level has its own `Settings/Audio/Sounds_<Level>.asset`; the cells show wha
 | Ball lands on the ground | `GolfBall.Collided`, contact facing up | impactSoft_medium (grass) | impactSoft_heavy (sand) | impactGlass_light (ice) |
 | Ball hits something hard | `GolfBall.Collided`, other contacts | impactWood_light | impactMining (rock) | impactGlass_medium |
 | Out of bounds | `GolfBall.WentOutOfBounds` | impactGeneric_light | same | same |
-| Hamster footsteps | avatar walking (every 0.7 m) | footstep_grass | footstep_carpet (soft, sand-like) | footstep_snow |
+| Hamster footsteps | avatar walking (every 0.7 m) | footstep_grass | footstep_carpet (soft, sand-like) | LakeIceStep1/2 or LakeSnowStep1/2 on grounded steps |
 | Goal met (cup, target) | `LevelGoal.Reached` | impactTin_medium | same | same |
 | Gate opens | `LevelExit.Opened` | impactWood_heavy | impactWood_heavy | impactMetal_medium |
 | XP seed collected | `XpCollectible.Collected` | impactGlass_light | same | same |
@@ -56,6 +56,10 @@ For slide 16, record the Lake directly. Wait at the tee for the first fissure, r
 
 Credits: `CREDITS.md` (juskiddink CC BY 4.0, scriotxstudios CC BY 4.0, Sadiquecat CC0, jesges Sampling+ 1.0).
 
+
+## L3 walking and finish (#46)
+
+**Magic > Level > Lake: Apply Balance and Finish** adds `LakeFootsteps` to the avatar. The ice and snow cues have two variants each at volumes 0.22 and 0.14. The existing showcase keeps its original `footstep_snow` sample. On completion, the cup plays `LakeVictory.wav` once in 2D at 0.65 times the SFX setting.
 
 ## L3 Frozen Lake ice golem (Pongpat, #26)
 

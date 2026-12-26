@@ -254,7 +254,7 @@ namespace Project3DGP.Game.Tests
             yield return null;
             yield return null;
             var level = Find<LevelManager>();
-            level.DangerManager.Tick(165f);
+            level.DangerManager.Tick(level.Danger.RemainingSeconds - 15f);
             Find<LakeRescuePuzzle>().GetComponent<BallHitTarget>().ForceMet();
             yield return new WaitForSeconds(2f);
             Assert.That(Find<LakeRescuePuzzle>().State, Is.EqualTo(RescueState.EastSwitchReady));

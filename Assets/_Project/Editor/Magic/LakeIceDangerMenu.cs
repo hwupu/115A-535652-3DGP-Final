@@ -73,7 +73,7 @@ namespace Project3DGP.EditorTools
             var config = new SerializedObject(danger).FindProperty("config").objectReferenceValue as DangerConfig;
             if (config == null || AssetDatabase.GetAssetPath(config) != DangerConfigsMenu.Folder + "/L3_Lake.asset")
             {
-                MagicMenuUtil.Log("Kept custom/missing DangerConfig. Set L3's approved initial budget manually: 180 / 10 / 60 / 20 seconds.");
+                MagicMenuUtil.Log("Kept custom/missing DangerConfig. Set L3's approved initial budget manually: 216 / 10 / 60 / 20 seconds.");
                 return;
             }
             if (config.StartSeconds != 0f || config.ShotCostSeconds != 0f ||
@@ -82,15 +82,15 @@ namespace Project3DGP.EditorTools
                 MagicMenuUtil.Log("Skipped (already tuned) L3 DangerConfig; preserved all values.");
                 return;
             }
-            // PO explicitly approved these initial values on 2026-12-07. Never replace existing tuning.
+            // Initial budget after the #46 Lake playtest. Never replace existing tuning.
             Undo.RecordObject(config, "Initialize Approved Lake Time Budget");
-            config.StartSeconds = 180f;
+            config.StartSeconds = 216f;
             config.ShotCostSeconds = 10f;
             config.WarningBelowSeconds = 60f;
             config.CriticalBelowSeconds = 20f;
             EditorUtility.SetDirty(config);
             AssetDatabase.SaveAssetIfDirty(config);
-            MagicMenuUtil.Log("Initialized empty L3 DangerConfig: 180 start / 10 shot cost / 60 Warning / 20 Critical seconds (PO approved).");
+            MagicMenuUtil.Log("Initialized empty L3 DangerConfig: 216 start / 10 shot cost / 60 Warning / 20 Critical seconds (PO approved).");
         }
 
         // Explicit dependencies allow preservation/Undo tests on disposable scenes without generating project assets.
