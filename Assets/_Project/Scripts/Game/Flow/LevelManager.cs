@@ -41,6 +41,7 @@ namespace Project3DGP.Game.Flow
         bool _loading;
         Coroutine _restResolution;
         bool _restResolutionPending;
+        LevelSnapshot _resume;
 
         public GolfBall Ball => ball;
         public ShotController Shot => shot;
@@ -143,6 +144,13 @@ namespace Project3DGP.Game.Flow
                 input.GameplayEnabled = false;
                 return; // DangerManager explains an unset or invalid config in the Console.
             }
+            var session = GameSession.Instance;
+            if (session != null && session.PendingResume is { } saved)
+            {
+                session.PendingResume = null; // never reapply on Retry or the next level
+                if (saved.LevelScene == gameObject.scene.name)
+                    _resume = saved.Attempt;
+            }
             _started = true;
             Phase = LevelPhase.Playing;
             RestorePlayingInput();
@@ -153,6 +161,16 @@ namespace Project3DGP.Game.Flow
 
         void LateUpdate()
         {
+            // Every Start has now bound its listeners, selected clubs and initialized navigation.
+            if (_resume != null)
+            {
+                var saved = _resume;
+                _resume = null;
+                saved.Restore(this, _playerMode);
+                if (saved.FinalRestPending) QueueFinalRestResolution();
+                RestorePlayingInput();
+                return;
+            }
             if (Phase == LevelPhase.Playing && !IsPaused && !_loading)
             {
                 if (_restResolutionPending)
@@ -270,7 +288,9 @@ namespace Project3DGP.Game.Flow
             var playing = Phase == LevelPhase.Playing && !IsPaused && !_loading && !_restResolutionPending;
             // CameToRest may reach us before ShotController updates its own phase. The ball has already
             // stopped before it publishes that event, so use its state rather than callback order.
-            input.GameplayEnabled = playing && ball.IsAtRest;
+            // A guardian can kick a resting ball while the player is still exploring.
+            input.GameplayEnabled = playing && (ball.IsAtRest || (_playerMode != null &&
+                _playerMode.Mode == PlayerMode.Walking && shot.Phase == ShotPhase.Aiming));
             shot.InputEnabled = playing && ball.IsAtRest &&
                                 (_playerMode == null || _playerMode.Mode == PlayerMode.Shooting);
         }
@@ -386,5 +406,8 @@ namespace Project3DGP.Game.Flow
             if (input != null) input.GameplayEnabled = true;
             SceneManager.LoadScene(sceneName);
         }
+
+        internal bool FinalRestPending => _restResolutionPending;
+        internal PlayerModeController Modes => _playerMode;
     }
 }

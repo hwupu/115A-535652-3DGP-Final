@@ -218,5 +218,21 @@ namespace Project3DGP.Game.Levels.Lake
                 if (crackSegments[i] != null && !LakeCrackSpread.Supports(crackSegments[i]))
                     crackSegments[i].enabled = true;
         }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.CrackProgress = _progress;
+            saved.WarningSeconds = _warningSeconds;
+        }
+
+        internal void RestoreAttempt(Session.LevelSnapshot saved)
+        {
+            _progress = saved.CrackProgress;
+            _warningSeconds = saved.WarningSeconds;
+            _spread.Draw(_progress, null);
+            if (State == DangerState.Warning && crackSpreadSeconds > 0f)
+                RevealPlainCracks(1 + Mathf.FloorToInt(Mathf.Clamp01(_warningSeconds / crackSpreadSeconds)
+                    * Mathf.Max(0, crackSegments.Length - 1)));
+        }
     }
 }

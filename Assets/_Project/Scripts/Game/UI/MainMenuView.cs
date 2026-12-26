@@ -9,7 +9,7 @@ namespace Project3DGP.Game.UI
 {
     /// <summary>
     /// The main menu (#30, architecture §4.8): Start (new game → L1, nothing saved), Continue, Settings, Quit.
-    /// Continue stays disabled for now: Save &amp; Load (#44, Pongpat) enables it when a save exists and loads it.
+    /// Continue resumes the saved attempt (#44).
     /// Start plays the story intro first (#51, StoryPages; texts in its Inspector) if there is one.
     /// The public methods are the button targets (wired by Magic > Scenes > Add Main Menu UI).
     /// </summary>
@@ -24,8 +24,34 @@ namespace Project3DGP.Game.UI
         void Start()
         {
             if (continueButton != null)
-                continueButton.interactable = false;   // #44: enable when GameSession.Instance.SaveStore.HasSave
+            {
+                continueButton.interactable = TryReadSave(out _);
+                continueButton.onClick.AddListener(ContinueGame);
+            }
             CloseSettings();
+        }
+
+        static bool TryReadSave(out SaveGame save)
+        {
+            save = null;
+            var session = GameSession.Instance;
+            var store = session != null ? session.SaveStore : null;
+            return store != null && store.HasSave && store.TryLoad(out save)
+                && Application.CanStreamedLevelBeLoaded(save.LevelScene);
+        }
+
+        void ContinueGame()
+        {
+            // The file may have changed while the menu was open.
+            if (!TryReadSave(out var save))
+            {
+                continueButton.interactable = false;
+                return;
+            }
+            GameSession.Instance.Load(save.Session);
+            if (save.Version == 1)
+                GameSession.Instance.PendingResume = save;
+            SceneManager.LoadScene(save.LevelScene);
         }
 
         /// <summary>A fresh session (no save is written), the story intro, then the first level.</summary>

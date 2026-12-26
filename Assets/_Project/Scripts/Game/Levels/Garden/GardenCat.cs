@@ -268,5 +268,35 @@ namespace Project3DGP.Game.Levels.Garden
             searchCentre = centre;
             searchRadius = radius;
         }
+
+        [Serializable]
+        internal struct Snapshot
+        {
+            public CatState State;
+            public CatAlert Alert;
+            public float Elapsed, Yaw, Pause, Radius;
+            public Vector3 Position, Destination, Centre, Velocity;
+            public Quaternion Rotation;
+            public bool Searching, Walking;
+        }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.Cat = new Snapshot
+            {
+                State = State, Alert = Alert, Elapsed = machine.Elapsed, Yaw = _yaw,
+                Position = transform.position, Rotation = transform.rotation
+            };
+            if (walker != null) walker.Capture(ref saved.Cat);
+        }
+
+        internal void Restore(Snapshot saved)
+        {
+            machine.Restore(saved.Alert, saved.State, saved.Elapsed);
+            _yaw = saved.Yaw;
+            if (Animated) _animator.SetInteger("State", (int)saved.State);
+            if (walker != null) walker.Restore(saved);
+            transform.SetPositionAndRotation(saved.Position, saved.Rotation);
+        }
     }
 }

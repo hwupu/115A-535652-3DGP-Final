@@ -30,6 +30,7 @@ namespace Project3DGP.Game.Levels.Desert
         [SerializeField] float soundMaxDistance = 80f;
 
         bool _opening;
+        float _elapsed;
 
         public bool IsOpen { get; private set; }
         public event Action Opened;
@@ -51,10 +52,10 @@ namespace Project3DGP.Game.Levels.Desert
             {
                 var from = movingPart.position;
                 var to = from + openOffset;
-                for (var t = 0f; t < openSeconds; t += Time.deltaTime)
+                for (; _elapsed < openSeconds; _elapsed += Time.deltaTime)
                 {
                     // SmoothStep: starts slowly, speeds up, slows down at the end (no sudden jolt).
-                    movingPart.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / openSeconds));
+                    movingPart.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, _elapsed / openSeconds));
                     yield return null;
                 }
                 movingPart.position = to;
@@ -73,6 +74,30 @@ namespace Project3DGP.Game.Levels.Desert
             movingPart = part;
             blockers = blocking;
             openSeconds = seconds;
+        }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.DoorOpening = _opening;
+            saved.DoorOpen = IsOpen;
+            saved.DoorTime = _elapsed;
+        }
+
+        internal void Restore(Session.LevelSnapshot saved)
+        {
+            _elapsed = saved.DoorTime;
+            if (saved.DoorOpen)
+            {
+                if (movingPart != null) movingPart.position += openOffset;
+                foreach (var blocker in blockers)
+                    if (blocker != null) blocker.enabled = false;
+                IsOpen = true;
+            }
+            else if (saved.DoorOpening)
+            {
+                _opening = true;
+                StartCoroutine(Opening());
+            }
         }
     }
 }

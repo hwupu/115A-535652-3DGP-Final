@@ -168,5 +168,59 @@ namespace Project3DGP.Core.Environment
                     if (zone != null)
                         Gizmos.DrawWireCube(zone.bounds.center, zone.bounds.size);
         }
+
+        [System.Serializable]
+        public struct Snapshot
+        {
+            public int LastPoint;
+            public BodyState[] Bodies;
+        }
+
+        [System.Serializable]
+        public struct BodyState
+        {
+            public Vector3 Position, Velocity, Spin;
+            public Quaternion Rotation;
+            public float Wait, Age, Still;
+            public bool Active, Sleeping;
+        }
+
+        public Snapshot Capture()
+        {
+            var bodies = new BodyState[_bodies.Count];
+            for (int i = 0; i < bodies.Length; i++)
+            {
+                var body = _bodies[i];
+                bodies[i] = new BodyState
+                {
+                    Active = body.gameObject.activeSelf, Position = body.position, Rotation = body.rotation,
+                    Velocity = body.linearVelocity, Spin = body.angularVelocity, Sleeping = body.IsSleeping(),
+                    Wait = _wait[i], Age = _age[i], Still = _still[i]
+                };
+            }
+            return new Snapshot { LastPoint = _lastPoint, Bodies = bodies };
+        }
+
+        public void Restore(Snapshot saved)
+        {
+            if (saved.Bodies == null || saved.Bodies.Length != _bodies.Count) return;
+            _lastPoint = saved.LastPoint;
+            for (int i = 0; i < _bodies.Count; i++)
+            {
+                var body = _bodies[i];
+                var state = saved.Bodies[i];
+                _wait[i] = state.Wait;
+                _age[i] = state.Age;
+                _still[i] = state.Still;
+                body.gameObject.SetActive(state.Active);
+                body.transform.SetPositionAndRotation(state.Position, state.Rotation);
+                if (!state.Active) continue;
+                body.position = state.Position;
+                body.rotation = state.Rotation;
+                body.linearVelocity = state.Velocity;
+                body.angularVelocity = state.Spin;
+                if (state.Sleeping) body.Sleep();
+            }
+        }
     }
 }

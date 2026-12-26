@@ -241,5 +241,35 @@ namespace Project3DGP.Game.Cameras
                     renderer.shadowCastingMode = mode;
             _hidden.Clear();
         }
+
+        [Serializable]
+        internal struct Snapshot
+        {
+            public CameraView View;
+            public float Yaw, Pitch, Shake, TimeLeft, Duration;
+            public Vector3 Position, FlyPosition, Offset;
+            public Quaternion Rotation;
+        }
+
+        internal Snapshot Capture() => new()
+        {
+            View = View, Yaw = _yaw, Pitch = _pitch, FlyPosition = _flyPosition,
+            Position = targetCamera.transform.position, Rotation = targetCamera.transform.rotation,
+            Shake = _shakeStrength, TimeLeft = _shakeTime, Duration = _shakeDuration, Offset = _lastShake
+        };
+
+        internal void Restore(Snapshot saved)
+        {
+            SetView(saved.View);
+            _yaw = saved.Yaw;
+            _pitch = saved.Pitch;
+            _flyPosition = saved.FlyPosition;
+            _shakeStrength = saved.Shake;
+            _shakeTime = saved.TimeLeft;
+            _shakeDuration = saved.Duration;
+            _lastShake = saved.Offset;
+            _snap = false;
+            targetCamera.transform.SetPositionAndRotation(saved.Position, saved.Rotation);
+        }
     }
 }

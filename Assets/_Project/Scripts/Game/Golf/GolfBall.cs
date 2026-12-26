@@ -43,6 +43,16 @@ namespace Project3DGP.Game.Golf
         int _invalidZonesInside;      // InvalidZone triggers we are in right now
         bool _scripted;               // FlyTo: moved by script, physics checks off
         Coroutine _flight;
+        ScriptedArc _arc;
+        float _launchAt;
+
+        [Serializable]
+        internal struct ScriptedArc
+        {
+            public Vector3 From, To;
+            public float Delay, Duration, Apex, Elapsed;
+            public bool Launched;
+        }
 
         public Vector3 Position => transform.position;
         public Vector3 Velocity => IsAtRest ? Vector3.zero : _body.linearVelocity;
@@ -98,22 +108,31 @@ namespace Project3DGP.Game.Golf
             Freeze();
             IsAtRest = false;
             _scripted = true;
-            _flight = StartCoroutine(Fly(transform.position, target, delay, Mathf.Max(0.1f, seconds), apex, landed));
+            _arc = new ScriptedArc
+            {
+                From = transform.position, To = target, Delay = delay, Duration = Mathf.Max(0.1f, seconds), Apex = apex
+            };
+            _flight = StartCoroutine(Fly(landed));
         }
 
-        IEnumerator Fly(Vector3 from, Vector3 to, float delay, float seconds, float apex, Action landed)
+        IEnumerator Fly(Action landed)
         {
-            if (delay > 0f)
-                yield return new WaitForSeconds(delay);
-            Launched?.Invoke();
-            for (var t = 0f; t < seconds; t += Time.fixedDeltaTime)
+            if (!_arc.Launched)
             {
-                var k = t / seconds;
-                _body.MovePosition(Vector3.Lerp(from, to, k) + Vector3.up * (4f * apex * k * (1f - k)));
+                _launchAt = Time.time + _arc.Delay;
+                if (_arc.Delay > 0f)
+                    yield return new WaitForSeconds(_arc.Delay);
+                _arc.Launched = true;
+                Launched?.Invoke();
+            }
+            for (; _arc.Elapsed < _arc.Duration; _arc.Elapsed += Time.fixedDeltaTime)
+            {
+                var k = _arc.Elapsed / _arc.Duration;
+                _body.MovePosition(Vector3.Lerp(_arc.From, _arc.To, k) + Vector3.up * (4f * _arc.Apex * k * (1f - k)));
                 yield return new WaitForFixedUpdate();
             }
-            _body.position = to;
-            transform.position = to;
+            _body.position = _arc.To;
+            transform.position = _arc.To;
             _flight = null;
             Stop();
             landed?.Invoke();
@@ -263,5 +282,65 @@ namespace Project3DGP.Game.Golf
         }
 
         static float MaxScale(Vector3 s) => Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z));
+
+        [Serializable]
+        internal struct Snapshot
+        {
+            public Vector3 Position, Velocity, Spin, LastRest;
+            public Quaternion Rotation;
+            public bool AtRest, TimedOut, Sleeping;
+            public float Still, Total, SampleAge;
+            public Vector3[] Ground;
+            public ScriptedArc Arc;
+        }
+
+        internal Snapshot Capture()
+        {
+            var history = new Vector3[_historyCount];
+            for (var i = 0; i < history.Length; i++)
+                history[i] = _groundHistory[(_historyHead - i + HistorySize) % HistorySize];
+            var arc = _scripted ? _arc : default;
+            if (_scripted) arc.Delay = Mathf.Max(0f, _launchAt - Time.time);
+            return new Snapshot
+            {
+                Arc = arc,
+                Position = _body.position, Rotation = _body.rotation, Velocity = Velocity,
+                Spin = _body.angularVelocity, LastRest = _lastRestPosition, AtRest = IsAtRest,
+                Sleeping = !IsAtRest && _body.IsSleeping(), TimedOut = rest.TimedOut,
+                Still = rest.StillTime, Total = rest.TotalTime, Ground = history,
+                SampleAge = Mathf.Clamp(Time.time - _lastSampleTime, 0f, SampleInterval)
+            };
+        }
+
+        // Resume physics without Hit/Launched, which would clear rest and snow contact history.
+        internal void Restore(Snapshot saved)
+        {
+            CancelFlight();
+            Freeze();
+            transform.SetPositionAndRotation(saved.Position, saved.Rotation);
+            _body.position = saved.Position;
+            _body.rotation = saved.Rotation;
+            IsAtRest = saved.AtRest;
+            _lastRestPosition = saved.LastRest;
+            _historyCount = saved.Ground.Length;
+            _historyHead = _historyCount - 1;
+            for (var i = 0; i < _historyCount; i++)
+                _groundHistory[_historyHead - i] = saved.Ground[i];
+            _lastSampleTime = Time.time - saved.SampleAge;
+            rest.Restore(saved.Still, saved.Total, saved.TimedOut);
+            if (IsAtRest) return;
+            if (saved.Arc.Duration > 0f)
+            {
+                _arc = saved.Arc;
+                _scripted = true;
+                _flight = StartCoroutine(Fly(null));
+                return;
+            }
+            _body.isKinematic = false;
+            _body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            _body.linearVelocity = saved.Velocity;
+            _body.angularVelocity = saved.Spin;
+            if (saved.Sleeping) _body.Sleep();
+        }
     }
 }

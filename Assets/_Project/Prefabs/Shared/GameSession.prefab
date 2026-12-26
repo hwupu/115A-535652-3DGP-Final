@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3531659467399244475}
   - component: {fileID: 4737706907476477379}
   - component: {fileID: 3496206831079635564}
+  - component: {fileID: 7068300786057060208}
   m_Layer: 0
   m_Name: GameSession
   m_TagString: Untagged
@@ -79,6 +80,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd294018fd13aa54ba21627d74a07068, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Flow.GodKeys
+  warningKey: 95
+  criticalKey: 96
   goalKey: 98
   timeUpKey: 99
   victoryKey: 100
+  helpKey: 94
+  showHelp: 1
+--- !u!114 &7068300786057060208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397490973314178574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adbc4437a6045485b9d88857d546d01a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project3DGP.Game::Project3DGP.Game.Session.JsonSaveStore

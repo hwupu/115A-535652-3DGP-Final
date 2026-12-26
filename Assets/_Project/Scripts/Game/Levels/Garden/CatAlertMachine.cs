@@ -72,5 +72,14 @@ namespace Project3DGP.Game.Levels.Garden
             State = next;
             StateChanged?.Invoke(previous, next);
         }
+
+        internal float Elapsed => _timeInState;
+
+        internal void Restore(CatAlert alert, CatState state, float elapsed)
+        {
+            Alert = alert;
+            State = state;
+            _timeInState = elapsed;
+        }
     }
 }

@@ -68,6 +68,7 @@ namespace Project3DGP.Game.Levels.Desert
         DangerState _state;
         float _stageTime;
         float _strength;
+        float _timeOffset;
         bool _fogApplied;
         SavedFog _sceneFog;
         Texture2D _hazeTexture, _edgesTexture;
@@ -130,7 +131,7 @@ namespace Project3DGP.Game.Levels.Desert
             // Exponential smoothing: frame-rate independent, eases into the target.
             var blend = 1f - Mathf.Exp(-blendSpeed * Time.deltaTime);
             _strength = Mathf.Abs(target - _strength) < 0.001f ? target : Mathf.Lerp(_strength, target, blend);
-            ApplyStrength(_strength, Time.time);
+            ApplyStrength(_strength, Time.time + _timeOffset);
         }
 
         // 0 = the current stage just started, 1 = its end.
@@ -248,6 +249,22 @@ namespace Project3DGP.Game.Levels.Desert
                 RenderSettings.fogEndDistance = _end;
                 RenderSettings.fogDensity = _density;
             }
+        }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.StormTime = _stageTime;
+            saved.StormStrength = _strength;
+            saved.WeatherTime = Time.time + _timeOffset;
+        }
+
+        internal void Restore(Session.LevelSnapshot saved)
+        {
+            _state = _danger.State;
+            _stageTime = saved.StormTime;
+            _strength = saved.StormStrength;
+            _timeOffset = saved.WeatherTime - Time.time;
+            ApplyStrength(_strength, saved.WeatherTime);
         }
     }
 }

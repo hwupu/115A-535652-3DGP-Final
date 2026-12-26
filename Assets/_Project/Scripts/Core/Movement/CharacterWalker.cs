@@ -198,5 +198,33 @@ namespace Project3DGP.Core.Movement
                 _surfaceMotion.RecordPosition();
             Speed = _horizontalVelocity.magnitude;
         }
+
+        [System.Serializable]
+        public struct Motion
+        {
+            public Vector3 Velocity, Wind, PendingWind;
+            public float Grip, SpeedFactor, PendingGrip, PendingSpeed;
+        }
+
+        public Motion CaptureMotion() => new()
+        {
+            Velocity = _horizontalVelocity + Vector3.up * _verticalSpeed,
+            Wind = _wind, PendingWind = _pendingWind, Grip = _gripFactor, SpeedFactor = _speedFactor,
+            PendingGrip = _pendingGripFactor, PendingSpeed = _pendingSpeedFactor
+        };
+
+        public void RestoreMotion(Motion motion)
+        {
+            _horizontalVelocity = new Vector3(motion.Velocity.x, 0f, motion.Velocity.z);
+            _verticalSpeed = motion.Velocity.y;
+            Speed = _horizontalVelocity.magnitude;
+            _wind = motion.Wind;
+            _pendingWind = motion.PendingWind;
+            _gripFactor = motion.Grip;
+            _speedFactor = motion.SpeedFactor;
+            _pendingGripFactor = motion.PendingGrip;
+            _pendingSpeedFactor = motion.PendingSpeed;
+            if (_surfaceMotion != null) _surfaceMotion.RecordPosition();
+        }
     }
 }

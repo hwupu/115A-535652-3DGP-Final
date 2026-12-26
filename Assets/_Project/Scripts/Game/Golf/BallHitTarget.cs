@@ -54,5 +54,7 @@ namespace Project3DGP.Game.Golf
             if (flipPart != null)
                 flipPart.localRotation = met ? Quaternion.Euler(flipEuler) : _flipRest;
         }
+
+        internal void RestoreVisual() => Show(IsMet);
     }
 }

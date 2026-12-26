@@ -30,6 +30,7 @@ namespace Project3DGP.Game.Session
         [SerializeField] float xpPerSecondLeft = 1f;
 
         GameSessionData _data;
+        internal SaveGame PendingResume { get; set; }
         readonly List<ClubProfile> _unlocked = new();
 
         public static GameSession Instance { get; private set; }
@@ -83,6 +84,7 @@ namespace Project3DGP.Game.Session
         /// <summary>Replaces all data (new game, or a loaded save from #44).</summary>
         public void Load(GameSessionData data)
         {
+            PendingResume = null;
             _data = data ?? NewGame();
             ApplySettings(_data.Settings);
             ApplyUnlocks();

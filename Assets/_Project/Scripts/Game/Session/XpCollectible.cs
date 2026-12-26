@@ -52,5 +52,11 @@ namespace Project3DGP.Game.Session
             Collected?.Invoke(this);
             gameObject.SetActive(false);
         }
+
+        internal void RestoreCollected()
+        {
+            IsCollected = true;
+            gameObject.SetActive(false);
+        }
     }
 }

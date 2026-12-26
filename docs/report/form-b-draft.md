@@ -21,7 +21,7 @@ Since then Pongpat added the **ice golem + rescue puzzle** (#178) and **four L3 
 
 Ending shows the score for each completed level and the total for the run (#43). Saving one stroke is worth more than the full time bonus on any current course.
 
-**Save/load** (#44) is still missing. `GameSession` has no save component, so *Continue* and *Save* are disabled. Item 7 has 7 misc items without it.
+**Save/load** (#44) uses one manual slot. For the demo, collect the Desert key and take a shot. Pause, save, return to the main menu and click Continue. Check the open door, stroke count, remaining time, hamster and ball positions.
 
 Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "totally different" monsters. In the demo, show what only the ice golem does: it guards the switch and turns away when the switch is hit.
 
@@ -52,7 +52,7 @@ Risk: L2 and L3 both use a golem that kicks the ball, and the rule asks for "tot
 | 4 | Particle systems | ≥ 5 **per member** | Henry 6 (L1). Bahadir 7 (L2: wind streaks, dust drift, embers, heat smoke, key shine, key burst, button sparks). Pongpat 5 (L3). | **6** | ☐ |
 | 5 | Sound effects | ≥ 4 **per member** | Henry ~18 shared and Garden cues. Bahadir 4 (wind, door, golem notice and kick). Pongpat 4 (ice fracture, snow catch, lever chime and patrol restart). Music excluded. | **6** | ☐ |
 | 6 | Material + texture mapping | All objects, floor, terrain, walls | L1 fully textured (Kenney atlas, 4-layer terrain, skybox). L2: Kenney colormap models, textured golem and tumbleweeds, sand ground ☐ Bahadir: textured or plain colour? L3: ice, powder-snow and granite textures with normal maps on floor, walls, hills and tower; mapped cup, flag, bank marker, tower window, both levers and exit (#76) | **4–5** | ☐ |
-| 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen, credits screen (7). **Not there:** save/load in game, character selection, level select | **6** | ☐ |
+| 7 | Misc items | ≥ 5 | Main menu, story intro pages, settings (3 volumes), pause menu, time-up/retry dialog, ending results screen, credits screen, manual save/load (#44) (8). Character selection and level select remain absent. | **6** | ☐ |
 | 8 | GUI items on screen | ≥ 5 different | Danger time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette (9) | **6** | ☐ |
 | 9 | FSMs (each ≥ 4 states) | ≥ 5 | Cat (5) ✅, Danger (4) ✅, Player mode (4) ✅, Golem (5) ✅, Level flow (4) ✅ (Danger, Player mode and Level flow run in all three levels), Ice golem (7) ✅ and Rescue puzzle (5) ✅ in L3; Shot (2) ❌. See `fsm-draft.md` | **6** (7 FSMs) | ☐ |
 | 10 | Monster/NPC skills | ≥ 5 | Cat (L1): ear/tail twitch, suspicious look-around, head tracks the ball, NavMesh search around the trap, wake → level lost. Golem (L2): patrol A ↔ B, detect a resting ball ("huh"), chase on the NavMesh, kick the ball, cooldown. Ice golem (L3): patrol, notice, chase, kick, turn away when the switch is hit, 8 s distraction | **6** | ☐ |
@@ -67,7 +67,7 @@ Copy the items, with counts, into Form B:
 - **Leveling:** 5 character levels; unlocks: Standard club (Lv 1), Sledgehammer (Lv 2), Steady Paws skill (Lv 3), Mysterious wand (Lv 4), Eagle Eye skill (Lv 5).
 - **Particles (Henry, 6):** impact sparks, water splash, confetti, cat "Zzz", falling leaves, fireflies. **(Bahadir, 7):** wind streaks, dust drift, hot-plate embers, heat smoke, key shine, key burst, button sparks. **Pongpat (5)** — snowfall, ice gusts, ball skid, snow impact and fracture chips.
 - **Sounds (Henry):** swing ×3 styles, ground bounce, hard bounce, out of bounds, footstep, goal reached, gate open, XP pickup, level up, level failed, cat suspicious, cat wake, pond splash, UI click/back/slider, club select; music: menu, L1, L2 desert ambient, ending. **(Bahadir, 4):** storm wind loop, gate opening, golem "huh", golem kick. **(Pongpat, 4):** first ice fracture, snow catch, rescue switch chime, golem resuming patrol. Frozen Lake also plays Ice Cavern Loop.
-- **Misc (7):** main menu, story intro, settings, pause menu, time-up/retry dialog, ending results screen, credits screen.
+- **Misc (8)** — main menu, story intro, settings, pause menu, time-up/retry dialog, ending results screen, credits screen, manual save/load.
 - **GUI (9):** time bar, stage icon, stroke counter, power meter, club cards, XP bar, minimap, dialog bar, danger vignette.
 - **FSMs:** cat alert (5 states), danger timer (4), player mode (4), sand golem (5), level flow (4), ice golem (7), rescue puzzle (5).
 - **NPC skills (cat):** twitch, look around, track the ball, search walk, wake. **(golem):** patrol, detect, chase, kick, cooldown. **(ice golem):** patrol, notice, chase, kick, turn away, stay distracted.

@@ -93,6 +93,8 @@ namespace Project3DGP.Game.Flow
         static GUIStyle Shadow => _shadow ??= new GUIStyle(GUI.skin.label) { normal = { textColor = new Color(0f, 0f, 0f, 0.8f) } };
 
         bool _demoRunning;
+        internal enum Landing { None, Bonus, Goal }
+        internal Landing PendingLanding { get; private set; }
 
         /// <summary>
         /// F5. First press, while the level has optional bonus targets not met yet (L1: the splash trap): the
@@ -148,6 +150,26 @@ namespace Project3DGP.Game.Flow
             }, "hole in one!"));
         }
 
+        // Saved demo arcs have no serializable coroutine callback. Rebind the same landing action.
+        internal void ResumeDemo(GolfBall ball, Landing landing)
+        {
+            if (Debug.isDebugBuild && landing != Landing.None)
+                StartCoroutine(FinishResumedShot(ball, landing));
+        }
+
+        IEnumerator FinishResumedShot(GolfBall ball, Landing landing)
+        {
+            PendingLanding = landing;
+            _demoRunning = true;
+            while (ball != null && !ball.IsAtRest) yield return null;
+            yield return new WaitForSeconds(0.4f);
+            PendingLanding = Landing.None;
+            _demoRunning = false;
+            if (ball == null) yield break;
+            if (landing == Landing.Bonus) MeetBonusTargets();
+            else MeetAllGoals();
+        }
+
         IEnumerator BonusShot(ShotController shot, GolfBall ball, LevelGoal target, Vector3 foot)
         {
             var inputWas = shot.InputEnabled;
@@ -186,17 +208,20 @@ namespace Project3DGP.Game.Flow
                 done();
                 yield break;
             }
+            PendingLanding = BonusTargets().Count > 0 ? Landing.Bonus : Landing.Goal;
             Log("one-shot goal: " + what);
             while (!landed)
             {
                 if (ball == null)   // the scene was reloaded (Retry)
                 {
+                    PendingLanding = Landing.None;
                     _demoRunning = false;
                     yield break;
                 }
                 yield return null;
             }
             yield return new WaitForSeconds(0.4f);
+            PendingLanding = Landing.None;
             if (ball != null)
                 done();
             _demoRunning = false;

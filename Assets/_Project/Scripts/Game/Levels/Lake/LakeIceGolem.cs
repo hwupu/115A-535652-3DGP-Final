@@ -188,5 +188,17 @@ namespace Project3DGP.Game.Levels.Lake
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
             return Quaternion.Angle(transform.rotation, target) < 0.1f;
         }
+
+        internal void Capture(LevelSnapshot saved) =>
+            saved.Guard = GuardSnapshot.Capture(_agent, (int)State, _waypoint == pointA, _elapsed, _nextCheck);
+
+        internal void Restore(GuardSnapshot saved)
+        {
+            _waypoint = saved.ToA ? pointA : pointB;
+            State = (IceGolemState)saved.State;
+            _elapsed = saved.Elapsed;
+            _nextCheck = Time.time + saved.Cooldown;
+            saved.Restore(_agent);
+        }
     }
 }

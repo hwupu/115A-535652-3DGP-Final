@@ -28,6 +28,7 @@ namespace Project3DGP.Game.Levels.Desert
         [SerializeField] AudioClip collectSound;
 
         Vector3 _home;
+        float _timeOffset;
 
         public bool IsCollected { get; private set; }
         public event Action Collected;
@@ -43,7 +44,7 @@ namespace Project3DGP.Game.Levels.Desert
         void Update()
         {
             transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.World);
-            transform.position = _home + Vector3.up * (bobHeight * Mathf.Sin(2f * Mathf.PI * bobFrequency * Time.time));
+            transform.position = _home + Vector3.up * (bobHeight * Mathf.Sin(2f * Mathf.PI * bobFrequency * (Time.time + _timeOffset)));
         }
 
         void OnTriggerEnter(Collider other)
@@ -75,5 +76,20 @@ namespace Project3DGP.Game.Levels.Desert
         }
 
         internal void SetForTests(DesertDoor linkedDoor) => door = linkedDoor;
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.KeyCollected = IsCollected;
+            saved.KeyRotation = transform.rotation;
+            saved.KeyPosition = transform.position;
+        }
+
+        internal void Restore(Session.LevelSnapshot saved)
+        {
+            IsCollected = saved.KeyCollected;
+            _timeOffset = saved.WeatherTime - Time.time;
+            transform.SetPositionAndRotation(saved.KeyPosition, saved.KeyRotation);
+            if (IsCollected) gameObject.SetActive(false);
+        }
     }
 }

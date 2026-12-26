@@ -51,7 +51,7 @@ namespace Project3DGP.Game.Levels.Lake
             if (hints != null) hints.Show("Cup unlocked! Aim through the narrow gap to the north.");
         }
 
-        void RefreshEastSwitch()
+        internal void RefreshEastSwitch()
         {
             if (eastSwitch == null || eastSwitch == _lever) return;
             eastSwitch.Accepting = IsMet && !eastSwitch.IsMet;
