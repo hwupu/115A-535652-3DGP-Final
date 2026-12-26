@@ -1,6 +1,8 @@
 # 🐹⛳ 115A-535652 3D Game Programming — Final Project
 
-![Hole in One for Her Heart: a crowned hamster golfer tees off while the hamster princess waits by the cat at hole 18](docs/images/cover.jpg)
+[![Hole in One for Her Heart: highlights of the three levels from our trailer. Click to watch it on YouTube.](docs/images/trailer.gif)](https://youtu.be/O36iA7OLjp8)
+
+▶️ **[Watch the 3-minute trailer on YouTube](https://youtu.be/O36iA7OLjp8)**
 
 **Hamster fantasy golf** in Unity. A hamster hero rescues the hamster princess from Sir Grumblepaws 🐱 across three levels (🌻 Sunny Garden, 🏜️ Windy Desert, 🧊 Frozen Lake) before the time bar runs out and wakes the villain.
 
