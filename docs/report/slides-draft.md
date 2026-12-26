@@ -227,22 +227,39 @@ float tip = _Reveal - i.uv.x;                                         // shader:
 | Character | Cat FSM; hamster, princess, cat animation | Sand golem | Ice golem, rescue puzzle |
 | Effects | 6 particles, shared + L1 sounds | 7 particles, 4 sounds | 5 particles, 7 sounds |
 | Also | Tutorial, story, god keys | Sandstorm, key + gate puzzle | Ending rescue, credits, shaders |
-| **Lines of code** | **17,431** | **3,432** | **22,723** |
+| Scene building | L1 layout and art pass, main menu, Ending base | L2 layout and art pass | L3 layout and art pass, Ending rescue |
+| Mini-exercises | 4 | 4 | 4 |
+| **Lines of code** | **18,926** | **3,431** | **22,723** |
 
-- Small line: C# code lines without blanks and comments, by git author, incl. Editor tools, tests and mini-exercises (`63133ea`; ☐ recount before printing).
+- Small line: C# code lines without blanks and comments, by git author, incl. Editor tools, tests and mini-exercises (`d3cd463`; ☐ recount before printing).
 - Visual: bar chart of the lines, split into game / tools / tests, so the numbers are fair to compare.
 
 **34 · Contribution ratio and work hours** (the template asks for both)
 
 | | Henry | Bahadir | Pongpat | Total |
 |---|---|---|---|---|
-| Contribution (from commits, ☐ team confirms) | **60 %** | **18 %** | **22 %** | 100 % |
-| Work hours (from commits, ☐ each member confirms) | **≈ 78 h** | **≈ 23 h** | **≈ 28 h** | ≈ 129 h |
-| Days with commits | 21 | 7 | 7 | |
+| Contribution (weighted average, ☐ team confirms) | **35 %** | **32 %** | **33 %** | 100 % |
+| Work hours (own estimate) | ☐ | ☐ | ☐ | ☐ |
 
-- **How we got the numbers:** commit times on `main` and in every PR (2026-10-12 to 12-26). Commits up to 2 h apart belong to one session and the time between them counts; each session gets 2 h extra for the work before its first commit. The ratio is each member's share of the hours.
-- **This is a rough estimate.** Work without commits is missing: Blender and Unity Editor time, play testing, meetings, and Bahadir's mini-exercise 4.A.2 (its code is outside this repo). Few, large commits also give too few hours. With other session settings the shares are Henry 60–66 %, Bahadir 12–18 %, Pongpat 21–22 %.
-- ☐ **All three decide together** before the slide is final: replace the hours with your own if you kept track, and don't take the ratio from lines of code alone (tools and tests make up most of Henry's and Pongpat's lines).
+**How we got the ratio** (small table on the slide, or in the speaker notes):
+
+| Aspect | Weight | Count (Henry / Bahadir / Pongpat) | Henry | Bahadir | Pongpat |
+|---|---|---|---|---|---|
+| Technical difficulty (list below) | ×2 | 2⅓ / 4⅓ / 5⅓ of 12 | 19 % | 36 % | 44 % |
+| Scene building: objects placed | ×2 | 1,134 / 565 / 805 | 45 % | 23 % | 32 % |
+| Lines of code | ×1 | 18,926 / 3,431 / 22,723 | 42 % | 8 % | 50 % |
+| Particle and sound effects | ×1 | 24 / 11 / 12 | 51 % | 23 % | 26 % |
+| Mini-exercises | ×1 | 4 / 4 / 4 | 33 % | 33 % | 33 % |
+| Closed issues with one owner | ×1 | 36 / 18 / 22 | 47 % | 24 % | 29 % |
+| Slide preparation (planned split) | ×1 | 10 / 80 / 10 | 10 % | 80 % | 10 % |
+| **Weighted average** | | | **35 %** | **32 %** | **33 %** |
+
+- **Technical difficulty:** the 12 techniques on slides 25–30 (with their "More techniques" list) and under "Other techniques" in Form B, one point each. Henry: cat state machine, golf shot physics. Bahadir: sand golem state machine, environment zones, sandstorm, camera rig. Pongpat: ice golem state machine, crack shader, meltwater and twilight shaders, ice walking, resume a saved attempt. The danger timer with shared states belongs to the whole team (⅓ each).
+- **Objects placed:** GameObjects plus prefab instances saved in the five game scenes, by git author of the line (`git blame`, `d3cd463`). By scene: L1 1,077 · L2 564 · L3 714 · Ending 95 · MainMenu 54. A prefab counts as one object, and objects placed by our Editor tools count too.
+- **Weights:** technical difficulty and scene building count double because lines of code don't show them. This is our choice, not a measurement.
+- **Slide preparation:** an estimate of planned work, not a count. Bahadir builds the remaining slides, edits the clips, and does the layout and fonts; Henry hands over his recorded videos and the content plan; Pongpat gives the L3 material. ☐ Correct the split to what each member really did before the slide is final (without this row: 38 / 26 / 36).
+- **Work hours:** we kept no record, and a commit only shows when work was submitted, so hours are not part of the ratio. ☐ Each member gives their own estimate.
+- ☐ **All three decide together** before the slide is final. If the team agrees on another split, call it "agreed by the team", not "measured".
 
 ### 37. Conclusion 🆕
 
