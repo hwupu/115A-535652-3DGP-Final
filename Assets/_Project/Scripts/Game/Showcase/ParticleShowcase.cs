@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using Project3DGP.Game.Levels.Lake;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +12,8 @@ namespace Project3DGP.Game.Showcase
     public class ParticleStation
     {
         public string Title = "Effect";
+        [Tooltip("Where it is used, e.g. \"L2 Windy Desert\" (shown under the title).")]
+        public string Level = "";
         [Tooltip("What triggers it in the game (shown under the title).")]
         public string Trigger = "";
         public ParticleSystem Effect;
@@ -17,15 +21,35 @@ namespace Project3DGP.Game.Showcase
         public Transform Focus;
         [Tooltip("Camera position relative to the focus.")]
         public Vector3 ViewOffset = new(0f, 1.5f, -4f);
+        [Tooltip("Optional: the level's sky, shown while this effect is selected.")]
+        public Material Sky;
+        [Tooltip("Sun and ambient light while this effect is selected (1 = day). Dusk shows pale and glowing particles better.")]
+        [Range(0f, 1f)] public float Daylight = 1f;
+
+        [Tooltip("Looping effects that come in bursts (ice gusts): start again this often, so the camera never waits. 0 = just runs.")]
+        public float LoopRestartSeconds;
+
+        [Header("Effects that a script emits in the game")]
+        [Tooltip("Optional: the ball. It moves from Ball From to Ball To, then the effect bursts (Emit Count).")]
+        public Transform Ball;
+        [Tooltip("Relative to the station.")]
+        public Vector3 BallFrom, BallTo;
+        public float BallSeconds = 0.5f;
+        [Tooltip("Particles of the burst when the ball arrives.")]
+        public int EmitCount;
+        [Tooltip("On = the ball leaves twin skid marks on its way, as LakeBallSnow does on ice (no burst).")]
+        public bool Skid;
+        [Tooltip("Optional: the ice cracks that open while the chips fly (LakeCrackSpread, as in L3).")]
+        public Renderer[] Cracks = Array.Empty<Renderer>();
     }
 
     /// <summary>
-    /// Recording scene for the slides (#54; Form A: particle systems must be shown as video). The game's particle
-    /// prefabs (Prefabs/FX) stand in a row next to the props they belong to; the camera glides from one to the next.
-    /// One-shot effects replay every few seconds while selected; looping ones simply run.
+    /// Recording scene for the slides (#54; Form A: particle systems must be shown as video). Every particle effect of
+    /// the three levels stands next to the props it belongs to, sorted from the most eye-catching to the least; the
+    /// camera cuts from one to the next. One-shot effects replay every few seconds while selected; looping ones simply run.
+    /// Effects that a script emits in the game (snow impact, ice skid, crack chips) are acted out with the ball or the cracks.
     ///   Left / Right   previous / next effect        Space   replay now
     ///   P              tour: every effect in turn     H       hide the captions (clean footage)
-    /// L2 / L3 owners: add your effect to the scene and a row to Stations in the Inspector.
     /// Built by Magic > Showcase > Build Particle Effects Scene.
     /// </summary>
     public class ParticleShowcase : MonoBehaviour
@@ -46,11 +70,19 @@ namespace Project3DGP.Game.Showcase
         float _nextReplay, _nextTourStep;
         bool _touring, _hidden;
         Vector3 _cameraVelocity;
+        Coroutine _act;
+        Light _sun;
+        float _sunIntensity;
+
+        const float CutDistance = 12f;   // further apart than this: cut instead of gliding
 
         void Start()
         {
             if (cameraTransform == null && Camera.main != null)
                 cameraTransform = Camera.main.transform;
+            _sun = RenderSettings.sun != null ? RenderSettings.sun : FindAnyObjectByType<Light>();
+            if (_sun != null)
+                _sunIntensity = _sun.intensity;
             if (stations.Count == 0)
                 return;
             Select(0);
@@ -74,7 +106,7 @@ namespace Project3DGP.Game.Showcase
             }
 
             var effect = stations[_index].Effect;
-            if (effect != null && !effect.main.loop && Time.time >= _nextReplay)
+            if (effect != null && (!effect.main.loop || stations[_index].LoopRestartSeconds > 0f || IsActed(stations[_index])) && Time.time >= _nextReplay)
                 Replay();
             if (_touring && Time.time >= _nextTourStep)
                 Step(1);
@@ -99,15 +131,28 @@ namespace Project3DGP.Game.Showcase
             if (cameraTransform == null)
                 return;
             var focus = FocusPoint(stations[_index]);
+            _cameraVelocity = Vector3.zero;
             cameraTransform.position = focus + stations[_index].ViewOffset;
             cameraTransform.rotation = Quaternion.LookRotation(focus - cameraTransform.position);
         }
 
         void Step(int direction) => Select(((_index + direction) % stations.Count + stations.Count) % stations.Count);
 
-        void Select(int index)
+        internal IReadOnlyList<ParticleStation> Stations => stations;
+
+        internal void Select(int index)
         {
+            var from = FocusPoint(stations[_index]);
             _index = index;
+            var sky = stations[index].Sky;
+            if (sky != null && RenderSettings.skybox != sky)
+                RenderSettings.skybox = sky;
+            RenderSettings.ambientIntensity = stations[index].Daylight;
+            if (_sun != null)
+                _sun.intensity = _sunIntensity * stations[index].Daylight;
+            DynamicGI.UpdateEnvironment();
+            if (Vector3.Distance(from, FocusPoint(stations[index])) > CutDistance)
+                SnapCamera();
             _nextTourStep = Time.time + tourSeconds;
             Replay();
         }
@@ -116,9 +161,21 @@ namespace Project3DGP.Game.Showcase
         {
             var effect = stations[_index].Effect;
             _nextReplay = Time.time + repeatSeconds;
+            if (_act != null)
+                StopCoroutine(_act);
+            _act = null;
             if (effect == null)
                 return;
-            if (effect.main.loop)
+            if (IsActed(stations[_index]))
+            {
+                _nextReplay += 1.5f;
+                _act = StartCoroutine(Act(stations[_index]));
+                return;
+            }
+            var restart = stations[_index].LoopRestartSeconds;
+            if (restart > 0f)
+                _nextReplay = Time.time + restart;
+            else if (effect.main.loop)
             {
                 if (!effect.isPlaying)
                     effect.Play(true);
@@ -126,6 +183,63 @@ namespace Project3DGP.Game.Showcase
             }
             effect.Clear(true);
             effect.Play(true);
+        }
+
+        static bool IsActed(ParticleStation station) => station.Ball != null || station.Cracks.Length > 0;
+
+        // Plays what triggers the effect in the game: the ball slides or drops, or the ice cracks open.
+        IEnumerator Act(ParticleStation station)
+        {
+            var effect = station.Effect;
+            effect.Clear(true);
+            if (station.Cracks.Length > 0)
+            {
+                const float spreadSeconds = 2.2f, spreadEnd = 0.45f;   // every crack is open at 0.45 of LakeCrackSpread's progress
+                var spread = new LakeCrackSpread(station.Cracks, Array.Empty<LineRenderer>());
+                for (var t = 0f; t < spreadSeconds; t += Time.deltaTime)
+                {
+                    spread.Draw(0.1f + (spreadEnd - 0.1f) * t / spreadSeconds, effect);
+                    yield return null;
+                }
+                yield break;
+            }
+
+            var origin = station.Ball.parent.position;
+            Vector3 from = origin + station.BallFrom, to = origin + station.BallTo;
+            var forward = (to - from).normalized;
+            var nextSkid = 0f;
+            for (var t = 0f; t < station.BallSeconds; t += Time.deltaTime)
+            {
+                station.Ball.position = Vector3.Lerp(from, to, t / station.BallSeconds);
+                if (station.Skid)
+                {
+                    if (!effect.isPlaying) effect.Play(false);
+                    station.Ball.Rotate(Vector3.Cross(Vector3.up, forward), 720f * Time.deltaTime, Space.World);
+                    for (; nextSkid <= t; nextSkid += 0.02f)   // one pair per physics step, as in the game
+                        EmitSkid(effect, Vector3.Lerp(from, to, nextSkid / station.BallSeconds), forward,
+                            Vector3.Distance(from, to) / station.BallSeconds);
+                }
+                yield return null;
+            }
+            station.Ball.position = to;
+            if (station.Skid)
+                yield break;
+            effect.transform.SetPositionAndRotation(new Vector3(to.x, origin.y + 0.02f, to.z), Quaternion.LookRotation(Vector3.up));
+            if (!effect.isPlaying) effect.Play(false);
+            effect.Emit(station.EmitCount);
+        }
+
+        // The same paired streaks as LakeBallSnow.Skid.
+        static void EmitSkid(ParticleSystem effect, Vector3 ball, Vector3 forward, float speed)
+        {
+            var side = Vector3.Cross(Vector3.up, -forward);
+            var drift = -forward * Mathf.Clamp(speed * 0.12f, 0.4f, 2f);
+            for (var sign = -1; sign <= 1; sign += 2)
+                effect.Emit(new ParticleSystem.EmitParams
+                {
+                    position = new Vector3(ball.x, ball.y - 0.075f, ball.z) + side * (sign * 0.035f),
+                    velocity = drift + side * (sign * 0.18f),
+                }, 1);
         }
 
         void ToggleTour()
@@ -140,7 +254,8 @@ namespace Project3DGP.Game.Showcase
                 return;
             ShowcaseOverlay.Help((_touring ? "P stop tour" : "P tour") + "   ·   Left / Right previous / next   ·   Space replay   ·   H hide text");
             var station = stations[_index];
-            ShowcaseOverlay.Caption($"{_index + 1}/{stations.Count}   {station.Title}", station.Trigger);
+            ShowcaseOverlay.Caption($"{_index + 1}/{stations.Count}   {station.Title}",
+                string.IsNullOrEmpty(station.Level) ? station.Trigger : $"{station.Level}   ·   {station.Trigger}");
         }
     }
 }

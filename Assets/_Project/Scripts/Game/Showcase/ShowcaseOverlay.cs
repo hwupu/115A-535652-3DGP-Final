@@ -11,7 +11,7 @@ namespace Project3DGP.Game.Showcase
     /// </summary>
     static class ShowcaseOverlay
     {
-        static GUIStyle _title, _body, _help, _item, _header;
+        static GUIStyle _title, _body, _help, _item, _header, _card;
         static float _builtForScale = -1f;
 
         static float Scale => Screen.height / 1080f;
@@ -26,6 +26,8 @@ namespace Project3DGP.Game.Showcase
             _help = Style(20, FontStyle.Normal, new Color(1f, 1f, 1f, 0.85f));
             _item = Style(21, FontStyle.Normal, Color.white);
             _header = Style(21, FontStyle.Bold, new Color(0.6f, 0.9f, 1f));
+            _card = Style(64, FontStyle.Bold, Color.white);
+            _card.alignment = TextAnchor.MiddleCenter;
         }
 
         static GUIStyle Style(int size, FontStyle fontStyle, Color color)
@@ -58,6 +60,15 @@ namespace Project3DGP.Game.Showcase
             var box = new Rect(30f * s, 20f * s, Screen.width - 60f * s, 40f * s);
             Box(box);
             GUI.Label(new Rect(box.x + 14f * s, box.y + 6f * s, box.width - 28f * s, box.height), text, _help);
+        }
+
+        /// <summary>A big centred title in the lower third (the trailer's level names).</summary>
+        public static void Card(string text)
+        {
+            EnsureStyles();
+            var box = new Rect(0f, Screen.height * 0.72f, Screen.width, 120f * Scale);
+            Box(box);
+            GUI.Label(box, text, _card);
         }
 
         /// <summary>

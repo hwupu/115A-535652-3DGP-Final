@@ -14,7 +14,7 @@ namespace Project3DGP.Game.Showcase
     [Serializable]
     public class SoundEntry
     {
-        [Tooltip("Group header on the list (e.g. \"L1 Sunny Garden\").")]
+        [Tooltip("Where it is used (e.g. \"L1 Sunny Garden\"), shown after the title.")]
         public string Group = "";
         public string Title = "Sound";
         [Tooltip("What triggers it in the game (shown under the title).")]
@@ -31,11 +31,11 @@ namespace Project3DGP.Game.Showcase
 
     /// <summary>
     /// Recording scene for the slides (#54; Form A: play the sounds and show their trigger events): every game sound on
-    /// a list, grouped by level, with its trigger event and a level meter. Plays in 2D (no distance fall-off).
+    /// a list, sorted from the most interesting to the least (music last), with its trigger event and a level meter. Plays in 2D (no distance fall-off).
     /// With a SoundStage, each sound's event is acted out (swing, ball lands, footsteps, cat wakes, portal opens...)
     /// and the sound plays at that moment.
     ///   Up / Down   select          Space   play          P   play all in order          H   hide the text
-    /// Music plays for <see cref="musicSeconds"/> at its Cue volume and fades out. L2 / L3 owners: add your sounds as rows in the Inspector.
+    /// Music plays for <see cref="musicSeconds"/> at its Cue volume and fades out.
     /// Built by Magic > Showcase > Build Sound Effects Scene.
     /// </summary>
     public class SoundShowcase : MonoBehaviour
@@ -51,7 +51,6 @@ namespace Project3DGP.Game.Showcase
         [SerializeField] float gapSeconds = 1.2f;
 
         readonly List<string> _lines = new();
-        readonly List<int> _lineOfEntry = new();
         readonly float[] _samples = new float[256];
         int _index;
         bool _hidden;
@@ -60,18 +59,8 @@ namespace Project3DGP.Game.Showcase
 
         void Start()
         {
-            // List lines: a "#" header whenever the group changes, then the entries.
-            var group = (string)null;
             for (var i = 0; i < entries.Count; i++)
-            {
-                if (entries[i].Group != group)
-                {
-                    group = entries[i].Group;
-                    _lines.Add("# " + group);
-                }
-                _lineOfEntry.Add(_lines.Count);
-                _lines.Add(entries[i].Title);
-            }
+                _lines.Add(string.IsNullOrEmpty(entries[i].Group) ? $"{i + 1}. {entries[i].Title}" : $"{i + 1}. {entries[i].Title}  ({entries[i].Group})");
         }
 
         void Update()
@@ -152,7 +141,9 @@ namespace Project3DGP.Game.Showcase
             return clip.length / Mathf.Max(0.1f, sfxSource.pitch);
         }
 
-        static SoundCue Resolve(SoundEntry entry)
+        internal IReadOnlyList<SoundEntry> Entries => entries;
+
+        internal static SoundCue Resolve(SoundEntry entry)
         {
             if (entry.Set == null)
                 return entry.Cue;
@@ -227,7 +218,7 @@ namespace Project3DGP.Game.Showcase
             if (_hidden || entries.Count == 0)
                 return;
             ShowcaseOverlay.Help((_playAll != null ? "P stop" : "P play all") + "   ·   Up / Down select   ·   Space play   ·   H hide text");
-            ShowcaseOverlay.List(_lines, _lineOfEntry.Count > _index ? _lineOfEntry[_index] : 0);
+            ShowcaseOverlay.List(_lines, _index);
             var entry = entries[_index];
             ShowcaseOverlay.Meter(_level);
             ShowcaseOverlay.Caption(entry.Title, string.IsNullOrEmpty(entry.Group) ? entry.Trigger : $"{entry.Group}   ·   {entry.Trigger}");
