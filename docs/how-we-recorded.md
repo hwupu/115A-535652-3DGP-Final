@@ -2,7 +2,7 @@
 
 Nobody played or screen-recorded the game. **The game plays itself from a script, Unity Recorder films it, and ffmpeg cuts the result.** Henry did this with Claude Code on Dec 7 and Dec 26, 2026.
 
-There are two trailers: the **Steam-style trailer** (1:49, for the slides) and the **walkthrough** (2:16, the backup). The first sections are about the walkthrough and the slide clips; the Steam-style trailer has [its own section](#the-steam-style-trailer).
+There are two trailers: the **Steam-style trailer** (3:00, for the slides) and the **walkthrough** (2:16, the backup). The first sections are about the walkthrough and the slide clips; the Steam-style trailer has [its own section](#the-steam-style-trailer).
 
 ## How it worked
 
@@ -29,32 +29,33 @@ There are two trailers: the **Steam-style trailer** (1:49, for the slides) and t
 
 The walkthrough shows everything in order, but slowly. This one is a montage cut to music. It keeps the story (princess taken → hamster learns → courses fight back → last putt → rescue) and shows what the rubric asks for on the way.
 
-| Time | Story | What it shows |
-|---|---|---|
-| 0:00 | A shot, the angry cat, the title, the princess is taken | Game story |
-| 0:18 | "Across three worlds" | The three levels |
-| 0:31 | Explore | Pickup, walking, free camera |
-| 0:35 | "With three very different clubs" | One club per level |
-| 0:42 | "He will learn. He will grow." | 5 levels and 5 skills (3 clubs + 2 shot skills), HUD |
-| 0:48 | "Every course has its secrets" | Button, hot plate, key, gate, snow, portal, lever |
-| 0:59 | "And its guardians" | Both golems chase and kick; the ice golem turns away |
-| 1:10 | "Beat the clock" | The danger timer: Normal → Warning → Critical |
-| 1:19 | "Don't wake the cat" | The music drops, then the fastest cuts |
-| 1:34 | Silence, the last putt, the rescue, the end card | Goal and ending |
+| Time | Part | What it shows | Music |
+|---|---|---|---|
+| 0:00 | The princess is taken, the title | Game story | Sad piano, then a hard stop |
+| 0:20 | Three worlds, about 13 s each | A flyover and a shot in each level | Tango |
+| 0:59 | Walk, aim, shoot | Free camera, power meter, aim cone, HUD | |
+| 1:10 | Clubs and levels | 3 clubs, 5 levels, Steady Paws and Eagle Eye | |
+| 1:30 | "The world reacts" | Bonus button, hot plate, key, gate, wind, snow, ice switches, portal | |
+| 1:50 | "Meet the guardians" | Cat, sand golem, ice golem | |
+| 2:09 | "Beat the clock" | The danger timer: angry cat, sandstorm, and our three shaders (cracks, twilight sky, water under the broken ice) | Icy loop, heartbeat, faster and faster ticking |
+| 2:29 | "Don't wake the cat" | A quiet moment, then the fastest cuts | Tango again |
+| 2:42 | The last putt, the rescue, the end card | Goal and ending | Silence, then the end of the tango |
 
 How it was made:
 
-1. **New footage.** The same autoplay again with the HUD off and the music muted, so the recording has only game sounds. Then short scripted shots: low close-ups of each club, the ball from behind, both golems from the front, the sleeping cat and a slow-motion putt.
-2. **Music.** *Moderate Passion Tango* by Alena Smirnova, from our ending. A script (librosa) found the beats: one every 0.72 s. The licence (CC BY-NC 4.0) allows cutting it for this class, but **the credit on the end card must stay**. We could not use the L1 music, because its licence (CC BY-ND) forbids edited versions.
-3. **Narration.** 14 short lines by an AI voice, "Old Mortlake" from the Phonon model, run locally with Ollama (0.40.9 or later, on a Mac with Apple silicon):
+1. **New footage.** The same autoplay again with the HUD off and the music muted, so the recording has only game sounds. Then scripted shots with a moving camera: flyovers of all three courses, a circle around the hamster, cameras that chase the ball, slow push-ins on the guardians, a low glide over the growing ice cracks, and a rising shot at the rescue.
+2. **Music.** Three tracks we already had: *Game Over 4* (HoliznaCC0, CC0), *Moderate Passion Tango* (Alena Smirnova, CC BY-NC 4.0) and *Ice Cavern Loop* (Sirkoto51, CC BY 4.0). They change when the tension changes. A script (librosa) found the beats of the tango, and most cuts in those parts land on one. **The credits on the end card must stay**; two of the licences require them. We could not use the L1 music, because its licence (CC BY-ND) forbids edited versions.
+3. **Narration.** 20 short lines by an AI voice, "Old Mortlake" from the Phonon model, run locally with Ollama (0.40.9 or later, on a Mac with Apple silicon):
 
    ```bash
    ollama pull phonon
    ollama run phonon --voice "Old Mortlake" "By a very grumpy cat." > line.wav
    ```
 
-4. **Editing.** One Python script (`build2.py`) holds the list of about 50 shots and starts almost every one on a beat. It makes the text in the game's font (Lilita One), lowers the music under the voice and calls ffmpeg to put it together. Mostly hard cuts; one white flash on the golem's kick and one moment of black before the last putt.
-5. **Checking.** Claude looked at sampled frames. A speech recognizer (Whisper) checked that the words are understandable, and a second script measured where each line sits in the finished video. That caught a real mistake: the first export had lost 9 seconds of sound, so the voice no longer matched the picture. Henry watched the result and approved it.
+4. **Editing.** One Python script (`build3.py`) holds the list of 64 shots. It draws the animated text in the game's font (Lilita One): words that drop in, level names with leaves, sand or snow, and "Beat the clock" shaking and turning red. It also makes the heartbeat and the ticking, lowers the music under the voice, and calls ffmpeg to put everything together.
+5. **Checking.** Claude looked at sampled frames, and a script measured where each narration line sits in the finished video. Claude can't hear or judge the feel, so Henry watched it and sent eight notes with times. All eight were fixed in the second version.
+
+**Changed only for the video**, in the temporary copy: the L1 flag pole stands beside the cup instead of on its edge (otherwise the ball seems to roll through it), and the ending uses game time, so the Recorder films it at the right speed.
 
 **If the TA asks:** the pictures are our game and our story art. The narrator is an AI voice, and the end card says so.
 
@@ -116,6 +117,20 @@ These are verbatim; `[...]` marks a cut.
 >
 > try again.
 
+> we need to make trailer video three mins long. plan again
+
+> does it include the shader effect shots? maybe you can mix different music when tension shifts? Can you animate the text? more camera movements?
+
+> 00:17, move title up to where it was in V2 because right now it is overlaping on hamster on background image. Don't shake the title.
+> [...]
+> 00:54, golf ball collide with the cube, cube blocks the camera's view. maybe move the cube.
+> [...]
+> 01:50, cut away where hamster pass the portal, and appear on the platform above.
+> 02:10, cat normal to critical (skip warning)
+> [...]
+>
+> attempt 2
+
 ### The shot list
 
 The prompts could stay short because the details were in `capture-prompt.md`, a shot list written by the agent making the slides. Two of its rows:
@@ -143,6 +158,7 @@ Some of its rules:
 - Keeping the videos out of the repo, because they are too large
 - A Steam-style trailer, the tango, an AI voice through Ollama, and approving the narration lines
 - Making it longer to cover the rubric while keeping the story, and "Group 4" on the end card
+- Three minutes, shader shots, music that follows the tension, animated text, more camera movement, and the eight notes on the first version
 
 **The slides agent's shot list**
 - File names, clip lengths and what each clip must show
@@ -166,4 +182,5 @@ Some of its rules:
   - `2026-12-26-14-showcase-scenes.md`
   - `2026-12-26-15-slide-footage.md`
   - `2026-12-26-19-steam-style-trailer.md`
-- **Only on Henry's Mac:** the finished videos, the full shot list, the automatic recording scripts (`RecRunner.cs`, `AutoplayRec.cs`), and the raw clips, narration and edit script of the Steam-style trailer. Ask Henry for them.
+  - `2026-12-26-20-three-minute-trailer.md`
+- **Only on Henry's Mac:** the finished videos, the full shot list, the automatic recording scripts (`RecRunner.cs`, `AutoplayRec.cs`, `AutoplayV3.cs`), and the raw clips, narration and edit script of the Steam-style trailer. Ask Henry for them.

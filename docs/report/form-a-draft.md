@@ -46,7 +46,7 @@ Each missing item costs **−5**. Status: ✅ material exists · ⚠️ partial 
 | # | Required item | Max | Content we have / need | Owner | Status | ☐ |
 |---|---|---|---|---|---|---|
 | 1 | Title page + introduction | 5 | Title, group ID, 3 members with photos; one-sentence pitch: "a hamster golf adventure to rescue the princess from Sir Grumblepaws" | Henry | ⚠️ group ID | ☐ |
-| 2 | Teaser demo video | 5 | **1–3 min**, gameplay highlights, SFX + BGM. All three levels can be recorded now. (E3 also wants a 3–5 min video: two cuts.) | ☐ who edits? | ❌ | ☐ |
+| 2 | Teaser demo video | 5 | **1–3 min**, gameplay highlights, SFX + BGM. Ready: 3:00, one video for the slides and for E3 (which asks for at least 3–5 min), see [how we recorded it](../how-we-recorded.md) | Henry | ✅ | ☐ |
 | 3 | ≥ 4 representative images | 5 | Main menu, L1 garden + cat, L2 desert, L3 lake, Ending (princess) | all | ⚠️ all can be captured now | ☐ |
 | 4 | Game story (≥ 80 words) | 5 | Use the short story from `final-report-draft.md` §2 | Henry | ✅ text | ☐ |
 | 5 | Game design | 5 | Genre (3D golf adventure, single player), goal (finish each course before the cat wakes), **Hero's Journey** table (proposal §4), **controls** (mouse + keyboard table, report §4) | Henry | ✅ | ☐ |
@@ -106,6 +106,6 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 
 1. ✅ Group ID = 4. ☐ pptx template (E3).
 2. ☐ Speaker split and order (§1).
-3. ☐ Who records and edits the teaser (1–3 min) and the long E3 video (3–5 min)?
+3. ✅ Teaser: one 3:00 video by Henry (2026-12-26), long enough for E3 too. ⚠️ It does not count as speaking time: each member still needs more than 3 minutes.
 4. ✅ Source code: the golf shot (Henry), PO 2026-12-26.
 5. ✅ L2 merged and finishable. ✅ L3 merged (#176). ☐ Someone must finish L3 by hand, tee to Ending, before the rehearsal: Pongpat lists the full playthrough and the Windows check as pending. ✅ Five L3 particle effects captured (#41). ✅ Ending shows the level scores and run total (#43). Use the cup or F5 for a scored finish. F7 skips scoring for the unfinished hole.

@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|
 | 1 | 1 | Title + members + game logo | Henry | `docs/images/cover-no-title.jpeg` + `title.png` | ✔️ |
 | 2 | 2 | Representative images (≥ 4) | Henry | `l1-garden-tee`, L2 screenshot, [L3 tee](img/lake-tee.jpg), Ending rescue | 🎬 L2, Ending |
-| 3 | 3 | Demo movie (1–3 min) | Henry | Teaser (#160): record `SC_Autoplay` (about 2:17) | 🎬 |
+| 3 | 3 | Demo movie (1–3 min) | Henry | Teaser (#160): `slide05_trailer-3min.mp4` (3:00), from Henry | ✅ |
 | 4 | 4 | Content | Henry | Text (small key art in the corner) | ✔️ |
 | 5 | 5 | Game design overview | Henry | Main menu screenshot | ✔️ |
 | 6 | 6 | Game features | Henry | 3 short clips, one per level | ✔️ 🎬 refresh |
