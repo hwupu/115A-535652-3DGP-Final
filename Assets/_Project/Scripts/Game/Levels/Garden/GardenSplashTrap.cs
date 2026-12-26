@@ -10,7 +10,7 @@ namespace Project3DGP.Game.Levels.Garden
     /// branch (a BallHitTarget outside Gameplay/Goal, so LevelGoals does not require it) splashes the pond and
     /// levels the hamster up once, which unlocks the second club (Lv2 = Sledgehammer, GameSession unlocks).
     /// Only up to Bonus Level: once the player is there, retrying the level gives the splash but no more XP.
-    /// The cat searches around this trap at Critical (GardenCat Search Centre).
+    /// It stands clear of the cat's search area (GardenCat Search Centre): the ball often comes to rest in front of it.
     /// </summary>
     [RequireComponent(typeof(BallHitTarget))]
     public class GardenSplashTrap : MonoBehaviour

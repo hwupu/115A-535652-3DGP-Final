@@ -19,7 +19,7 @@ namespace Project3DGP.Game.Levels.Garden
     /// Wiring (#31): at Start the cat follows the level's danger timer (ILevelFlow.Danger, DangerManager #7):
     /// Normal / Warning / Critical / Failed -> SetAlert. The level failing (time up, GodKeys F6) also wakes it.
     /// GodKeys F2 / F3 jump the timer to Warning / Critical for testing.
-    /// Search (#31): with a Walker, Searching walks around Search Centre (the splash trap) within Search Radius;
+    /// Search (#31): with a Walker, Searching walks around Search Centre (by the pond) within Search Radius;
     /// leaving Searching walks back to where the cat slept, and waking up (time up) stops it where it is.
     /// </summary>
     public class GardenCat : MonoBehaviour
@@ -34,7 +34,7 @@ namespace Project3DGP.Game.Levels.Garden
         [Header("Search at Critical (#31)")]
         [Tooltip("Optional: walks the cat while Searching. TEMP(#123): the L1 stand-in until the shared NPC pathing exists.")]
         [SerializeField] CatSearchWalker walker;
-        [Tooltip("Where the cat searches (the splash trap). Empty = where it sleeps.")]
+        [Tooltip("Where the cat searches (by the pond, clear of the splash trap). Empty = where it sleeps.")]
         [SerializeField] Transform searchCentre;
         [Tooltip("How far around the centre it searches (m). Keep the fairway to the cup outside it.")]
         [SerializeField] float searchRadius = 3f;

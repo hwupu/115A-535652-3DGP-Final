@@ -186,9 +186,9 @@ namespace Project3DGP.Game.Tests
             Assert.That(GameSession.Instance, Is.SameAs(_session));
             var results = _session.Data.RunResults;
             Assert.That(results.Select(r => r.LevelId), Is.EqualTo(new[] { GameScenes.FirstLevel, "L2_Desert", "L3_Lake" }));
-            Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 3, 3, 3 }));
+            Assert.That(results.Select(r => r.Strokes), Is.EqualTo(new[] { 4, 3, 3 }));
             foreach (var result in results)
-                Assert.That(result.Score, Is.EqualTo(9_100 + Mathf.FloorToInt(result.RemainingSeconds)), result.LevelId);
+                Assert.That(result.Score, Is.EqualTo(10_000 - 300 * result.Strokes + Mathf.FloorToInt(result.RemainingSeconds)), result.LevelId);
             var summary = view.transform.Find("Summary").GetComponent<UnityEngine.UI.Text>().text;
             Assert.That(summary, Is.EqualTo(EndingView.Format(results)));
             StringAssert.EndsWith($"{results.Sum(r => r.Score)} points", summary);
@@ -213,11 +213,18 @@ namespace Project3DGP.Game.Tests
             var trap = Find<GardenSplashTrap>();
             var target = trap.GetComponent<BallHitTarget>();
             Assert.That(_cup.Accepting, Is.True, "The branch is optional.");
+            // The ball often rests in front of the target: the searching cat must not walk into the hamster there.
+            var cat = new SerializedObject(Find<GardenCat>());
+            var centre = (Transform)cat.FindProperty("searchCentre").objectReferenceValue;
+            var gap = Vector3.Distance(Vector3.Scale(trap.transform.position, new Vector3(1f, 0f, 1f)), Vector3.Scale(centre.position, new Vector3(1f, 0f, 1f)));
+            Assert.That(gap, Is.GreaterThan(cat.FindProperty("searchRadius").floatValue + 4f), "The target is in the cat's search area.");
             Assert.That(_session.PlayerLevel, Is.EqualTo(1));
             Shoot(YawTo(trap.transform.position), 0.985f);
             yield return WaitForRest();
-            Shoot(YawTo(trap.transform.position), 0.96f);
-            yield return Until(() => target.IsMet, 2f, "The second shot missed the splash trap.");
+            Shoot(YawTo(trap.transform.position), 0.5f);
+            yield return WaitForRest();
+            Shoot(YawTo(trap.transform.position), 0.82f);
+            yield return Until(() => target.IsMet, 2f, "The third shot missed the splash trap.");
             Assert.That(Objects<ParticleSystem>().Single(p => p.name == "FX_WaterSplash").isPlaying, Is.True);
             Assert.That(trap.LastXpGiven, Is.Positive);
             Assert.That(_session.PlayerLevel, Is.EqualTo(2));

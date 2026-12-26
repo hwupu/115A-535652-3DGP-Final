@@ -62,6 +62,36 @@ namespace Project3DGP.Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator TeleportTo_NextToACharacterOrATarget_StaysOnTheGround()
+        {
+            var ball = new Vector3(2f, 0.1f, 3f);
+            // The cat (2 m tall, walks on the NavMesh) and a target both cover the stand point.
+            var cat = new GameObject("Cat");
+            var target = new GameObject("Target");
+            try
+            {
+                cat.AddComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
+                var body = cat.AddComponent<BoxCollider>();
+                body.size = new Vector3(4f, 1.8f, 4f);
+                body.center = new Vector3(2f, 0.9f, 3f);
+                var disc = target.AddComponent<BoxCollider>();
+                disc.size = new Vector3(4f, 0.5f, 4f);
+                disc.center = new Vector3(2f, 1.2f, 3f);
+                target.AddComponent<BallHitTarget>();
+                yield return new WaitForFixedUpdate();
+
+                _avatar.TeleportTo(ball, 90f);
+
+                Assert.That(_root.transform.position.y, Is.EqualTo(0f).Within(0.01f), "not lifted onto them");
+            }
+            finally
+            {
+                Object.DestroyImmediate(cat);
+                Object.DestroyImmediate(target);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator FaceYaw_CirclesTheBall_KeepingTheStance()
         {
             yield return new WaitForFixedUpdate();

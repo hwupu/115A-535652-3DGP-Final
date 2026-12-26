@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Project3DGP.Game.Golf;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Project3DGP.Game.Player
 {
@@ -281,13 +282,26 @@ namespace Project3DGP.Game.Player
             }
         }
 
+        static readonly RaycastHit[] GroundHits = new RaycastHit[16];
+
         // Feet on the ground: cast down from above the stand point; keep the height if nothing is below.
+        // Something that walks (the cat, a golem) or a ball target is not ground: he would be lifted onto it (#31).
         Vector3 SnapToGround(Vector3 position)
         {
             var from = position + Vector3.up * 2f;
-            return Physics.Raycast(from, Vector3.down, out var hit, 10f, groundLayers, QueryTriggerInteraction.Ignore)
-                ? hit.point
-                : position;
+            var count = Physics.RaycastNonAlloc(from, Vector3.down, GroundHits, 10f, groundLayers, QueryTriggerInteraction.Ignore);
+            var nearest = float.PositiveInfinity;
+            var ground = position;
+            for (var i = 0; i < count; i++)
+            {
+                var hit = GroundHits[i];
+                if (hit.distance >= nearest || hit.collider.GetComponentInParent<NavMeshAgent>() != null ||
+                    hit.collider.GetComponentInParent<BallHitTarget>() != null)
+                    continue;
+                nearest = hit.distance;
+                ground = hit.point;
+            }
+            return ground;
         }
 
         static Transform FindDeep(Transform parent, string name)

@@ -6,7 +6,7 @@ namespace Project3DGP.Game.Levels.Garden
 {
     /// <summary>
     /// TEMP(#123): Level 1's stand-in for the shared NPC pathing (Bahadir, #123), so the cat can search near the
-    /// splash trap at Critical (#31) before Demo 2. Same API as the one suggested in #123 (WalkTo, SearchAround, Stop,
+    /// pond at Critical (#31) before Demo 2. Same API as the one suggested in #123 (WalkTo, SearchAround, Stop,
     /// IsMoving, Arrived), so GardenCat switches to the shared component by changing one field type.
     /// Built on a NavMeshAgent on the same object and the NavMesh baked by Magic > Level > Garden: Set Up Cat Search.
     /// The agent stays off until the first walk, so the sleeping cat is never moved by it.
