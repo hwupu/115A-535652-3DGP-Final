@@ -31,7 +31,7 @@ Not counted, since Form B grades the game, not the mini-exercises: the swing ani
 - ✅ Ice golem (7 states) and rescue puzzle (5 states) in L3 (#178, #35) → **7**.
 - Optional: extend Shot to >= 4 states (e.g. Aiming, Charging, InFlight, Resting). This is a design change; PO decision needed.
 
-**Proposed for the slides (>= 3):** Cat (explained in detail: it is visible on screen and driven by Danger), Danger, Golem (or Player mode). ☐ agree
+**For the slides (one per member, as the instructor asks):** Cat (Henry, explained in detail), Sand golem (Bahadir), Ice golem (Pongpat). Slides 25–27.
 
 ---
 
@@ -199,4 +199,4 @@ stateDiagram-v2
 2. ✅ Level flow runs in all three levels.
 3. ☐ Extend Shot to >= 4 states, or leave it?
 4. ☐ Verify the L3 turn, eight-second distraction and permanent unlock in the live demo.
-5. ☐ Which FSM gets the detailed explanation in the presentation?
+5. ✅ The cat gets the detailed explanation in the presentation (proposed; ☐ PO confirms).

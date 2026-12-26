@@ -29,11 +29,11 @@
 
 ### Proposed speaker split (≈ 15 min total + live demo)
 
-| Block | Speaker | Slides (section 2 #) | Target time |
+| Block | Speaker | Slides (`slides-draft.md`, template order) | Target time |
 |---|---|---|---|
-| A | **Henry** | 1 title + members, 2 teaser, 3 images, 4 story, 5 design + Hero's Journey + controls, 6 architecture, 10 technique: golf shot (with source code), 7a Level 1 | ~5 min |
-| B | **Bahadir** | 7b Level 2, 8 sound effects (shared audio manager), 9 particles, 10 technique: environment zones | ~4–5 min |
-| C | **Pongpat** | 7c Level 3, 10 technique: crack shader, 11 FSMs (shared), 12 workload + LOC, 13 milestones, 14 conclusion + thanks + references | ~4–5 min |
+| A | **Henry** | 1–14: title to Level 1, incl. controls · 17 L1 particles · 22 animation · 23 architecture · 24, 25, 28 cat FSM + golf shot · 37–38 conclusion | ~6 min |
+| B | **Bahadir** | 15 Level 2 · 18 L2 particles · 20–21 sounds · 26, 29 sand golem FSM + environment zones | ~4–5 min |
+| C | **Pongpat** | 16 Level 3 · 19 L3 particles · 27, 30 ice golem FSM + crack shader · 31–35 GitHub, Scrum, contributions, milestones | ~5 min |
 
 ☐ PO: agree or reshuffle. Each member must also present their **own level** and **their own technique slide**.
 
@@ -54,8 +54,8 @@ Each missing item costs **−5**. Status: ✅ material exists · ⚠️ partial 
 | 7 | Game levels (10 pts): **per level** ~30 s video, design explanation, **≥ 2 images**, layout, **subgoal** | 10 | **L1**: subgoal = splash trap (bonus) → cup → garden portal. **L2**: subgoal = banner button (bonus, level up); wind on the flying ball, hot plate → key → gate, sand golem kicks resting balls, sandstorm as time runs out, cup ☐ Bahadir: confirm the subgoal and goal order. **L3**: subgoal = bank shot to the rescue switch (the ice golem turns away), two doglegs with snow traps, east lever to unlock the cup, cracks and slippery patches as time runs out, cup, exit to the Ending. | each owner | L1 ✅ · L2 ✅ · L3 has [four snapshots](final-report-draft.md#93-level-3-frozen-lake-pongpat) and the [layout](../images/lake-expanded-course-plan.svg). The level video is pending. | ☐ |
 | 8 | Sound effects | 5 | **Play** the sounds and show the trigger event (clip or image). List in report §11. | each owner | ✅ all levels ready; clips to record | ☐ |
 | 9 | Particle systems | 5 | **Video clips required** | each owner | L1 and L2 ready. L3 has five clips and a 16-second reel (#41) ☐ not in the repo: Pongpat shares the files. | ☐ |
-| 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Chosen by the PO on 2026-12-26, one per member: **(1) Golf shot** (Henry, **with source code**: `ShotController.OnShoot`, `ShotMath.Velocity`): the power meter sets the speed, a random angle inside the club's cone sets the direction. **(2) Environment zones** (Bahadir, `SandWindZone`, `HotPlateZone`, `IEnvironmentTarget`): each effect is written once and works on any character. **(3) Crack shader** (Pongpat, `Fracture.shader`, `LakeCrackSpread.cs`): each crack grows along its length as time runs out. FSMs are a separate item (#11). ☐ Bahadir and Pongpat confirm | all | ⚠️ clips to record | ☐ |
-| 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | See `fsm-draft.md`. Proposed: Cat (in detail), Danger, Golem (or Player mode) | Pongpat? ☐ | ✅ draft | ☐ |
+| 10 | Technical session (10 pts): ≥ 3 techniques, **one explained with source code** | 10 | Chosen by the PO on 2026-12-26, one per member: **(1) Golf shot** (Henry, **with source code**: `ShotController.OnShoot`, `ShotMath.Velocity`): the power meter sets the speed, a random angle inside the club's cone sets the direction. **(2) Environment zones** (Bahadir, `SandWindZone`, `HotPlateZone`, `IEnvironmentTarget`): each effect is written once and works on any character. **(3) Crack shader** (Pongpat, `Fracture.shader`, `LakeCrackSpread.cs`): each crack grows along its length as time runs out. In the deck these are Techniques 2–4 (slides 28–30); Technique 1 is the FSMs (#11). ☐ Bahadir and Pongpat confirm | all | ⚠️ clips to record | ☐ |
+| 11 | FSMs: show ≥ 3, explain the workflow, one in detail | 5 | One per member (the instructor asks for this): **cat** (Henry, in detail), **sand golem** (Bahadir), **ice golem** (Pongpat). Slides 25–27, Technique 1 of the technical section. Diagrams: `fsm-draft.md` | each owner | ✅ draft, ⚠️ clips to record | ☐ |
 | 12 | Workload distribution (10 pts) | 10 | Work items per member + **LOC per member** (#82) + contribution % | Pongpat? ☐ | ✅ #82 numbers in report §16.2 (re-run before the talk) | ☐ |
 | 13 | Milestones | 5 | Sprint timeline (report §17): proposal → Demo 1 (Nov 16) → Demo 2 (Dec 14) → final (Dec 28) | | ✅ draft | ☐ |
 | 14 | Conclusion + acknowledgement + references | 5 | What we built, what we learned; thanks to instructor, TAs, asset authors (CREDITS.md); reference list (report §23) | | ✅ draft | ☐ |
