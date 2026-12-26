@@ -52,5 +52,15 @@ namespace Project3DGP.Core.Motion
             }
             return false;
         }
+
+        public float StillTime => _stillTime;
+        public float TotalTime => _totalTime;
+
+        public void Restore(float still, float total, bool timedOut)
+        {
+            _stillTime = still;
+            _totalTime = total;
+            TimedOut = timedOut;
+        }
     }
 }

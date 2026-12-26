@@ -36,5 +36,11 @@ namespace Project3DGP.Game.Scoring
             Strokes = 0;
             StrokesChanged?.Invoke(Strokes);
         }
+
+        internal void RestoreStrokes(int strokes)
+        {
+            Strokes = strokes;
+            StrokesChanged?.Invoke(strokes);
+        }
     }
 }

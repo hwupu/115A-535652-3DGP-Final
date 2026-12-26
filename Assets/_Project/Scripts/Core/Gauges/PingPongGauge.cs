@@ -46,5 +46,14 @@ namespace Project3DGP.Core.Gauges
             // One cycle (up and down) = 2 units of t, so t = phase * 2.
             Value01 = Mathf.PingPong(_phase * 2f, 1f);
         }
+
+        public float Phase => _phase;
+
+        public void Restore(float phase, bool running)
+        {
+            _phase = phase;
+            Value01 = Mathf.PingPong(phase * 2f, 1f);
+            Running = running;
+        }
     }
 }

@@ -86,5 +86,7 @@ namespace Project3DGP.Game.Scoring
             _allMetRaised = true;
             AllMet?.Invoke();
         }
+
+        internal void RefreshAfterLoad() => Refresh(notify: true);
     }
 }

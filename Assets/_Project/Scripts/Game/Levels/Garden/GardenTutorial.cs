@@ -108,5 +108,21 @@ namespace Project3DGP.Game.Levels.Garden
         }
 
         internal void SetForTests(DialogBar bar) => dialog = bar;
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.ShotHint = _shotShown;
+            saved.GoalHint = _goalsShown;
+            saved.WarningHint = _warningShown;
+            saved.CriticalHint = _criticalShown;
+        }
+
+        internal void Restore(Session.LevelSnapshot saved)
+        {
+            _shotShown = saved.ShotHint;
+            _goalsShown = saved.GoalHint;
+            _warningShown = saved.WarningHint;
+            _criticalShown = saved.CriticalHint;
+        }
     }
 }

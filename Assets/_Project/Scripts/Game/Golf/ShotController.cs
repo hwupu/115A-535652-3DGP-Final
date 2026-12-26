@@ -226,5 +226,14 @@ namespace Project3DGP.Game.Golf
             ball = golfBall;
             clubs = new List<ClubProfile>(clubList);
         }
+
+        internal float MarkerPhase => _marker.Phase;
+
+        internal void RestoreShot(string clubName, float markerPhase, bool inFlight)
+        {
+            SelectClub(clubs.Find(club => club != null && club.name == clubName));
+            _marker.Restore(markerPhase, !inFlight);
+            SetPhase(inFlight ? ShotPhase.InFlight : ShotPhase.Aiming);
+        }
     }
 }

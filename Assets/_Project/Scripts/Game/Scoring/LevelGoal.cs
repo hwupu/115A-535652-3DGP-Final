@@ -50,5 +50,8 @@ namespace Project3DGP.Game.Scoring
 
         /// <summary>Undo what OnMet showed.</summary>
         protected virtual void OnGoalReset() { }
+
+        // A loaded goal already paid out. Do not fire Reached or replay the effect.
+        internal void RestoreMet() => IsMet = true;
     }
 }

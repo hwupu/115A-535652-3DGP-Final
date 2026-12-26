@@ -191,5 +191,20 @@ namespace Project3DGP.Game.Levels.Lake
             return support.collider != null && support.normal.y >= config.MinUpNormal &&
                    Vector3.Dot(centre - support.point, support.normal) - radius <= config.ContactTolerance;
         }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.SnowCatches = CatchCount;
+            saved.CaughtSurface = _caughtSurface != null ? Array.IndexOf(snowSurfaces, _caughtSurface) : -1;
+            saved.LaunchSurface = _launchSurface != null ? Array.IndexOf(snowSurfaces, _launchSurface) : -1;
+        }
+
+        internal void Restore(Session.LevelSnapshot saved)
+        {
+            CatchCount = saved.SnowCatches;
+            _caughtSurface = Surface(saved.CaughtSurface);
+            _launchSurface = Surface(saved.LaunchSurface);
+            Collider Surface(int i) => i >= 0 && i < snowSurfaces.Length ? snowSurfaces[i] : null;
+        }
     }
 }

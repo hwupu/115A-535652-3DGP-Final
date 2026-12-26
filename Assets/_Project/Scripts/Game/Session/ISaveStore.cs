@@ -17,11 +17,13 @@ namespace Project3DGP.Game.Session
         bool TryLoad(out SaveGame save);
     }
 
-    /// <summary>What a save holds: the session and the level to restart (from the tee, not mid-shot).</summary>
+    /// <summary>What a save holds: the session and, since format 1, the paused attempt.</summary>
     [Serializable]
     public class SaveGame
     {
         public string LevelScene;                 // e.g. "L1_Garden"
         public GameSessionData Session = new();
+        public int Version; // 0 = legacy session-only slot
+        [UnityEngine.SerializeField] internal LevelSnapshot Attempt;
     }
 }

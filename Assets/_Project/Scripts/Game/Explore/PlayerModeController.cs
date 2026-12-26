@@ -49,6 +49,7 @@ namespace Project3DGP.Game.Explore
         int _exploreView;      // index into ExploreViews
         bool _armed;           // may getting close to the ball start the shot?
         ILevelFlow _flow;
+        bool _restored;
 
         public PlayerMode Mode { get; private set; } = PlayerMode.Walking;
         /// <summary>True while the player is actually moving (for the walk animation later).</summary>
@@ -94,6 +95,7 @@ namespace Project3DGP.Game.Explore
             if (_flow != null)
                 _flow.PausedChanged += OnPausedChanged;
             yield return null;
+            if (_restored) yield break;
             _armed = DistanceToBall() > shootRadius;
             EnterWalking();
         }
@@ -220,6 +222,19 @@ namespace Project3DGP.Game.Explore
         {
             Mode = mode;
             ModeChanged?.Invoke(mode);
+        }
+
+        internal bool Armed => _armed;
+        internal int ExploreView => _exploreView;
+
+        internal void RestoreMode(PlayerMode mode, bool armed, int exploreView)
+        {
+            _restored = true;
+            _armed = armed;
+            _exploreView = Mathf.Clamp(exploreView, 0, ExploreViews.Length - 1);
+            walker.enabled = mode == PlayerMode.Walking;
+            SetShootingObjectsVisible(mode == PlayerMode.Shooting);
+            SetMode(mode);
         }
     }
 }

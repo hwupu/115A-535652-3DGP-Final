@@ -28,6 +28,9 @@ namespace Project3DGP.EditorTools
             EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GameSessionMenu.PrefabPath);   // after NewScene
             var session = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            // Keep the sandbox in memory even when the shared prefab has the campaign slot.
+            if (session.TryGetComponent<JsonSaveStore>(out var store))
+                Object.DestroyImmediate(store);
             session.AddComponent<UiTestSaveStore>();
 
             var flow = new GameObject("UiTestLevelFlow").AddComponent<UiTestLevelFlow>();

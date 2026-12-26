@@ -93,5 +93,28 @@ namespace Project3DGP.Core.UI
             defaultSeconds = seconds;
             Hide();
         }
+
+        [Serializable]
+        public struct Line
+        {
+            public string Text;
+            public float Seconds;
+        }
+
+        public Line[] CaptureLines()
+        {
+            var lines = new List<Line>();
+            if (IsShowing) lines.Add(new Line { Text = CurrentText, Seconds = _timeLeft });
+            foreach (var line in _queue)
+                lines.Add(new Line { Text = line.Text, Seconds = line.Seconds });
+            return lines.ToArray();
+        }
+
+        public void RestoreLines(Line[] lines)
+        {
+            Clear();
+            if (lines == null) return;
+            foreach (var line in lines) Show(line.Text, line.Seconds);
+        }
     }
 }

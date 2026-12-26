@@ -155,5 +155,14 @@ namespace Project3DGP.Game.Danger
                 case DangerState.Failed: OnFailed?.Invoke(); break;
             }
         }
+
+        internal bool InFlight => _inFlight;
+
+        internal void RestoreAttempt(float remaining, bool inFlight)
+        {
+            RemainingSeconds = Mathf.Clamp(remaining, 0f, _startSeconds);
+            _inFlight = inFlight;
+            RefreshState(allowFailure: false);
+        }
     }
 }

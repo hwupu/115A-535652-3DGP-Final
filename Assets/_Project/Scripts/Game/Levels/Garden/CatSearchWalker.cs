@@ -114,5 +114,33 @@ namespace Project3DGP.Game.Levels.Garden
             if (_pauseLeft <= 0f)
                 Go(NextSearchPoint());
         }
+
+        internal void Capture(ref GardenCat.Snapshot saved)
+        {
+            saved.Searching = _searching;
+            saved.Walking = _walking;
+            saved.Pause = _pauseLeft;
+            saved.Centre = _centre;
+            saved.Radius = _radius;
+            if (!_walking || !_agent.isOnNavMesh) return;
+            saved.Destination = _agent.destination;
+            saved.Velocity = _agent.velocity;
+        }
+
+        internal void Restore(GardenCat.Snapshot saved)
+        {
+            Stop();
+            _searching = saved.Searching;
+            _pauseLeft = saved.Pause;
+            _centre = saved.Centre;
+            _radius = saved.Radius;
+            if ((!_searching && !saved.Walking) || !Ready()) return;
+            _agent.Warp(saved.Position);
+            if (saved.Walking)
+            {
+                Go(saved.Destination);
+                _agent.velocity = saved.Velocity;
+            }
+        }
     }
 }

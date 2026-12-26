@@ -285,7 +285,7 @@ namespace Project3DGP.EditorTools
         }
 
         /// <summary>
-        /// "MainMenu" canvas: background, game title, Start / Continue (disabled until #44) / Settings / Quit, settings panel.
+        /// "MainMenu" canvas: background, game title, Start / Continue / Settings / Quit, settings panel.
         /// </summary>
         public static MainMenuView BuildMainMenu()
         {
@@ -301,7 +301,7 @@ namespace Project3DGP.EditorTools
             menu.GetComponent<Image>().color = Color.clear;
             box.anchoredPosition = new Vector2(0f, -80f);
             var continueButton = box.Find("Continue").GetComponent<Button>();
-            continueButton.interactable = false;   // Save & Load (#44) enables it
+            continueButton.interactable = false;   // MainMenuView binds this button and checks the save at Start.
             var settings = BuildSettings(canvas.transform, view.CloseSettings);
             settings.gameObject.SetActive(false);
 

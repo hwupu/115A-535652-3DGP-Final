@@ -84,7 +84,7 @@ God keys (#143, `Scripts/Game/Flow/GodKeys.cs`, Editor and development builds on
 | F7 | Mark the level finished and load the Ending |
 
 Draft script (narrate while playing; ~5 min):
-1. Main menu: story intro, settings (misc items). There is no character selection, and *Continue* stays disabled until save/load exists (#44). ☐
+1. Show the story intro and settings. Save from pause after a shot, return to the menu and use *Continue* to show the same positions, timer and stroke count (#44). ☐
 2. **L1 Sunny Garden** (Henry): walk to the ball, aim + power, one real shot (sound + impact particles), F2/F3 to show the cat states, F5 for the trap splash + level up + unlocked club, F5 for the hole in one → portal. ☐
 3. **L2 Windy Desert** (Bahadir): walk in explore mode and switch camera views (V), a lofted shot through the wind, hot-plate jump to the key → gate opens, hit the banner button, let the golem kick a resting ball, F2/F3 for the sandstorm, sink the cup (ball sinks, confetti, fanfare). ☐ Bahadir: check that F5 also works in L2
 4. **L3 Frozen Lake** (Pongpat): show the snowfall and gusts, walk and slide on the ice, roll a shot to show the skid, let the ice golem kick a resting ball, bank shot to the rescue switch (chime, golem turns away), hit the east lever to open the cup, land one ball on snow (puff, ball stops), F2/F3 for the cracks, flying chips and slippery patches, F5 for the hole in one → exit. Use F6 on a second run to show the ice breaking under the hamster and the splash before Retry. ☐ Pongpat: rehearse; check F5 in L3

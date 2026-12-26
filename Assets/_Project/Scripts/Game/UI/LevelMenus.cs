@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Session;
 using UnityEngine;
@@ -191,12 +192,23 @@ namespace Project3DGP.Game.UI
         void WriteSave(ISaveStore store)
         {
             var session = GameSession.Instance;
-            store.Save(new SaveGame
+            try
             {
-                LevelScene = SceneManager.GetActiveScene().name,
-                Session = session != null ? session.Data : new GameSessionData(),
-            });
-            SetMessage("Saved.");
+                var level = _flow as LevelManager;
+                store.Save(new SaveGame
+                {
+                    LevelScene = level != null ? level.gameObject.scene.name : SceneManager.GetActiveScene().name,
+                    Version = level != null ? 1 : 0,
+                    Attempt = level != null ? LevelSnapshot.Capture(level) : null,
+                    Session = session != null ? session.Data : new GameSessionData(),
+                });
+                SetMessage("Saved.");
+            }
+            catch (IOException error)
+            {
+                Debug.LogWarning($"[Save] {error.Message}", this);
+                SetMessage("Save failed.");
+            }
         }
 
         void HideAll()

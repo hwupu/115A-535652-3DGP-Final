@@ -240,5 +240,21 @@ namespace Project3DGP.Game.Levels.Desert
                 Gizmos.DrawWireSphere(pointB.position, 0.4f);
             }
         }
+
+        internal void Capture(Session.LevelSnapshot saved)
+        {
+            saved.Guard = Session.GuardSnapshot.Capture(_agent, (int)State, _goal == pointA, _timer, _cooldownUntil);
+            saved.Guard.Kicked = _kicked;
+        }
+
+        internal void Restore(Session.GuardSnapshot saved)
+        {
+            _goal = saved.ToA ? pointA : pointB;
+            State = (GolemState)saved.State;
+            _timer = saved.Elapsed;
+            _cooldownUntil = Time.time + saved.Cooldown;
+            _kicked = saved.Kicked;
+            saved.Restore(_agent);
+        }
     }
 }
