@@ -22,6 +22,8 @@
 
 > ok, how about this: 1. golf shoting + danger timer + shared states 2. own shader / 1. golf shoting 2. bahadir's 3. pongpat's crack shader
 
-- PO decision, Form B "Other techniques": (1) shot + danger timer + shared states as one system, (2) our own shaders. The Magic tools are not claimed.
+> then, we remove golf shooting from other techniques, timeout and shared state is large enough. please update
+
+- PO decision, Form B "Other techniques": (1) danger timer with shared states, (2) our own shaders. The Magic tools are not claimed.
 - PO decision, technical slides: golf shot with source code (Henry; the AI proposed it as the code slide), environment zones (Bahadir), crack shader (Pongpat). FSMs stay on their own slides.
-- To avoid counting twice, the cracks and twilight sky left L3's scene effects. The golf shot is still core item 13, so claim (1) describes the connection only.
+- To avoid counting twice, the cracks and twilight sky left L3's scene effects. The golf shot is claimed only as core item 13.

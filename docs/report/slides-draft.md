@@ -56,7 +56,7 @@
 |---|---|---|---|
 | 19 | L3 Frozen Lake | **[PLACEHOLDER video]**, [tower and golem](img/lake-rescue.jpg), [east shimmer](img/lake-east.jpg), [open gate](img/lake-finish.jpg), [layout](../images/lake-expanded-course-plan.svg) | 391 active environment meshes. Twilight sky, fog, shadows and bloom. Bank shot past the ice golem → rescue switch (golem turns away) → two doglegs with snow traps → east switch → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
 | 20 | Technique 3: crack shader | **[PLACEHOLDER]** clip from L3: F2, then F3 | `LakeCrackSpread` gives each crack a start and end time, side cracks wait for their parent; `Fracture.shader` reveals each one along its length. Mention our meltwater and twilight sky shaders |
-| 21 | One system: shot, danger timer, shared states | L1 / L2 / L3 side by side at Critical | Every shot costs time; all three levels react to the same four states. Needed because Form B claims it |
+| 21 | Danger timer with shared states | L1 / L2 / L3 side by side at Critical | One time budget; all three levels react to the same four states: cat, sandstorm, ice. Needed because Form B claims it |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |
 | 23 | FSM in detail | Cat FSM + clip of its states | |
 | 24 | Workload | LOC chart + work items | LOC per member (#82) |
