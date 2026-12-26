@@ -60,6 +60,59 @@ namespace Project3DGP.Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator SavedLake_GroundedStepsFollowIceAndSnowAndStopInAir()
+        {
+            var avatar = InScene<LevelManager>().Single().Avatar;
+            var steps = avatar.GetComponent<IFootstepSelector>();
+            var controller = avatar.GetComponent<CharacterController>();
+            var volume = InScene<GameplaySounds>().Single().Sounds.Footstep.Volume;
+            yield return null;
+
+            IEnumerator WalkOn(Vector3 point, string clip)
+            {
+                controller.enabled = false;
+                avatar.transform.position = point + Vector3.up * 0.3f;
+                controller.enabled = true;
+                controller.Move(Vector3.down);
+                yield return null; // Let GameplaySounds discard the teleport.
+                var cue = steps.SelectFootstep();
+                Assert.That(cue, Is.Not.Null, "No step on " + point);
+                Assert.That(cue.Volume, Is.GreaterThan(0f).And.LessThan(volume));
+                Assert.That(cue.Clips.Select(c => c.name), Is.EquivalentTo(new[] { clip + "1", clip + "2" }));
+
+                // Prove the shared player uses this cue. The second stride must stay silent
+                // even though the original SoundSet.Footstep is still populated.
+                var clips = cue.Clips;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    if (pass == 1) cue.Clips = System.Array.Empty<AudioClip>();
+                    var heard = false;
+                    for (int i = 0; i < 16; i++)
+                    {
+                        controller.Move(new Vector3(0.05f, -0.02f, 0f));
+                        yield return null;
+                        heard |= PlayingNear(avatar.transform.position) > 0;
+                    }
+                    Assert.That(heard, Is.EqualTo(pass == 0), clip + " playback, stride " + pass);
+                }
+                cue.Clips = clips;
+            }
+
+            var previous = Time.captureDeltaTime;
+            try
+            {
+                Time.captureDeltaTime = 1f / 60f;
+                yield return WalkOn(new Vector3(0f, 0f, 3f), "LakeIceStep");
+                var snow = InScene<Collider>().Single(c => c.name == "SnowTrap_01");
+                Assert.That(snow.Raycast(new Ray(snow.bounds.center + Vector3.up * 2f, Vector3.down), out var hit, 4f), Is.True);
+                yield return WalkOn(hit.point, "LakeSnowStep");
+                controller.Move(Vector3.up);
+                Assert.That(steps.SelectFootstep(), Is.Null);
+            }
+            finally { Time.captureDeltaTime = previous; }
+        }
+
+        [UnityTest]
         public IEnumerator SavedLake_FirstFissureAndSoftSnowCatchUseTheSharedVoicesOnce()
         {
             var music = InScene<MusicPlayer>().Single();
@@ -383,7 +436,7 @@ namespace Project3DGP.Game.Tests
             Assert.That(golem.State, Is.EqualTo(IceGolemState.Recover));
             Assert.That(ball.IsAtRest, Is.False);
             Assert.That(level.Strokes.Strokes, Is.Zero);
-            Assert.That(level.Danger.RemainingSeconds, Is.GreaterThan(170f));
+            Assert.That(level.Danger.RemainingSeconds, Is.GreaterThan(206f));
         }
 
         static void PlaceRestingBall(Rigidbody body, Vector3 position)

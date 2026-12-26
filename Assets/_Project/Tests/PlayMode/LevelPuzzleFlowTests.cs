@@ -7,6 +7,7 @@ using Project3DGP.Core.Environment;
 using Project3DGP.Core.Gauges;
 using Project3DGP.Core.Movement;
 using Project3DGP.Game.Controls;
+using Project3DGP.Game.Danger;
 using Project3DGP.Game.Explore;
 using Project3DGP.Game.Flow;
 using Project3DGP.Game.Golf;
@@ -97,6 +98,62 @@ namespace Project3DGP.Game.Tests
             Time.captureDeltaTime = _capture;
             Time.timeScale = _scale;
             Random.state = _random;
+        }
+
+        static readonly string[] Courses = { GameScenes.FirstLevel, "L2_Desert", "L3_Lake" };
+
+        IEnumerator StartCritical(string course)
+        {
+            yield return SceneManager.LoadSceneAsync(course, LoadSceneMode.Additive);
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(course));
+            _session = GameSession.Instance;
+            yield return StartLevel(course);
+            // These short cases end in the course. Release UI pointer callbacks while the
+            // fixture's mouse is still alive, before NUnit restores the Editor devices.
+            foreach (var module in Objects<UnityEngine.InputSystem.UI.InputSystemUIInputModule>())
+                module.enabled = false;
+            _level.DangerManager.Tick(_level.Danger.RemainingSeconds - 5f);
+            Assert.That(_level.Danger.State, Is.EqualTo(DangerState.Critical));
+        }
+
+        void TakeLastShot()
+        {
+            Shoot(0f, 0f);
+            Assert.That(_level.Strokes.Strokes, Is.EqualTo(1));
+            Assert.That(_level.Danger.RemainingSeconds, Is.Zero);
+            Assert.That(_level.Danger.State, Is.EqualTo(DangerState.Critical));
+            Assert.That(_level.Phase, Is.EqualTo(LevelPhase.Playing));
+        }
+
+        [UnityTest]
+        public IEnumerator CriticalLastPuttWinsAtZero([ValueSource(nameof(Courses))] string course)
+        {
+            yield return StartCritical(course);
+            // Isolate the timer from puzzle difficulty. The existing campaign test plays each puzzle.
+            foreach (var goal in _level.Goals.GetComponentsInChildren<LevelGoal>(true))
+                if (goal is not Cup) goal.ForceMet();
+            Assert.That(_cup.Accepting, Is.True);
+            PlaceBall(_cup.transform.position + Vector3.back * 1.6f + Vector3.up * 0.1f);
+            TakeLastShot();
+            yield return Until(() => _cup.IsMet, 2f, "The last putt missed the cup.");
+            Assert.That(_level.Phase, Is.EqualTo(LevelPhase.Completed));
+            Assert.That(_level.Exit.IsOpen, Is.True);
+            Assert.That(_session.Data.RunResults.Single().RemainingSeconds, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator CriticalLastMissFailsOnlyAfterRest([ValueSource(nameof(Courses))] string course)
+        {
+            yield return StartCritical(course);
+            TakeLastShot();
+            var failedInFlight = false;
+            _level.LevelFailed += () => failedInFlight = !_level.Ball.IsAtRest;
+            yield return WaitForRest();
+            yield return Until(() => _level.Phase == LevelPhase.Failed, 1f, "The miss did not end the attempt.");
+            Assert.That(failedInFlight, Is.False);
+            Assert.That(_level.Danger.State, Is.EqualTo(DangerState.Failed));
+            Assert.That(_level.Exit.IsOpen, Is.False);
+            Assert.That(_session.Data.RunResults, Is.Empty);
         }
 
         [UnityTest]

@@ -147,7 +147,7 @@ namespace Project3DGP.Game.Tests
             var edges = lines.Where(l => l.loop).ToArray();
             Assert.That(cracks, Is.Not.Empty);
             Assert.That(edges.Length, Is.EqualTo(4));
-            Assert.That(danger.RemainingSeconds, Is.InRange(179f, 180f));
+            Assert.That(danger.RemainingSeconds, Is.InRange(215f, 216f));
             Assert.That(lines.All(l => !l.enabled), Is.True);
 
             IEnumerator At(float remaining, DangerState expected)
@@ -172,35 +172,36 @@ namespace Project3DGP.Game.Tests
                 return block.GetFloat("_Reveal");
             }
 
-            yield return At(171f, DangerState.Normal);
+            // Hairlines begin after 10 seconds. Ribbon lengths then follow the remaining 206-second span.
+            yield return At(207f, DangerState.Normal);
             Assert.That(lines.All(l => !l.enabled), Is.True);
-            yield return At(169f, DangerState.Normal);
+            yield return At(205f, DangerState.Normal);
             Assert.That(tee.enabled, Is.True);
             Assert.That(cracks.Count(l => l.enabled), Is.EqualTo(1));
             var tip = LengthShown(tee);
             Assert.That(tip, Is.GreaterThan(0f).And.LessThan(0.25f));
             Assert.That(fork.enabled, Is.False);
-            yield return At(163f, DangerState.Normal);
+            yield return At(197.5f, DangerState.Normal);
             Assert.That(LengthShown(tee), Is.GreaterThan(tip).And.LessThan(1f));
             Assert.That(fork.enabled, Is.True);
             Assert.That(LengthShown(link), Is.GreaterThan(0f).And.LessThan(1f));
             Assert.That(next.enabled, Is.False);
-            yield return At(149f, DangerState.Normal);
+            yield return At(180f, DangerState.Normal);
             Assert.That(LengthShown(tee), Is.EqualTo(1f));
             Assert.That(LengthShown(link), Is.EqualTo(1f));
             Assert.That(next.enabled, Is.True);
-            yield return At(115f, DangerState.Normal);
+            yield return At(139f, DangerState.Normal);
             int middle = cracks.Count(l => l.enabled);
             Assert.That(middle, Is.InRange(5, cracks.Length - 1));
             Assert.That(finish.enabled, Is.False);
             yield return At(61f, DangerState.Normal);
             Assert.That(cracks.Count(l => l.enabled), Is.GreaterThan(middle));
             Assert.That(edges.All(l => !l.enabled), Is.True);
-            yield return At(56f, DangerState.Warning);
+            yield return At(59f, DangerState.Warning);
             int warning = cracks.Count(l => l.enabled);
             Assert.That(warning, Is.LessThan(cracks.Length));
             Assert.That(finish.enabled, Is.False);
-            yield return At(39f, DangerState.Warning);
+            yield return At(47f, DangerState.Warning);
             Assert.That(finish.enabled, Is.True);
             Assert.That(cracks.Count(l => l.enabled), Is.GreaterThan(warning));
             Assert.That(edges.All(l => !l.enabled), Is.True);
@@ -291,7 +292,7 @@ namespace Project3DGP.Game.Tests
             Assert.That(InScene<LakeBreakthrough>(_lake).Single().gameObject.activeSelf, Is.False);
             Assert.That(InScene<Camera>(_lake).Single(c => c.CompareTag("MainCamera")).cullingMask, Is.EqualTo(mask));
             Assert.That(InScene<HudView>(_lake).Single().GetComponentInParent<Canvas>().enabled, Is.True);
-            Assert.That(InScene<LevelManager>(_lake).Single().Danger.RemainingSeconds, Is.InRange(179f, 180f));
+            Assert.That(InScene<LevelManager>(_lake).Single().Danger.RemainingSeconds, Is.InRange(215f, 216f));
             var reset = InScene<Collider>(_lake).Single(c => c.name == "CollapsingDeck");
             Assert.That(reset.enabled, Is.True);
             Assert.That(reset.transform.position, Is.EqualTo(home));
@@ -309,6 +310,11 @@ namespace Project3DGP.Game.Tests
             var cup = InScene<Cup>(_lake).Single();
             foreach (var goal in manager.Goals.GetComponentsInChildren<LevelGoal>(true))
                 if (goal is not Cup) goal.ForceMet();
+            var finish = cup.GetComponent<LakeHoleFinish>();
+            var burst = InScene<ParticleSystem>(_lake).Single(p => p.name == "FX_Confetti");
+            var victory = finish.GetComponent<AudioSource>();
+            Assert.That(victory.clip.name, Is.EqualTo("LakeVictory"));
+            Assert.That(burst.isPlaying || victory.isPlaying, Is.False);
             var start = InScene<LakeCourseExpansion>(_lake).Single().ShotRoute.Single(p => p.name == "FinalSetup").position;
             manager.Ball.GetComponent<Rigidbody>().position = start + Vector3.up * 0.1f;
             manager.Ball.transform.position = start + Vector3.up * 0.1f;
@@ -325,6 +331,11 @@ namespace Project3DGP.Game.Tests
             Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Completed));
             Assert.That(manager.Danger.State, Is.EqualTo(DangerState.Critical));
             Assert.That(InScene<Collider>(_lake).Single(c => c.name == "CollapsingDeck").enabled, Is.True);
+            Assert.That(victory.isPlaying && burst.isPlaying, Is.True);
+            yield return new WaitForSeconds(0.45f);
+            Assert.That(manager.Ball.Position.y, Is.LessThan(cup.transform.position.y));
+            Assert.That(manager.Ball.GetComponentsInChildren<Renderer>().Any(r => r.enabled), Is.False);
+            Assert.That(manager.Phase, Is.EqualTo(LevelPhase.Completed));
         }
 
         [UnityTest]

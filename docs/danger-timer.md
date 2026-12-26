@@ -66,3 +66,15 @@ shot failure to accommodate the demo.
 F6 uses `ILevelCheats.ForceFail` on the level flow. Preserve that interface when replacing
 `AvatarWiring_TEMP` with LevelManager. It is separate from the read-only `IDangerTimer` contract;
 the approved timer API does not currently expose a forced-failure method.
+
+## Balance checks for #46
+
+Use a fresh attempt on the same revision for both testers. Play without cheats, resets to a saved position or test shortcuts. For each clear, record tester, revision, platform, strokes and seconds left. A winning last shot at zero counts. Record failed attempts and where time ran out in [issue #46](https://github.com/hwupu/115A-535652-3DGP-Final/issues/46).
+
+| Course | Start (s) | Shot (s) | Warning (s) | Critical (s) | Tester 1 clear | Tester 2 clear |
+|---|---:|---:|---:|---:|---|---|
+| Sunny Garden | 150 | 10 | 75 | 35 | Pending | Pending |
+| Windy Desert | 250 | 10 | 100 | 45 | Pending | Pending |
+| Frozen Lake | 216 | 10 | 60 | 20 | Pending | Pending |
+
+Run the Play Mode tests `LevelPuzzleFlowTests.CriticalLastPuttWinsAtZero` and `CriticalLastMissFailsOnlyAfterRest` on all three scenes. They start the shot at five seconds remaining, charge the real shot cost and verify that zero stays Critical in flight. A putt must open the exit with zero left. A miss must fail only after the ball settles.

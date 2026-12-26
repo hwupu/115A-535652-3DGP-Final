@@ -62,7 +62,9 @@ The command fills missing skeleton/player content, temporary Lake layout, exit, 
 
 The human generated and saved this assembled scene on 2026-12-07. Automated verification then passed **54 focused EditMode tests + 1 saved-scene test + 15 PlayMode tests**. The saved-scene test checks real references, slopes, route clearance and missing scripts. The saved-level PlayMode fixture checks startup, HUD/explore binding, switch-before-cup, completion, exit opening and the start of the victory walk; it delivers goals deterministically and suppresses cameras only on a Null-graphics test backend. Natural shots, graphics and the walk into Ending remain human acceptance checks.
 
-**Lake: Validate Playable Level** checks the scene's required components/references, cup-last goal group, temporary-wiring removal, landscape/weather presence, enabled L3/Ending build scenes and direct cup-to-exit walking clearance. It reports partial results as warnings. The default timer remains the approved 180 start / 10 shot cost / 60 Warning / 20 Critical seconds, unless you have tuned it.
+**Lake: Validate Playable Level** checks the scene's required components/references, cup-last goal group, temporary-wiring removal, landscape/weather presence, enabled L3/Ending build scenes and direct cup-to-exit walking clearance. It reports partial results as warnings. The approved timer is 216 seconds with a 10-second shot cost, Warning at 60 and Critical at 20.
+
+Run **Magic > Level > Lake: Apply Balance and Finish** on the playable scene and save it. The command upgrades the standard 180-second Lake config once and preserves custom budgets. Check for `LakeFootsteps` on the avatar and `LakeHoleFinish` on the cup. Walk over ice and a snow trap, then jump. Listen for quiet taps, crunches and silence in the air. An early hit on the locked cup must leave the ball in play. A winning putt should sink the ball, burst confetti and play a chime as the hamster heads for the gate.
 
 ## In Unity
 

@@ -7,6 +7,12 @@ using UnityEngine;
 
 namespace Project3DGP.Game.Effects
 {
+    /// <summary>Optional avatar component. Return null to silence a step, e.g. during a jump.</summary>
+    public interface IFootstepSelector
+    {
+        SoundCue SelectFootstep();
+    }
+
     /// <summary>
     /// The level's sound effects (#72) for the events every level shares, read from the level's SoundSet:
     ///   ShotController.ShotTaken      shot (by the club's swing style)
@@ -46,6 +52,7 @@ namespace Project3DGP.Game.Effects
         float _lastBounceTime = float.NegativeInfinity;
         Vector3 _lastAvatarPosition;
         float _walked;
+        IFootstepSelector _footsteps;
 
         public SoundSet Sounds => sounds;
 
@@ -64,6 +71,7 @@ namespace Project3DGP.Game.Effects
             foreach (var seed in _seeds) seed.Collected += OnSeedCollected;
             _goals.AddRange(FindObjectsByType<LevelGoal>(FindObjectsSortMode.None));
             foreach (var goal in _goals) goal.Reached += OnGoalReached;
+            _footsteps = avatar != null ? avatar.GetComponent<IFootstepSelector>() : null;
             if (avatar != null) _lastAvatarPosition = avatar.position;
         }
 
@@ -108,7 +116,7 @@ namespace Project3DGP.Game.Effects
             if (_walked >= sounds.StepDistance)
             {
                 _walked = 0f;
-                PlayAt(sounds.Footstep, avatar.position, 1f);
+                PlayAt(_footsteps == null ? sounds.Footstep : _footsteps.SelectFootstep(), avatar.position, 1f);
             }
         }
 

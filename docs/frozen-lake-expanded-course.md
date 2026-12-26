@@ -13,7 +13,7 @@ The expansion keeps the original opening basin and adds an 80 × 60 m northern b
 | Final approach | Stage near (−9,64), then aim through the offset 4 m opening at (−6,68) toward the cup at (0,76). Critical side aprons leave this line clear. |
 | Finish | Cup → gate at (0,78.3) → WalkTarget near (0,79.8) → Ending. No obstacles are placed on this automatic walk. |
 
-The gates are physical obstacles, not new checkpoint goals. Skilled lofted shortcuts remain possible. Standard Club must suffice; do not assume Sledgehammer unlocks. Initial timer values remain 180 start / 10 shot cost / 60 Warning / 20 Critical seconds. The intended shot count and remaining time need human balancing rather than a claim that the larger course is already tuned.
+The gates are physical obstacles, not new checkpoint goals. Skilled lofted shortcuts remain possible. Standard Club must suffice; do not assume Sledgehammer unlocks. The [#46 budget](decisions/0027-lake-balance.md) uses 216 start / 10 shot cost / 60 Warning / 20 Critical seconds. The intended shot count and remaining time need human balancing rather than a claim that the larger course is already tuned.
 
 Review the [source-derived course plan](images/lake-expanded-course-plan.svg). It shows floor, route, barriers and snow pads; it is not a rendered Unity screenshot.
 

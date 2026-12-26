@@ -109,7 +109,7 @@ namespace Project3DGP.Game.Levels.Lake
         void Skid(RaycastHit hit)
         {
             if (skidTrail == null || !skidTrail.gameObject.activeInHierarchy ||
-                Array.IndexOf(iceSurfaces, hit.collider) < 0) return;
+                !IsIce(hit.collider)) return;
             var velocity = _body.linearVelocity;
             if (Mathf.Abs(Vector3.Dot(velocity, hit.normal)) > 0.2f) return;
             var tangent = Vector3.ProjectOnPlane(velocity, hit.normal);
@@ -159,7 +159,9 @@ namespace Project3DGP.Game.Levels.Lake
             _body.Sleep();
         }
 
-        bool IsSnow(Collider surface)
+        internal bool IsIce(Collider surface) => surface != null && Array.IndexOf(iceSurfaces, surface) >= 0;
+
+        internal bool IsSnow(Collider surface)
         {
             if (surface == null || surface.isTrigger || !surface.enabled || !surface.gameObject.activeInHierarchy)
                 return false;
