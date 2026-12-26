@@ -68,7 +68,7 @@ stateDiagram-v2
 | Asleep | lying, eyes closed, slow breathing |
 | Twitching | ears flick, tail swishes |
 | Suspicious | eyes half open, looks left and right |
-| Searching | sits up and follows the ball with its head; walks around the splash trap (`CatSearchWalker`, #31) |
+| Searching | sits up and follows the ball with its head; walks around by the pond (`CatSearchWalker`, #31) |
 | Awake | stands, eyes wide, stares at the ball → level lost |
 
 ### 2.2 Danger timer (interface Henry, DangerManager Pongpat) — 4 states
