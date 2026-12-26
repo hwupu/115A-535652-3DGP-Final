@@ -236,10 +236,13 @@ float tip = _Reveal - i.uv.x;                                         // shader:
 
 | | Henry | Bahadir | Pongpat | Total |
 |---|---|---|---|---|
-| Contribution | ☐ __ % | ☐ __ % | ☐ __ % | 100 % |
-| Work hours | ☐ | ☐ | ☐ | ☐ |
+| Contribution (from commits, ☐ team confirms) | **60 %** | **18 %** | **22 %** | 100 % |
+| Work hours (from commits, ☐ each member confirms) | **≈ 78 h** | **≈ 23 h** | **≈ 28 h** | ≈ 129 h |
+| Days with commits | 21 | 7 | 7 | |
 
-- ☐ **All three decide together.** Don't take the ratio from lines of code alone: tools and tests make up most of Henry's and Pongpat's lines.
+- **How we got the numbers:** commit times on `main` and in every PR (2026-10-12 to 12-26). Commits up to 2 h apart belong to one session and the time between them counts; each session gets 2 h extra for the work before its first commit. The ratio is each member's share of the hours.
+- **This is a rough estimate.** Work without commits is missing: Blender and Unity Editor time, play testing, meetings, and Bahadir's mini-exercise 4.A.2 (its code is outside this repo). Few, large commits also give too few hours. With other session settings the shares are Henry 60–66 %, Bahadir 12–18 %, Pongpat 21–22 %.
+- ☐ **All three decide together** before the slide is final: replace the hours with your own if you kept track, and don't take the ratio from lines of code alone (tools and tests make up most of Henry's and Pongpat's lines).
 
 ### 37. Conclusion 🆕
 
