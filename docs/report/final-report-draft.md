@@ -368,15 +368,15 @@ We used a lightweight version of Scrum ("Scrum Lite", ADR-0004) sized for three 
 | Pongpat | DangerManager (#7), cup + strokes (#18), misc menu items (#77), surface physics presets (#17), L3 greybox tools and materials (#11), LevelManager + level systems + scene validation with tests (#27, #124), mini-exercises 4.C.4, 4.E.2, 4.D.3, 4.E.1 (#65–#68). L3 Frozen Lake (#176): expanded course (#118), ice danger escalation (#33), ice walking, snow catches, landscape, ice/snow/granite textures, weather, *Magic > Level > Lake* tools with Edit/Play mode tests; ice golem + rescue puzzle (#26, #178); 4 L3 sounds and level audio (#73, #179), five Lake particle effects and the time-out plunge (#41), twilight lighting, textured props and four report captures (#76), skippable rescue and credits in Ending (#50), level scoring (#43), manual save and Continue (#44). Frozen Lake timer and finish (#46), human clears pending |
 
 ### 16.2 Lines of code per member ✅ (#82)
-From `tools/loc-by-author.sh` at commit `63133ea` (`main`, 2026-12-26): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
+From `tools/loc-by-author.sh` at commit `d3cd463` (`main`, 2026-12-26): `git blame -w` of our `.cs` under `Assets/_Project/`, by git author (Henry = "Henry Wu" + "Pu-Hsuan Wu"). **Code lines** = not blank and not comment-only; all lines in brackets. Re-run before printing.
 
 | Member | Game | Core | Editor tools | Mini-exercises | Tests | **Code lines (all)** |
 |---|---|---|---|---|---|---|
-| Henry | 4,857 | 929 | 8,973 | 759 | 1,913 | **17,431** (21,725) |
+| Henry | 5,672 | 929 | 9,542 | 759 | 2,024 | **18,926** (23,467) |
 | Pongpat | 2,589 | 527 | 9,040 | 1,015 | 9,552 | **22,723** (25,075) |
-| Bahadir | 1,125 | 465 | 703 | 971 | 168 | **3,432** (4,449) |
+| Bahadir | 1,124 | 465 | 703 | 971 | 168 | **3,431** (4,448) |
 
-☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 5,798 · Pongpat 1,826 · Bahadir 1,594.
+☐ Which areas count is for the TA to say (#159). Game + Core alone: Henry 6,601 · Pongpat 3,116 · Bahadir 1,589.
 
 ### 16.3 Artwork per member (with figures) ⚠️ **[SNAP]**
 | Member | Artwork | Figure |
@@ -387,13 +387,31 @@ From `tools/loc-by-author.sh` at commit `63133ea` (`main`, 2026-12-26): `git bla
 
 ### 16.4 Overall contribution and work hours ⚠️ estimate, ☐ team confirms
 
-| Member | Contribution | Work hours | Days with commits |
-|---|---|---|---|
-| Henry | 60 % | ≈ 78 h | 21 |
-| Bahadir | 18 % | ≈ 23 h | 7 |
-| Pongpat | 22 % | ≈ 28 h | 7 |
+| Member | Contribution | Work hours (own estimate) |
+|---|---|---|
+| Henry | 35 % | ☐ |
+| Bahadir | 32 % | ☐ |
+| Pongpat | 33 % | ☐ |
 
-Estimated from the commit times on `main` and in every PR (2026-10-12 to 12-26): commits up to 2 h apart form one session, plus 2 h of work before each session's first commit. The contribution is each member's share of these hours. Work without commits (Blender, Unity Editor, play testing, meetings, mini-exercise 4.A.2) is not counted, so ☐ each member corrects their hours and the team agrees on the final percentages.
+The contribution is a weighted average of seven aspects:
+
+| Aspect | Weight | Count (Henry / Bahadir / Pongpat) | Henry | Bahadir | Pongpat |
+|---|---|---|---|---|---|
+| Technical difficulty (list below) | ×2 | 2⅓ / 4⅓ / 5⅓ of 12 | 19 % | 36 % | 44 % |
+| Scene building: objects placed | ×2 | 1,134 / 565 / 805 | 45 % | 23 % | 32 % |
+| Lines of code | ×1 | 18,926 / 3,431 / 22,723 | 42 % | 8 % | 50 % |
+| Particle and sound effects | ×1 | 24 / 11 / 12 | 51 % | 23 % | 26 % |
+| Mini-exercises | ×1 | 4 / 4 / 4 | 33 % | 33 % | 33 % |
+| Closed issues with one owner | ×1 | 36 / 18 / 22 | 47 % | 24 % | 29 % |
+| Slide preparation (planned split) | ×1 | 10 / 80 / 10 | 10 % | 80 % | 10 % |
+| **Weighted average** | | | **35 %** | **32 %** | **33 %** |
+
+- **Technical difficulty:** the 12 techniques on presentation slides 25–30 (with their "More techniques" list) and under "Other techniques" in Form B, one point each. Henry: cat state machine, golf shot physics. Bahadir: sand golem state machine, environment zones, sandstorm, camera rig. Pongpat: ice golem state machine, crack shader, meltwater and twilight shaders, ice walking, resume a saved attempt. The danger timer with shared states belongs to the whole team (⅓ each).
+- **Objects placed:** GameObjects plus prefab instances saved in the five game scenes, by git author of the line (`git blame`, `d3cd463`). By scene: L1 1,077 · L2 564 · L3 714 · Ending 95 · MainMenu 54. A prefab counts as one object, and objects placed by our Editor tools count too.
+- **Weights:** technical difficulty and scene building count double because lines of code don't show them. This is our choice, not a measurement.
+- **Slide preparation:** an estimate of planned work, not a count. Bahadir builds the remaining slides, edits the clips, and does the layout and fonts; Henry hands over his recorded videos and the content plan; Pongpat gives the L3 material. ☐ Correct the split to what each member really did before the slide is final (without this row: 38 / 26 / 36).
+- **Work hours:** we kept no record, and a commit only shows when work was submitted, so hours are not part of the ratio. ☐ Each member gives their own estimate.
+- ☐ The team agrees on the final percentages.
 
 ## 17. Milestones ✅ draft
 
