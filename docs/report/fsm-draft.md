@@ -97,7 +97,7 @@ A shot cost alone never fails the level (`ApplyShot` passes `allowFailure: false
 stateDiagram-v2
     [*] --> Walking : level start
     Walking --> Shooting : near the resting ball (armed)
-    Shooting --> Walking : Q (cancel; walk away to re-arm)
+    Shooting --> Walking : Q (cancel, walk away to re-arm)
     Shooting --> BallInFlight : click = shot taken
     BallInFlight --> Walking : ball comes to rest
     Walking --> Finished : exit opened (all goals)
