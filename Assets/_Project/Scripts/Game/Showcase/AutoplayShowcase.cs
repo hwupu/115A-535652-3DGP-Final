@@ -217,8 +217,10 @@ namespace Project3DGP.Game.Showcase
             yield return CloseUp("L2 gate opens", () => door + Vector3.up * 1.8f, new Vector3(3f, 0.6f, -9f), new Vector3(1f, 0.4f, -7f), 2.6f);
 
             yield return Approach(4f);
-            yield return Shoot("L2 into the arena", OnGround(desertArena));
+            // Close to the golem, wherever his patrol has taken him: he only notices a ball within 8 m.
             var golem = FindAnyObjectByType<DesertGolem>();
+            var guard = new Vector2(golem.transform.position.x, golem.transform.position.z);
+            yield return Shoot("L2 into the arena", OnGround(Vector2.MoveTowards(guard, desertArena, 4f)));
             StartCloseUp("L2 golem", () => golem.transform.position + Vector3.up * 1.2f,
                 new Vector3(5.5f, 2f, -5.5f), new Vector3(5f, 1.6f, -5f), 14f);
             yield return WaitUntil(() => golem.State == GolemState.Recover, 14f, "the golem's kick");
@@ -276,7 +278,9 @@ namespace Project3DGP.Game.Showcase
             foreach (var keys in FindObjectsByType<GodKeys>(FindObjectsSortMode.None))
                 keys.enabled = false;        // no helper line in the video; the static cheats still work
             foreach (var tutorial in FindObjectsByType<GardenTutorial>(FindObjectsSortMode.None))
-                tutorial.enabled = false;    // no "click now" hints: nobody clicks
+                Destroy(tutorial);           // no "click now" hints: nobody clicks
+            foreach (var hints in FindObjectsByType<Core.UI.DialogBar>(FindObjectsSortMode.None))
+                hints.Clear();               // the ones it has already shown
             ApplyHud();
             _card = card;
             _cardUntil = Time.time + 3.5f;
