@@ -1,6 +1,6 @@
 # FSM inventory — DRAFT for paper review (#79)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`; L3 ice golem merged in #178, two-switch puzzle in #181). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
+> **Status:** draft, updated 2026-12-26 from `main` (`63133ea`; L3 ice golem merged in #178, two-switch puzzle in #181). Print it, mark it up, and put corrections back in #79 (closed 2026-12-04: L2/L3 will add their FSMs; owners add diagrams here).
 > The final version goes into the report ("Finite State Machines", 5%) and the slides (show >= 3, explain one in detail).
 
 **Course requirements**

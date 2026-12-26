@@ -1,6 +1,6 @@
 # Form A (presentation and slides): DRAFT plan for paper review (#54)
 
-> **Status:** draft, updated 2026-12-26 from `main` (`080dba6`; all three levels, the Ending rescue and scoring merged). Print it, mark it up, and put decisions back in #54.
+> **Status:** draft, updated 2026-12-26 from `main` (`63133ea`; all three levels, Ending rescue, scoring and save/load merged). Print it, mark it up, and put decisions back in #54.
 > The TAs fill in Form A itself. We hand it in on paper with the group ID, names and student IDs. This draft is our **plan to score full marks on it**: slide list, speakers, evidence to capture, and the live-demo script.
 > Rubric: `docs/references/course/rubric-form-a-presentation.md`. Sibling drafts: `final-report-draft.md`, `form-b-draft.md`, `fsm-draft.md`.
 
@@ -100,7 +100,7 @@ Each member prepares a 1-minute walkthrough of **their own** files, because the 
 |---|---|
 | Henry | `Golf/ShotController.cs`, `Golf/GolfBall.cs`, `Levels/Garden/CatAlertMachine.cs` + `GardenCat.cs`, `UI/HudView.cs`, `Session/GameSession` (XP + unlocks), `Flow/GodKeys.cs` |
 | Bahadir | `Cameras/CameraRig.cs`, `Explore/PlayerModeController.cs`, `Core/Environment/*` (zones, `IEnvironmentTarget`, `DriftRespawner`), `Levels/Desert/DesertGolem.cs`, `DesertKey.cs`, `DesertDoor.cs`, `DesertSandstorm.cs`, `DesertHoleFinish.cs`, 4.B.1 `AStarPathfinder.cs` |
-| Pongpat | `Danger/DangerManager.cs`, `Flow/LevelManager.cs`, `Scoring/*` (cup, strokes), save/load, `Levels/Lake/LakeIceGolem.cs`, `LakeRescuePuzzle.cs`, `LakeIceDanger.cs`, `LakeCrackSpread.cs`, `LakeBallSnow.cs`, `LakeBreakthrough.cs`, `EndingRescue.cs`, `Core/Movement/CharacterSurfaceMotion.cs` |
+| Pongpat | `Danger/DangerManager.cs`, `Flow/LevelManager.cs`, `Scoring/*` (cup, strokes), save/load, `Levels/Lake/LakeIceGolem.cs`, `LakeRescuePuzzle.cs`, `LakeIceDanger.cs`, `LakeCrackSpread.cs`, `LakeBallSnow.cs`, `LakeBreakthrough.cs`, `EndingRescue.cs`, `Session/JsonSaveStore.cs`, `Session/LevelSnapshot.cs`, `Core/Movement/CharacterSurfaceMotion.cs` |
 
 ## 5. Open questions (mark on paper)
 

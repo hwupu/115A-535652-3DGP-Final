@@ -1,6 +1,6 @@
 # Slides: DRAFT content plan (#54)
 
-> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176; 2026-12-26: ice golem #178, L3 sounds #179, and #180–#184: last L3 particles, second switch, twilight art, rescue, scoring), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
+> **Status:** draft, 2026-12-07 (updated 2026-12-08: new story art, sound and particle lists for slides 16–17; 2026-12-15: L2 merged in #171, L2 sounds and particles added; 2026-12-24: L3 merged in #176; 2026-12-26: ice golem #178, L3 sounds #179, and #180–#184: last L3 particles, second switch, twilight art, rescue, scoring; #186 save/load, #187 L3 footsteps and finish), approved by the PO as a starting point. Slide-by-slide content for the instructor's pptx template (only the background may change).
 > Rules and speaker split: `form-a-draft.md`. Rubric: `docs/references/course/rubric-form-a-presentation.md`.
 > Goal: **every slide has an image or video** (+5 bonus for at most 5 slides without; −20 if more than half have none). One font family, fixed sizes (−20 otherwise).
 > **[PLACEHOLDER]** = material still to capture or build; all three levels and the Ending are ready to capture.
@@ -74,7 +74,7 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - Soft bounce: ball lands on grass, sand or ice
 - Hard bounce: ball hits a fence, rock or wall
 - Out of bounds: ball leaves the course
-- Footsteps: hamster walks to the ball
+- Footsteps: hamster walks to the ball (grass or sand)
 - Goal chime: ball in the cup or bonus trap hit
 - Gate open: all goals met, portal opens
 - XP pickup: seed collected
@@ -95,8 +95,10 @@ Rubric: play each sound and show its trigger (clip or image); particles must be 
 - **Frozen Lake** — Snow crunches when it stops the ball.
 - **Frozen Lake** — Each switch chimes on its first accepted hit.
 - **Frozen Lake** — The golem clicks back into patrol after eight seconds of distraction.
+- **Frozen Lake** — Light taps on ice and soft crunches on snow as the hamster walks.
+- **Frozen Lake** — A victory chime rings as the ball drops into the last cup.
 
-Record these four cues in L3. Keep the switch and golem in view for the last two. The notice and kick also play in L3 and count once under L2.
+Record these cues in L3. Keep the switch and golem in view for the switch chime and the patrol click. The notice and kick also play in L3 and count once under L2.
 
 **Particle Systems**
 - Impact sparks: every shot
