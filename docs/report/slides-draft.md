@@ -37,6 +37,7 @@
 | 10 | Hero's Journey | Story thumbnails on a circle + **NEW B**, **NEW D** | Stage → level mapping (report §3) |
 | 11 | Controls | Keyboard / mouse diagram + HUD screenshot | Report §4 |
 | 12 | Clubs and shot | Video from `SC_Shots` + club icons | Standard / sledgehammer / mysterious: range, accuracy, swing |
+| 12b | Technique 1, **with source code**: golf shot | Code snippet + the same shot with a narrow and a wide cone | `ShotController.OnShoot` → `ShotMath.Velocity`: meter = speed, random angle inside the cone = direction. Then the shot costs time on the danger timer |
 | 13 | System architecture | Diagram (≥ 10 components) | Report §7 |
 | 14 | L1 Sunny Garden | ~30 s video + `l1-garden-tee` + `l1-garden-fail` + top-down layout | Design; subgoal: splash trap → cup → portal |
 
@@ -47,15 +48,15 @@
 | 15 | L2 Windy Desert | **[PLACEHOLDER video + 2 images + layout]** (capture from the merged scene) | Wind on the flying ball, tumbleweeds, hot plate → key → gate, sand golem, banner bonus, sandstorm, cup |
 | 16 | Sound effects | Video from `SC_Sounds` + gameplay clips + table | Every sound with its trigger: list below ("Slide 16") |
 | 17 | Particle systems | Video from `SC_Particles` and the Frozen Lake reel | Required as video: list below ("Slide 17") |
-| 18 | Technique: camera rig / explore mode / environment zones | **[PLACEHOLDER]** clip from L2 | Camera views (V), walk to the ball, zones via `IEnvironmentTarget`, golem FSM, danger-driven sandstorm |
+| 18 | Technique 2: environment zones | **[PLACEHOLDER]** clip from L2: wind on the flying ball, hot plate launches the hamster | Zones only know `IEnvironmentTarget`, so each effect is written once and reused |
 
 **Block C: Pongpat (~4–5 min)**
 
 | # | Slide | Visual | Content |
 |---|---|---|---|
 | 19 | L3 Frozen Lake | **[PLACEHOLDER video]**, [tower and golem](img/lake-rescue.jpg), [east shimmer](img/lake-east.jpg), [open gate](img/lake-finish.jpg), [layout](../images/lake-expanded-course-plan.svg) | 391 active environment meshes. Twilight sky, fog, shadows and bloom. Bank shot past the ice golem → rescue switch (golem turns away) → two doglegs with snow traps → east switch → cup → Ending; ice walking, spreading cracks, slippery patches, time-out plunge. Layout: `docs/images/lake-expanded-course-plan.svg` |
-| 20 | Techniques overview (≥ 3) | One screenshot each | Shot model, danger timer + level flow, explore camera, environment zones, ice walking + growing fractures |
-| 21 | One technique with source code | Code snippet + GIF | ☐ pick one (e.g. `ShotController`) |
+| 20 | Technique 3: crack shader | **[PLACEHOLDER]** clip from L3: F2, then F3 | `LakeCrackSpread` gives each crack a start and end time, side cracks wait for their parent; `Fracture.shader` reveals each one along its length. Mention our meltwater and twilight sky shaders |
+| 21 | One system: shot, danger timer, shared states | L1 / L2 / L3 side by side at Critical | Every shot costs time; all three levels react to the same four states. Needed because Form B claims it |
 | 22 | FSMs (≥ 3) | 3 small diagrams | Cat, Danger, Golem or Player mode (`fsm-draft.md`) |
 | 23 | FSM in detail | Cat FSM + clip of its states | |
 | 24 | Workload | LOC chart + work items | LOC per member (#82) |
