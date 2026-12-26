@@ -97,19 +97,19 @@ Henry: **real skills** done in #158 (leveling → 6). The Lever is L3's rescue s
 
 | # | Effect | Level | Trigger | Author | Snap ☐ |
 |---|---|---|---|---|---|
-| 1 | `FX_ImpactSparks` | L1 | Every shot (`ShotImpactEffect`) | Henry | ☐ |
-| 2 | `FX_WaterSplash` | L1 | Ball in the pond; splash trap hit (`BallTriggerEffect`) | Henry | ☐ |
-| 3 | `FX_Confetti` | L1 | Ball in the cup | Henry | ☐ |
-| 4 | `FX_CatZzz` | L1 | While the cat sleeps (`CatSleepEffect`) | Henry | ☐ |
-| 5 | `FX_FallingLeaves` (×8) | L1 | Ambient under trees | Henry | ☐ |
-| 6 | `FX_Fireflies` (+ particle lights) | L1 | Ambient near the cat | Henry | ☐ |
-| 7 | `FX_WindStreaks` (×2) | L2 | Always on in each wind zone | Bahadir | ☐ |
-| 8 | `FX_DustDrift` (×2) | L2 | Always on in each wind zone | Bahadir | ☐ |
-| 9 | `FX_Embers` | L2 | Always on at the hot plate | Bahadir | ☐ |
-| 10 | `FX_HeatSmoke` | L2 | Always on at the hot plate | Bahadir | ☐ |
-| 11 | `FX_Shine` | L2 | Around the key until it is collected | Bahadir | ☐ |
-| 12 | `FX_KeyBurst` | L2 | The hamster collects the key | Bahadir | ☐ |
-| 13 | `FX_ButtonHit` (+ `Puff`) | L2 | The ball hits the banner's bonus button | Bahadir | ☐ |
+| 1 | `FX_ImpactSparks` | L1 | Every shot (`ShotImpactEffect`) | Henry | ✅ |
+| 2 | `FX_WaterSplash` | L1 | Ball in the pond; splash trap hit (`BallTriggerEffect`) | Henry | ✅ |
+| 3 | `FX_Confetti` | L1 | Ball in the cup | Henry | ✅ |
+| 4 | `FX_CatZzz` | L1 | While the cat sleeps (`CatSleepEffect`) | Henry | ✅ |
+| 5 | `FX_FallingLeaves` (×8) | L1 | Ambient under trees | Henry | ✅ |
+| 6 | `FX_Fireflies` (+ particle lights) | L1 | Ambient near the cat | Henry | ✅ |
+| 7 | `FX_WindStreaks` (×2) | L2 | Always on in each wind zone | Bahadir | ✅ |
+| 8 | `FX_DustDrift` (×2) | L2 | Always on in each wind zone | Bahadir | ✅ |
+| 9 | `FX_Embers` | L2 | Always on at the hot plate | Bahadir | ✅ |
+| 10 | `FX_HeatSmoke` | L2 | Always on at the hot plate | Bahadir | ✅ |
+| 11 | `FX_Shine` | L2 | Around the key until it is collected | Bahadir | ✅ |
+| 12 | `FX_KeyBurst` | L2 | The hamster collects the key | Bahadir | ✅ |
+| 13 | `FX_ButtonHit` (+ `Puff`) | L2 | The ball hits the banner's bonus button | Bahadir | ✅ |
 | — | L2 also reuses `FX_Confetti` (cup) and `FX_CatZzz` (cat), and the L3 cup reuses the confetti burst; the sandstorm is fog + a screen overlay, not particles | L2, L3 | | | |
 | 14 | `FX_LakeSnowfall` (×2) | L3 | Continuous flakes over the two basins | Pongpat | ✅ |
 | 15 | `FX_LakeIceGusts` (×2) | L3 | Two low bursts per 12-second cycle | Pongpat | ✅ |
